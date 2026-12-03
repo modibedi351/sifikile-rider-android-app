@@ -89,7 +89,26 @@
 <div class="toast" id="toast"></div>
 <script>
 const API_URL = 'https://sifikilefleet.co.za/fleet/api/index.php';
+
 let csrfToken = '';
+let jobs = [];
+let gpsWatchId = null;
+let gpsSendTimer = null;
+let latestPosition = null;
+let lastGpsSend = 0;
+let gpsSending = false;
+
+let profile = JSON.parse(localStorage.getItem('sfRiderProfile') || 'null') || {
+  name: 'Thabo Rider',
+  phone: '071 000 0000',
+  email: '',
+  vehicle: 'Motorbike',
+  reg: '',
+  area: 'Kagiso / Krugersdorp'
+};
+
+let available = localStorage.getItem('sfRiderOnline') !== 'false';
+
 async function apiRequest(action, options = {}) {
   const response = await fetch(API_URL + '?action=' + action, {
     credentials: 'include',
@@ -109,6 +128,159 @@ async function apiRequest(action, options = {}) {
 
   return data;
 }
+
+function money(n) {
+  return 'R' + Number(n || 0).toFixed(2);
+}
+
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.display = 'block';
+  clearTimeout(window.toastTimer);
+  window.toastTimer = setTimeout(() => t.style.display = 'none', 2600);
+}
+
+/* GPS STATUS DISPLAY */
+
+function gpsStatus(message, color = '#718096') {
+  let el = document.getElementById('gpsStatus');
+
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'gpsStatus';
+    el.style.cssText =
+      'font-size:11px;padding:9px 12px;margin-bottom:14px;' +
+      'border-radius:9px;background:#eaf0f6;color:#718096;';
+    document.querySelector('.topbar').insertAdjacentElement('afterend', el);
+  }
+
+  el.textContent = '📍 GPS: ' + message;
+  el.style.color = color;
+}
+
+/* RIDER GPS TRACKING */
+
+function getActiveDeliveryIds() {
+  return jobs
+    .filter(j => ['ACCEPTED', 'PICKED UP', 'IN TRANSIT'].includes(j.status))
+    .map(j => Number(j.id))
+    .filter(id => Number.isInteger(id) && id > 0);
+}
+
+async function sendRiderLocation() {
+  if (!latestPosition || gpsSending || !csrfToken) return;
+
+  const deliveryIds = getActiveDeliveryIds();
+
+  if (!deliveryIds.length) {
+    gpsStatus('Waiting for an accepted delivery.');
+    return;
+  }
+
+  gpsSending = true;
+
+  try {
+    const latitude = latestPosition.coords.latitude;
+    const longitude = latestPosition.coords.longitude;
+    const accuracy = latestPosition.coords.accuracy || null;
+
+    for (const deliveryId of deliveryIds) {
+      await apiRequest('update_location', {
+        method: 'POST',
+        body: JSON.stringify({
+          delivery_id: deliveryId,
+          latitude: latitude,
+          longitude: longitude,
+          accuracy: accuracy
+        })
+      });
+    }
+
+    lastGpsSend = Date.now();
+
+    gpsStatus(
+      'Location shared successfully • ' +
+      new Date().toLocaleTimeString(),
+      '#168653'
+    );
+
+  } catch (error) {
+    gpsStatus('Location update failed: ' + error.message, '#bd3d36');
+  } finally {
+    gpsSending = false;
+  }
+}
+
+function startRiderGps() {
+  if (!navigator.geolocation) {
+    gpsStatus('This device does not support GPS.', '#bd3d36');
+    return;
+  }
+
+  if (gpsWatchId !== null) return;
+
+  gpsStatus('Requesting location permission...');
+
+  gpsWatchId = navigator.geolocation.watchPosition(
+    position => {
+      latestPosition = position;
+
+      gpsStatus(
+        'Location detected. Preparing to share.',
+        '#168653'
+      );
+
+      if (Date.now() - lastGpsSend >= 5000) {
+        sendRiderLocation();
+      }
+    },
+    error => {
+      let message = 'Unable to get location.';
+
+      if (error.code === 1) {
+        message = 'Location permission denied. Enable location permission.';
+      } else if (error.code === 2) {
+        message = 'GPS location unavailable. Check your device location.';
+      } else if (error.code === 3) {
+        message = 'GPS request timed out. Trying again.';
+      }
+
+      gpsStatus(message, '#bd3d36');
+    },
+    {
+      enableHighAccuracy: true,
+      maximumAge: 0,
+      timeout: 20000
+    }
+  );
+
+  if (gpsSendTimer === null) {
+    gpsSendTimer = setInterval(() => {
+      if (latestPosition && getActiveDeliveryIds().length) {
+        sendRiderLocation();
+      }
+    }, 5000);
+  }
+}
+
+function stopRiderGps() {
+  if (gpsWatchId !== null) {
+    navigator.geolocation.clearWatch(gpsWatchId);
+    gpsWatchId = null;
+  }
+
+  if (gpsSendTimer !== null) {
+    clearInterval(gpsSendTimer);
+    gpsSendTimer = null;
+  }
+
+  latestPosition = null;
+  gpsStatus('GPS tracking stopped.');
+}
+
+/* LOGIN */
+
 document.getElementById('loginForm').addEventListener('submit', async function(e) {
   e.preventDefault();
 
@@ -143,8 +315,11 @@ document.getElementById('loginForm').addEventListener('submit', async function(e
 
     document.getElementById('loginScreen').style.display = 'none';
     document.getElementById('riderApp').style.display = '';
+
     toast('Welcome to Sifikile Fleet!');
+
     await loadJobs();
+    startRiderGps();
 
   } catch (error) {
     message.textContent = error.message;
@@ -152,11 +327,38 @@ document.getElementById('loginForm').addEventListener('submit', async function(e
     button.disabled = false;
   }
 });
-const pageTitles={home:'Rider dashboard',jobs:'Available jobs',active:'My deliveries',earnings:'Earnings',profile:'Rider profile'};
-let jobs = [];
-let profile=JSON.parse(localStorage.getItem('sfRiderProfile')||'null')||{name:'Thabo Rider',phone:'071 000 0000',email:'',vehicle:'Motorbike',reg:'',area:'Kagiso / Krugersdorp'};
-let available=localStorage.getItem('sfRiderOnline')!=='false';
-function money(n){return 'R'+Number(n||0).toFixed(2)}
+
+/* NAVIGATION */
+
+const pageTitles = {
+  home: 'Rider dashboard',
+  jobs: 'Available jobs',
+  active: 'My deliveries',
+  earnings: 'Earnings',
+  profile: 'Rider profile'
+};
+
+function showPage(p) {
+  document.querySelectorAll('.page').forEach(x =>
+    x.classList.toggle('active', x.id === p)
+  );
+
+  document.querySelectorAll('[data-page]').forEach(x =>
+    x.classList.toggle('active', x.dataset.page === p)
+  );
+
+  document.getElementById('pageTitle').textContent = pageTitles[p];
+
+  render();
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+document.querySelectorAll('[data-page]').forEach(b => {
+  b.addEventListener('click', () => showPage(b.dataset.page));
+});
+
+/* LOAD REAL SERVER DELIVERIES */
+
 async function loadJobs() {
   try {
     const data = await apiRequest('deliveries');
@@ -180,14 +382,65 @@ async function loadJobs() {
     }));
 
     render();
+
   } catch (error) {
     toast('Could not load orders: ' + error.message);
   }
-  }
-function toast(msg){let t=document.getElementById('toast');t.textContent=msg;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',2600)}
-function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===p));document.getElementById('pageTitle').textContent=pageTitles[p];render();window.scrollTo({top:0,behavior:'smooth'})}
-document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
-function jobCard(j,mode){let status=j.status==='COUNTERED'?'COUNTER-OFFER SENT':j.status;return `<article class="job"><div class="job-top"><div><strong>${j.id} · ${j.kind}</strong><small>Customer: ${j.customer}</small></div><span class="pill ${j.status==='COMPLETED'?'green':''}">${status}</span></div><div class="route"><div class="pins">●<br>│<br>●</div><div><b>Pickup:</b> ${j.pickup}<br><b>Drop-off:</b> ${j.drop}<br><span style="color:#718096">${j.note||''}</span></div></div><div class="job-bottom"><div><div class="sub">CUSTOMER OFFER</div><div class="pay">${money(j.fee)}</div></div><div class="actions">${mode==='open'?`<button class="btn small" onclick="acceptJob('${j.id}')">Accept job</button>`:mode==='active'?`${j.status==='ACCEPTED'?`<button class="btn small" onclick="updateJob('${j.id}','PICKED UP')">Mark picked up</button>`:''}${j.status==='PICKED UP'?`<button class="btn small" onclick="updateJob('${j.id}','IN TRANSIT')">Start transit</button>`:''}${j.status==='IN TRANSIT'?`<button class="btn small" onclick="updateJob('${j.id}','COMPLETED')">Complete delivery</button>`:''}`:`<span class="pill green">Delivery value ${money(j.fee)}</span>`}</div></div></article>`}
+}
+
+/* DELIVERY CARDS */
+
+function jobCard(j, mode) {
+  let status = j.status === 'COUNTERED' ? 'COUNTER-OFFER SENT' : j.status;
+
+  return `<article class="job">
+    <div class="job-top">
+      <div>
+        <strong>${j.id} · ${j.kind}</strong>
+        <small>Customer: ${j.customer}</small>
+      </div>
+      <span class="pill ${j.status === 'COMPLETED' ? 'green' : ''}">${status}</span>
+    </div>
+
+    <div class="route">
+      <div class="pins">●<br>│<br>●</div>
+      <div>
+        <b>Pickup:</b> ${j.pickup}<br>
+        <b>Drop-off:</b> ${j.drop}<br>
+        <span style="color:#718096">${j.note || ''}</span>
+      </div>
+    </div>
+
+    <div class="job-bottom">
+      <div>
+        <div class="sub">CUSTOMER OFFER</div>
+        <div class="pay">${money(j.fee)}</div>
+      </div>
+
+      <div class="actions">
+        ${mode === 'open'
+          ? `<button class="btn small" onclick="acceptJob('${j.id}')">Accept job</button>`
+          : mode === 'active'
+            ? `
+              ${j.status === 'ACCEPTED'
+                ? `<button class="btn small" onclick="updateJob('${j.id}','PICKED UP')">Mark picked up</button>`
+                : ''}
+              ${j.status === 'PICKED UP'
+                ? `<button class="btn small" onclick="updateJob('${j.id}','IN TRANSIT')">Start transit</button>`
+                : ''}
+              ${j.status === 'IN TRANSIT'
+                ? `<button class="btn small" onclick="updateJob('${j.id}','COMPLETED')">Complete delivery</button>`
+                : ''}
+            `
+            : `<span class="pill green">Delivery value ${money(j.fee)}</span>`
+        }
+      </div>
+    </div>
+  </article>`;
+}
+
+/* ACCEPT DELIVERY */
+
 async function acceptJob(id) {
   if (!available) {
     toast('Switch your availability on first.');
@@ -202,11 +455,14 @@ async function acceptJob(id) {
 
     await loadJobs();
     toast('Delivery accepted successfully!');
+
   } catch (error) {
     toast('Could not accept delivery: ' + error.message);
   }
 }
-function counterJob(id){if(!available){toast('Switch your availability on first.');return}let j=jobs.find(x=>x.id===id);let raw=prompt('Enter your counter-offer in rand (customer offer: '+money(j.fee)+')');if(raw===null)return;let amount=Number(raw);if(!Number.isFinite(amount)||amount<=0){toast('Enter a valid amount.');return}j.counter=amount;j.status='COUNTERED';save();render();toast('Counter-offer sent for customer approval.')}
+
+/* UPDATE DELIVERY STATUS */
+
 async function updateJob(id, status) {
   const statusMap = {
     'PICKED UP': 'picked_up',
@@ -231,23 +487,155 @@ async function updateJob(id, status) {
     });
 
     await loadJobs();
+
     toast('Delivery status updated successfully.');
+
   } catch (error) {
     toast('Status update failed: ' + error.message);
   }
-  }
-function cancelJob(id){if(!confirm('Cancel this accepted job?'))return;let j=jobs.find(x=>x.id===id);if(j){j.status='OPEN';delete j.counter;save();render();toast('Job returned to available jobs.')}} 
-function render(){let open=jobs.filter(x=>x.status==='OPEN'||x.status==='COUNTERED'),active=jobs.filter(x=>['ACCEPTED','PICKED UP','IN TRANSIT'].includes(x.status)),done=jobs.filter(x=>x.status==='COMPLETED'),total=done.reduce((s,x)=>s+Number(x.fee),0),today=total;
-document.getElementById('todayTotal').textContent=money(today);document.getElementById('activeCount').textContent=active.length;document.getElementById('availableCount').textContent=open.length;document.getElementById('completedCount').textContent=done.length;document.getElementById('allTimeTotal').textContent=money(total);document.getElementById('earningsTotal').textContent=money(total);document.getElementById('earningsCompleted').textContent=done.length;document.getElementById('averagePay').textContent=money(done.length?total/done.length:0);
-document.getElementById('jobsList').innerHTML=open.length?open.map(j=>jobCard(j,'open')).join(''):'<div class="empty">No jobs available right now. Check again shortly.</div>';
-document.getElementById('homeJobs').innerHTML=open.length?open.slice(0,2).map(j=>jobCard(j,'open')).join(''):'<div class="empty">No new jobs at the moment.</div>';
-document.getElementById('activeList').innerHTML=active.length?active.map(j=>jobCard(j,'active')).join(''):'<div class="empty">You have no active deliveries. Accept a job to get started.</div>';
-document.getElementById('transactions').innerHTML=done.length?done.slice().reverse().map(j=>`<div class="transaction"><div><b>${j.kind} · ${j.id}</b><small>${j.pickup} → ${j.drop}</small></div><span class="positive">+${money(j.fee)}</span></div>`).join(''):'<div class="empty">Completed delivery earnings will appear here.</div>';
-document.getElementById('riderName').textContent=profile.name;document.getElementById('avatar').textContent=profile.name.split(' ').map(x=>x[0]).join('').slice(0,2).toUpperCase();document.getElementById('onlineDot').style.background=available?'#19a66b':'#bd3d36';document.getElementById('onlineText').textContent=available?'ONLINE':'OFFLINE';document.getElementById('availabilityToggle').checked=available;
 }
-document.getElementById('profileForm').addEventListener('submit',e=>{e.preventDefault();profile={name:nameInput.value.trim(),phone:phoneInput.value.trim(),email:emailInput.value.trim(),vehicle:vehicleInput.value,reg:regInput.value.trim(),area:areaInput.value.trim()};localStorage.setItem('sfRiderProfile',JSON.stringify(profile));render();toast('Rider profile saved.')});
-document.getElementById('nameInput').value=profile.name;document.getElementById('phoneInput').value=profile.phone;document.getElementById('emailInput').value=profile.email;document.getElementById('vehicleInput').value=profile.vehicle;document.getElementById('regInput').value=profile.reg;document.getElementById('areaInput').value=profile.area;
-document.getElementById('availabilityToggle').addEventListener('change',e=>{available=e.target.checked;localStorage.setItem('sfRiderOnline',String(available));render();toast(available?'You are now online for jobs.':'You are now offline.')});
+
+/* COUNTER-OFFER */
+
+function counterJob(id) {
+  if (!available) {
+    toast('Switch your availability on first.');
+    return;
+  }
+
+  let j = jobs.find(x => x.id === id);
+
+  if (!j) return;
+
+  let raw = prompt(
+    'Enter your counter-offer in rand (customer offer: ' + money(j.fee) + ')'
+  );
+
+  if (raw === null) return;
+
+  let amount = Number(raw);
+
+  if (!Number.isFinite(amount) || amount <= 0) {
+    toast('Enter a valid amount.');
+    return;
+  }
+
+  j.counter = amount;
+  j.status = 'COUNTERED';
+
+  render();
+  toast('Counter-offer sent for customer approval.');
+}
+
+/* DASHBOARD AND EARNINGS */
+
+function render() {
+  let open = jobs.filter(x =>
+    x.status === 'OPEN' || x.status === 'COUNTERED'
+  );
+
+  let active = jobs.filter(x =>
+    ['ACCEPTED', 'PICKED UP', 'IN TRANSIT'].includes(x.status)
+  );
+
+  let done = jobs.filter(x => x.status === 'COMPLETED');
+
+  let total = done.reduce((s, x) => s + Number(x.fee), 0);
+  let today = total;
+
+  document.getElementById('todayTotal').textContent = money(today);
+  document.getElementById('activeCount').textContent = active.length;
+  document.getElementById('availableCount').textContent = open.length;
+  document.getElementById('completedCount').textContent = done.length;
+  document.getElementById('allTimeTotal').textContent = money(total);
+  document.getElementById('earningsTotal').textContent = money(total);
+  document.getElementById('earningsCompleted').textContent = done.length;
+
+  document.getElementById('averagePay').textContent =
+    money(done.length ? total / done.length : 0);
+
+  document.getElementById('jobsList').innerHTML = open.length
+    ? open.map(j => jobCard(j, 'open')).join('')
+    : '<div class="empty">No jobs available right now. Check again shortly.</div>';
+
+  document.getElementById('homeJobs').innerHTML = open.length
+    ? open.slice(0, 2).map(j => jobCard(j, 'open')).join('')
+    : '<div class="empty">No new jobs at the moment.</div>';
+
+  document.getElementById('activeList').innerHTML = active.length
+    ? active.map(j => jobCard(j, 'active')).join('')
+    : '<div class="empty">You have no active deliveries. Accept a job to get started.</div>';
+
+  document.getElementById('transactions').innerHTML = done.length
+    ? done.slice().reverse().map(j => `
+      <div class="transaction">
+        <div>
+          <b>${j.kind} · ${j.id}</b>
+          <small>${j.pickup} → ${j.drop}</small>
+        </div>
+        <span class="positive">+${money(j.fee)}</span>
+      </div>
+    `).join('')
+    : '<div class="empty">Completed delivery earnings will appear here.</div>';
+
+  document.getElementById('riderName').textContent = profile.name;
+
+  document.getElementById('avatar').textContent =
+    profile.name.split(' ').map(x => x[0]).join('').slice(0, 2).toUpperCase();
+
+  document.getElementById('onlineDot').style.background =
+    available ? '#19a66b' : '#bd3d36';
+
+  document.getElementById('onlineText').textContent =
+    available ? 'ONLINE' : 'OFFLINE';
+
+  document.getElementById('availabilityToggle').checked = available;
+}
+
+/* PROFILE */
+
+document.getElementById('profileForm').addEventListener('submit', e => {
+  e.preventDefault();
+
+  profile = {
+    name: nameInput.value.trim(),
+    phone: phoneInput.value.trim(),
+    email: emailInput.value.trim(),
+    vehicle: vehicleInput.value,
+    reg: regInput.value.trim(),
+    area: areaInput.value.trim()
+  };
+
+  localStorage.setItem('sfRiderProfile', JSON.stringify(profile));
+
+  render();
+  toast('Rider profile saved.');
+});
+
+document.getElementById('nameInput').value = profile.name;
+document.getElementById('phoneInput').value = profile.phone;
+document.getElementById('emailInput').value = profile.email;
+document.getElementById('vehicleInput').value = profile.vehicle;
+document.getElementById('regInput').value = profile.reg;
+document.getElementById('areaInput').value = profile.area;
+
+/* AVAILABILITY */
+
+document.getElementById('availabilityToggle').addEventListener('change', e => {
+  available = e.target.checked;
+
+  localStorage.setItem('sfRiderOnline', String(available));
+
+  render();
+
+  toast(available
+    ? 'You are now online for jobs.'
+    : 'You are now offline.'
+  );
+});
+
+/* INITIAL DISPLAY */
+
 render();
 </script>
 </body></html>
