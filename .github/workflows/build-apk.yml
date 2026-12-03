@@ -38,7 +38,11 @@ jobs:
 
       - name: Sync Android project
         run: npx cap sync android
-
+        
+      - name: Add Android location permissions
+        run: |
+          sed -i '/<manifest/a\    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />' android/app/src/main/AndroidManifest.xml
+      
       - name: Build APK
         run: |
           cd android
