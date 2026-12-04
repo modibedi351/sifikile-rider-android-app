@@ -1,3 +1,4 @@
+
 name: Build Sifikile Rider APK
 
 on:
@@ -38,11 +39,17 @@ jobs:
 
       - name: Sync Android project
         run: npx cap sync android
-        
+
+      - name: Generate Android app icon
+        run: |
+          mkdir -p assets
+          cp mzansigo-icon.png assets/icon.png
+          npx @capacitor/assets generate --android
+
       - name: Add Android location permissions
         run: |
           sed -i '/<manifest/a\    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />' android/app/src/main/AndroidManifest.xml
-      
+
       - name: Build APK
         run: |
           cd android
