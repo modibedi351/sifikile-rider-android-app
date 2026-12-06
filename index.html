@@ -141,6 +141,120 @@
 <script>
 const API_URL = 'https://sifikilefleet.co.za/fleet/api/index.php';
 
+  function showForgotPassword() {
+  document.getElementById('loginScreen').style.display = 'none';
+  document.getElementById('forgotPasswordScreen').style.display = 'grid';
+  document.getElementById('forgotEmail').value =
+    document.getElementById('loginEmail').value;
+}
+
+function showResetPassword(email) {
+  document.getElementById('loginScreen').style.display = 'none';
+  document.getElementById('forgotPasswordScreen').style.display = 'none';
+  document.getElementById('resetPasswordScreen').style.display = 'grid';
+  document.getElementById('resetEmail').value = email;
+}
+
+function backToRiderLogin() {
+  document.getElementById('forgotPasswordScreen').style.display = 'none';
+  document.getElementById('resetPasswordScreen').style.display = 'none';
+  document.getElementById('loginScreen').style.display = 'grid';
+}
+
+async function requestRiderRecoveryCode(event) {
+  event.preventDefault();
+
+  const email = document.getElementById('forgotEmail').value.trim();
+  const message = document.getElementById('forgotMessage');
+
+  message.style.color = '#bd3d36';
+  message.textContent = 'Sending recovery code...';
+
+  try {
+    const response = await fetch(API_URL + '?action=forgot_password', {
+      method: 'POST',
+      credentials: 'include',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ email: email })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || data.error) {
+      throw new Error(data.error || 'Could not request a recovery code.');
+    }
+
+    message.style.color = '#16803c';
+    message.textContent = data.message || 'If an active MzansiGo account exists, a recovery code will be sent to its email address.';
+
+    setTimeout(() => {
+      showResetPassword(email);
+    }, 1500);
+
+  } catch (error) {
+    message.textContent = error.message || 'Something went wrong. Please try again.';
+  }
+}
+
+async function resetRiderPassword(event) {
+  event.preventDefault();
+
+  const email = document.getElementById('resetEmail').value.trim();
+  const code = document.getElementById('resetCode').value.trim();
+  const password = document.getElementById('newPassword').value;
+  const confirmPassword = document.getElementById('confirmPassword').value;
+  const message = document.getElementById('resetMessage');
+
+  if (password.length < 10) {
+    message.textContent = 'Your password must contain at least 10 characters.';
+    return;
+  }
+
+  if (password !== confirmPassword) {
+    message.textContent = 'The passwords do not match.';
+    return;
+  }
+
+  message.style.color = '#bd3d36';
+  message.textContent = 'Resetting your password...';
+
+  try {
+    const response = await fetch(API_URL + '?action=reset_password', {
+      method: 'POST',
+      credentials: 'include',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        email: email,
+        code: code,
+        new_password: password
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || data.error) {
+      throw new Error(data.error || 'Password reset failed.');
+    }
+
+    message.style.color = '#16803c';
+    message.textContent = data.message || 'Your password has been reset successfully.';
+
+    document.getElementById('loginEmail').value = email;
+    document.getElementById('loginPassword').value = '';
+
+    setTimeout(() => {
+      backToRiderLogin();
+    }, 2000);
+
+  } catch (error) {
+    message.textContent = error.message || 'Something went wrong. Please try again.';
+  }
+}
+  
 let csrfToken = '';
 let jobs = [];
 let gpsWatchId = null;
@@ -379,6 +493,10 @@ document.getElementById('loginForm').addEventListener('submit', async function(e
   }
 });
 
+document.getElementById('forgotPasswordForm').addEventListener('submit', requestRiderRecoveryCode);
+
+document.getElementById('resetPasswordForm').addEventListener('submit', resetRiderPassword);
+  
 /* NAVIGATION */
 
 const pageTitles = {
