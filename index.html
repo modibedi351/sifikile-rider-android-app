@@ -30,8 +30,59 @@
     <input id="loginEmail" type="email" required style="width:100%;padding:13px;margin:8px 0 16px;border:1px solid #dce4ed;border-radius:9px">
     <label>Password</label>
     <input id="loginPassword" type="password" required style="width:100%;padding:13px;margin:8px 0 16px;border:1px solid #dce4ed;border-radius:9px">
-    <button type="submit" style="width:100%;padding:14px;background:#ff8500;color:#061f38;border:0;border-radius:9px;font-weight:bold">LOG IN</button>
-    <p id="loginMessage" style="color:#bd3d36;font-size:13px"></p>
+<button type="submit" style="width:100%;padding:14px;background:#ff8500;color:#061f38;border:0;border-radius:9px;font-weight:bold">LOG IN</button>
+
+<p style="text-align:center;margin:16px 0 8px">
+  <a href="#" onclick="showForgotPassword();return false;"
+     style="color:#0d365b;font-size:13px;font-weight:bold;text-decoration:none">
+    Forgot Password?
+  </a>
+</p>
+
+<p id="loginMessage" style="color:#bd3d36;font-size:13px"></p>
+  </form>
+</div>
+  <div id="forgotPasswordScreen" style="display:none;min-height:100vh;place-items:center;padding:20px;background:#061f38;font-family:Arial,sans-serif">
+  <form id="forgotPasswordForm" style="background:white;padding:28px;border-radius:18px;width:100%;max-width:380px">
+    <h2 style="color:#061f38;margin-top:0">RESET PASSWORD</h2>
+    <p style="color:#718096">Enter your registered rider email address. We will send you a recovery code.</p>
+
+    <label>Email address</label>
+    <input id="forgotEmail" type="email" required style="width:100%;padding:13px;margin:8px 0 16px;border:1px solid #dce4ed;border-radius:9px">
+
+    <button type="submit" style="width:100%;padding:14px;background:#ff8500;color:#061f38;border:0;border-radius:9px;font-weight:bold">SEND RECOVERY CODE</button>
+
+    <p id="forgotMessage" style="color:#bd3d36;font-size:13px"></p>
+
+    <p style="text-align:center">
+      <a href="#" onclick="backToRiderLogin();return false;" style="color:#0d365b;font-size:13px;font-weight:bold;text-decoration:none">Back to Login</a>
+    </p>
+  </form>
+</div>
+  <div id="resetPasswordScreen" style="display:none;min-height:100vh;place-items:center;padding:20px;background:#061f38;font-family:Arial,sans-serif">
+  <form id="resetPasswordForm" style="background:white;padding:28px;border-radius:18px;width:100%;max-width:380px">
+    <h2 style="color:#061f38;margin-top:0">CREATE NEW PASSWORD</h2>
+    <p style="color:#718096">Enter the recovery code sent to your email and choose a new password.</p>
+
+    <label>Email address</label>
+    <input id="resetEmail" type="email" required readonly style="width:100%;padding:13px;margin:8px 0 16px;border:1px solid #dce4ed;border-radius:9px">
+
+    <label>Recovery code</label>
+    <input id="resetCode" type="text" inputmode="numeric" maxlength="6" required style="width:100%;padding:13px;margin:8px 0 16px;border:1px solid #dce4ed;border-radius:9px">
+
+    <label>New password</label>
+    <input id="newPassword" type="password" minlength="10" required style="width:100%;padding:13px;margin:8px 0 16px;border:1px solid #dce4ed;border-radius:9px">
+
+    <label>Confirm new password</label>
+    <input id="confirmPassword" type="password" minlength="10" required style="width:100%;padding:13px;margin:8px 0 16px;border:1px solid #dce4ed;border-radius:9px">
+
+    <button type="submit" style="width:100%;padding:14px;background:#ff8500;color:#061f38;border:0;border-radius:9px;font-weight:bold">RESET PASSWORD</button>
+
+    <p id="resetMessage" style="color:#bd3d36;font-size:13px"></p>
+
+    <p style="text-align:center">
+      <a href="#" onclick="backToRiderLogin();return false;" style="color:#0d365b;font-size:13px;font-weight:bold;text-decoration:none">Back to Login</a>
+    </p>
   </form>
 </div>
 <div class="app" id="riderApp" style="display:none">
