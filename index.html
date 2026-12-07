@@ -763,8 +763,12 @@ function render() {
 
 /* PROFILE */
 
-document.getElementById('profileForm').addEventListener('submit', e => {
+document.getElementById('profileForm').addEventListener('submit', async e => {
   e.preventDefault();
+
+  const button = e.target.querySelector('button[type="submit"]');
+  button.disabled = true;
+  button.textContent = 'Saving...';
 
   profile = {
     name: nameInput.value.trim(),
@@ -775,12 +779,28 @@ document.getElementById('profileForm').addEventListener('submit', e => {
     area: areaInput.value.trim()
   };
 
-  localStorage.setItem('sfRiderProfile', JSON.stringify(profile));
+  try {
+    await apiRequest('update_rider_profile', {
+      method: 'POST',
+      body: JSON.stringify({
+        vehicle_type: profile.vehicle,
+        vehicle_registration: profile.reg
+      })
+    });
 
-  render();
-  toast('Rider profile saved.');
+    localStorage.setItem('sfRiderProfile', JSON.stringify(profile));
+
+    render();
+    toast('Rider details saved successfully.');
+
+  } catch (error) {
+    toast('Could not save vehicle details: ' + error.message);
+
+  } finally {
+    button.disabled = false;
+    button.textContent = 'Save rider details';
+  }
 });
-
 document.getElementById('nameInput').value = profile.name;
 document.getElementById('phoneInput').value = profile.phone;
 document.getElementById('emailInput').value = profile.email;
