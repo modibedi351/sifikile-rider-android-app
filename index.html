@@ -557,6 +557,14 @@ async function loadJobs() {
   }
 }
 
+function viewDeliveryProof(id) {
+  const url = API_URL +
+    '?action=view_delivery_proof&delivery_id=' +
+    encodeURIComponent(id);
+
+  window.open(url, '_blank');
+}
+
 /* DELIVERY CARDS */
 
 function jobCard(j, mode) {
