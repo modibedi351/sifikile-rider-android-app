@@ -590,8 +590,12 @@ function jobCard(j, mode) {
         ${mode === 'open'
           ? `<button class="btn small" onclick="acceptJob('${j.id}')">Accept job</button>`
           : mode === 'active'
-            ? `
-              ${j.status === 'ACCEPTED'
+  ? `
+      <button class="btn ghost small" onclick="viewDeliveryProof('${j.id}')">
+        View order screenshot
+      </button>
+
+      ${j.status === 'ACCEPTED'
                 ? `<button class="btn small" onclick="updateJob('${j.id}','PICKED UP')">Mark picked up</button>`
                 : ''}
               ${j.status === 'PICKED UP'
