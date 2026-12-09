@@ -558,6 +558,7 @@ async function loadJobs() {
 }
 
 
+
 async function viewDeliveryProof(id) {
   try {
     const url = API_URL +
@@ -578,24 +579,94 @@ async function viewDeliveryProof(id) {
     const blob = await response.blob();
     const imageUrl = URL.createObjectURL(blob);
 
-    const newWindow = window.open(imageUrl, '_blank');
+    const viewer = window.open('', '_blank');
 
-    if (!newWindow) {
+    if (!viewer) {
       URL.revokeObjectURL(imageUrl);
       alert('Please allow pop-ups to view the screenshot.');
       return;
     }
 
-    newWindow.addEventListener('pagehide', () => {
+    viewer.document.write(`
+      <!DOCTYPE html>
+      <html>
+      <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Order Proof</title>
+        <style>
+          * {
+            box-sizing: border-box;
+          }
+
+          body {
+            margin: 0;
+            background: #111;
+            color: white;
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+          }
+
+          .toolbar {
+            padding: 14px;
+            background: #202020;
+            display: flex;
+            align-items: center;
+          }
+
+          .back-btn {
+            background: #fff;
+            color: #111;
+            border: none;
+            padding: 11px 20px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: bold;
+          }
+
+          .image-area {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 12px;
+            overflow: auto;
+          }
+
+          img {
+            display: block;
+            max-width: 100%;
+            max-height: calc(100vh - 85px);
+            width: auto;
+            height: auto;
+            object-fit: contain;
+          }
+        </style>
+      </head>
+      <body>
+        <div class="toolbar">
+          <button class="back-btn" onclick="window.close()">← Back</button>
+        </div>
+
+        <div class="image-area">
+          <img src="${imageUrl}" alt="Order proof screenshot">
+        </div>
+      </body>
+      </html>
+    `);
+
+    viewer.document.close();
+
+    viewer.addEventListener('pagehide', () => {
       URL.revokeObjectURL(imageUrl);
     }, { once: true });
 
   } catch (error) {
     console.error('Proof image error:', error);
-    alert('Unable to load order screenshot. Please try again.');
+    alert('Unable to load order screenshot.');
   }
 }
-
 
 /* DELIVERY CARDS */
 
