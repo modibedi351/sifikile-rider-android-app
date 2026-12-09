@@ -557,13 +557,45 @@ async function loadJobs() {
   }
 }
 
-function viewDeliveryProof(id) {
-  const url = API_URL +
-    '?action=view_delivery_proof&delivery_id=' +
-    encodeURIComponent(id);
 
-  window.open(url, '_blank');
+async function viewDeliveryProof(id) {
+  try {
+    const url = API_URL +
+      '?action=view_delivery_proof&delivery_id=' +
+      encodeURIComponent(id);
+
+    const response = await fetch(url, {
+      method: 'GET',
+      credentials: 'include'
+    });
+
+    if (!response.ok) {
+      const error = await response.json().catch(() => ({}));
+      alert(error.error || 'Could not load order screenshot.');
+      return;
+    }
+
+    const blob = await response.blob();
+    const imageUrl = URL.createObjectURL(blob);
+
+    const newWindow = window.open(imageUrl, '_blank');
+
+    if (!newWindow) {
+      URL.revokeObjectURL(imageUrl);
+      alert('Please allow pop-ups to view the screenshot.');
+      return;
+    }
+
+    newWindow.addEventListener('pagehide', () => {
+      URL.revokeObjectURL(imageUrl);
+    }, { once: true });
+
+  } catch (error) {
+    console.error('Proof image error:', error);
+    alert('Unable to load order screenshot. Please try again.');
+  }
 }
+
 
 /* DELIVERY CARDS */
 
