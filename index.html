@@ -1,956 +1,499 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#061f38">
-<title>Sifikile Fleet | Rider</title>
+<title>MzansiGo | Bike Delivery</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
-:root{--navy:#061f38;--navy2:#0d365b;--orange:#ff8500;--paper:#f3f6fa;--ink:#10243a;--muted:#718096;--line:#dce4ed;--white:#fff;--green:#168653;--red:#bd3d36}
-*{box-sizing:border-box}body{margin:0;background:#e8edf3;color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:0}
-.app{max-width:1200px;min-height:100vh;margin:auto;background:var(--paper);display:grid;grid-template-columns:245px 1fr;box-shadow:0 12px 50px #061f3818}
-.sidebar{background:var(--navy);color:white;padding:25px 17px;display:flex;flex-direction:column;gap:26px}.brand{display:flex;align-items:center;gap:11px;padding:4px 8px}.logo{width:43px;height:43px;border-radius:14px;background:var(--orange);display:grid;place-items:center;color:var(--navy);font-size:25px;font-weight:950}.brand strong{display:block;font-size:15px;letter-spacing:.7px}.brand small{color:#c7d3df;font-size:10px;letter-spacing:2px}.nav-label{font-size:10px;color:#9fb2c7;letter-spacing:1.8px;padding:0 12px;margin-bottom:-15px}.nav{display:grid;gap:7px}.nav button{background:transparent;color:#e1eaf3;text-align:left;padding:13px 14px;border-radius:12px;display:flex;align-items:center;gap:12px;font-weight:650}.nav button.active,.nav button:hover{background:#ffffff18;color:var(--orange)}.nav span{font-size:19px;width:22px;text-align:center}.side-bottom{margin-top:auto;border-top:1px solid #ffffff25;padding:17px 10px;color:#c7d3df;font-size:12px;line-height:1.6}
-.main{padding:25px 30px 40px;min-width:0;padding-bottom:140px;}.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:23px;gap:12px}.eyebrow{font-size:10px;color:var(--muted);letter-spacing:1.6px;font-weight:850}.topbar h1{font-size:25px;margin:5px 0 0;letter-spacing:-.7px}.profile{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:750}.avatar{width:39px;height:39px;border-radius:50%;background:var(--orange);display:grid;place-items:center;color:var(--navy);font-weight:950}.online{display:flex;align-items:center;gap:7px;color:var(--green);font-size:11px;font-weight:850}.dot{width:8px;height:8px;border-radius:50%;background:#19a66b}
-.page{display:none}.page.active{display:block}.hero{background:linear-gradient(115deg,var(--navy),var(--navy2));border-radius:21px;color:white;padding:25px 27px;display:grid;grid-template-columns:1.25fr .75fr;gap:15px;overflow:hidden;position:relative;min-height:185px}.hero h2{font-size:29px;line-height:1.12;margin:9px 0 10px;max-width:450px;letter-spacing:-.8px}.hero p{color:#d8e3ee;font-size:13px;max-width:450px;line-height:1.6}.orange{color:var(--orange)}.hero-art{display:grid;place-items:center;font-size:92px;filter:drop-shadow(0 15px 10px #0005);transform:rotate(-8deg)}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}.stat{background:white;border:1px solid var(--line);border-radius:15px;padding:15px}.stat small{color:var(--muted);font-size:10px;font-weight:750;letter-spacing:.6px}.stat b{font-size:23px;display:block;margin:5px 0}.stat em{font-style:normal;color:var(--muted);font-size:11px}
-.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;margin-top:17px}.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:19px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}.panel h3{margin:0;font-size:16px}.sub{color:var(--muted);font-size:11px;margin-top:4px}.btn{background:var(--orange);color:var(--navy);font-weight:900;border-radius:10px;padding:11px 15px}.btn.dark{background:var(--navy);color:white}.btn.ghost{background:#eaf0f6;color:var(--navy)}.btn.green{background:#e3f5eb;color:#116a40}.btn.red{background:#fff0ef;color:var(--red)}.btn.small{padding:8px 11px;font-size:11px}.btn.full{width:100%;margin-top:12px}.pill{font-size:9px;background:#fff0df;color:#925000;padding:6px 9px;border-radius:30px;font-weight:900;white-space:nowrap}.pill.green{background:#e3f5eb;color:#116a40}.pill.blue{background:#e8f0fa;color:#25527d}
-.list{display:grid;gap:10px}.job{border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:11px}.job-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.job strong{font-size:13px}.job small{display:block;color:var(--muted);font-size:11px;line-height:1.5;margin-top:4px}.route{display:grid;grid-template-columns:18px 1fr;gap:7px;font-size:12px;line-height:1.5}.route .pins{color:var(--orange);font-size:14px}.job-bottom{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}.pay{font-size:20px;font-weight:950;color:var(--navy)}.actions{display:flex;gap:7px;flex-wrap:wrap}.notice{padding:11px 13px;border-radius:11px;background:#fff3e5;color:#804600;font-size:11px;line-height:1.5;margin-top:12px}.empty{padding:25px;text-align:center;color:var(--muted);font-size:12px;border:1px dashed var(--line);border-radius:12px}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:grid;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:10px;color:#596777;font-weight:850}.field input,.field select{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;background:#f9fbfd;outline:none;color:var(--ink)}.field input:focus,.field select:focus{border-color:var(--orange);box-shadow:0 0 0 3px #ff850028}
-.earnings-hero{background:var(--navy);color:white;border-radius:17px;padding:22px}.earnings-hero small{color:#cbd7e3;font-size:11px}.earnings-hero strong{font-size:34px;display:block;margin:7px 0}.earnings-hero p{font-size:11px;color:#cbd7e3;margin:0}.two{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:14px}.mini-stat{background:#f7f9fc;border:1px solid var(--line);padding:15px;border-radius:13px}.mini-stat b{font-size:19px;display:block;margin-top:5px}.transaction{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:12px}.transaction:last-child{border:0}.transaction small{display:block;color:var(--muted);margin-top:4px}.positive{color:var(--green);font-weight:900}
-.toggle{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:800}.toggle input{accent-color:var(--green);width:18px;height:18px}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--navy);color:white;padding:12px 17px;border-radius:11px;box-shadow:0 8px 30px #0003;display:none;z-index:10;font-size:12px;max-width:90%;text-align:center}.mobilebar{display:none}
-@media(max-width:800px){.app{display:block}.sidebar{display:none}.main{padding:40px 16px 150px}.topbar h1{font-size:21px}.hero{grid-template-columns:1fr;min-height:0;padding:21px}.hero h2{font-size:26px}.hero-art{position:absolute;right:14px;bottom:0;font-size:62px;opacity:.45}.grid{grid-template-columns:1fr}.stats{gap:7px}.stat{padding:11px}.stat b{font-size:18px}.mobilebar{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--navy);padding:8px 4px calc(8px + env(safe-area-inset-bottom));justify-content:space-around;z-index:5}.mobilebar button{background:transparent;color:#e1eaf3;font-size:9px;display:grid;gap:3px;justify-items:center}.mobilebar button span{font-size:19px}.mobilebar button.active{color:var(--orange)}}
-@media(max-width:430px){.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.stats{grid-template-columns:repeat(3,1fr)}.stat small{font-size:8px}.stat b{font-size:16px}.two{gap:8px}.mini-stat{padding:12px}}
+:root{--ink:#10243a;--navy:#061f38;--navy2:#0b3154;--orange:#ff8500;--paper:#f3f6fa;--muted:#6f7d8c;--line:#dce4ed;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#e8edf3;color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer;border:0}button:disabled{opacity:.6;cursor:not-allowed}
+.app{max-width:1180px;min-height:100vh;margin:auto;background:var(--paper);display:grid;grid-template-columns:250px 1fr;box-shadow:0 12px 50px #061f3818}
+.sidebar{background:var(--navy);color:white;padding:26px 18px;display:flex;flex-direction:column;gap:28px}
+.brand{display:flex;align-items:center;gap:11px;padding:4px 8px}.logo{width:43px;height:43px;border-radius:14px;background:var(--orange);display:grid;place-items:center;color:var(--navy);font-size:25px;font-weight:900;transform:rotate(-4deg)}.brand strong{display:block;font-size:15px;letter-spacing:.7px}.brand small{color:#c7d3df;font-size:10px;letter-spacing:2px}
+.nav-label{font-size:10px;color:#9fb2c7;letter-spacing:1.8px;padding:0 12px;margin-bottom:-15px}.nav{display:grid;gap:7px}.nav button{background:transparent;color:#e1eaf3;text-align:left;padding:13px 14px;border-radius:12px;display:flex;align-items:center;gap:12px;font-weight:600}.nav button.active,.nav button:hover{background:#ffffff18;color:var(--orange)}.nav span{font-size:18px;width:22px;text-align:center}.side-bottom{margin-top:auto;border-top:1px solid #ffffff25;padding:18px 10px;color:#c7d3df;font-size:12px;line-height:1.6}
+.main{padding:26px 32px 140px;min-width:0}.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:32px;gap:12px}.eyebrow{font-size:11px;color:var(--muted);letter-spacing:1.6px;font-weight:800}.topbar h1{font-size:25px;margin:5px 0 0;letter-spacing:-.7px}.profile{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700}.avatar{width:38px;height:38px;border-radius:50%;background:var(--orange);display:grid;place-items:center;color:var(--navy);font-weight:900}
+.page{display:none}.page.active{display:block}.hero{background:linear-gradient(115deg,var(--navy),#0d365b);border-radius:22px;color:white;padding:28px;display:grid;grid-template-columns:1.2fr .8fr;gap:20px;overflow:hidden;position:relative;min-height:210px}.hero:after{content:"";position:absolute;width:250px;height:250px;border:1px solid #ffffff20;border-radius:50%;right:8%;top:-95px;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff06}.hero h2{font-size:30px;line-height:1.12;margin:9px 0 12px;max-width:430px;letter-spacing:-1px}.hero p{color:#d8e3ee;font-size:13px;max-width:420px;line-height:1.6}.lime{color:var(--orange)}.hero-art{display:grid;place-items:center;font-size:100px;z-index:1;filter:drop-shadow(0 15px 10px #0005);transform:rotate(-9deg)}
+.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;margin-top:19px}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:21px;min-width:0}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:17px}.panel h3{margin:0;font-size:16px}.sub{color:var(--muted);font-size:12px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:grid;gap:7px;min-width:0}.field.full{grid-column:1/-1}.field label{font-size:11px;color:#59645c;font-weight:800}.field input,.field select{width:100%;min-width:0;border:1px solid var(--line);border-radius:11px;padding:12px;background:#f9fbfd;outline:none;color:var(--ink)}.field input:focus,.field select:focus{border-color:var(--orange);box-shadow:0 0 0 3px #ff850028}
+.btn{background:var(--orange);color:var(--navy);font-weight:900;border-radius:11px;padding:13px 18px}.btn:hover{filter:brightness(.96)}.btn.dark{background:var(--navy);color:white}.btn.ghost{background:#e8eef5;color:var(--navy)}.btn.full{width:100%;margin-top:14px}.btn.small{padding:9px 12px;font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.stat{background:white;border:1px solid var(--line);border-radius:15px;padding:15px}.stat b{font-size:22px;display:block;margin:5px 0}.stat small{color:var(--muted);font-size:11px}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.quick button{background:#f4f7fa;border:1px solid var(--line);border-radius:13px;padding:15px 9px;text-align:center;color:var(--navy);font-weight:800}.quick i{font-style:normal;font-size:24px;display:block;margin-bottom:8px}
+.list{display:grid;gap:10px}.order{border:1px solid var(--line);border-radius:13px;padding:13px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.order-info{min-width:0;flex:1}.order strong{font-size:13px}.order small{display:block;color:var(--muted);margin-top:4px;font-size:11px;overflow-wrap:anywhere}.pill{font-size:10px;background:#fff0df;color:#9a4d00;padding:6px 9px;border-radius:30px;font-weight:900;white-space:nowrap}
+.notice{padding:12px 14px;border-radius:12px;background:#fff3e5;color:#804600;font-size:12px;line-height:1.6;margin-top:12px;overflow-wrap:anywhere}.notice.info{background:#eef5fb;color:#24445f}.notice.success{background:#e8f7ef;color:#17633e}.notice.error{background:#fff0f0;color:#a32121}
+.track-steps{display:flex;justify-content:space-between;gap:5px;margin:20px 0}.step{flex:1;text-align:center;font-size:10px;color:var(--muted)}.step b{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#e8eef5;margin:0 auto 7px}.step.done b{background:var(--orange);color:var(--navy)}
+.menu-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.menu-card{background:white;border:1px solid var(--line);border-radius:15px;padding:17px}.menu-card .emoji{font-size:30px}.menu-card h4{margin:10px 0 5px}.menu-card p{font-size:12px;color:var(--muted);line-height:1.5}.menu-card .price{font-weight:900;color:var(--navy)}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--navy);color:white;padding:13px 18px;border-radius:12px;box-shadow:0 8px 30px #0003;display:none;z-index:5000;font-size:13px;max-width:calc(100% - 30px);text-align:center}
+.autocomplete-field{position:relative}.suggestions{display:none;position:absolute;top:calc(100% + 4px);left:0;right:0;background:white;border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px #0002;z-index:9999;max-height:260px;overflow-y:auto}.suggestion-item{display:flex;align-items:flex-start;gap:12px;padding:13px 14px;cursor:pointer;border-bottom:1px solid #edf0f4;color:var(--ink)}.suggestion-item:last-child{border-bottom:0}.suggestion-item:active{background:#f0f5fa}.suggestion-icon{font-size:18px}.suggestion-main{font-weight:700;font-size:14px}.suggestion-secondary{color:#718096;font-size:12px;margin-top:4px}
+.proof-upload-card{width:100%;display:flex;flex-direction:column;gap:10px}.proof-upload-description{color:#718096;font-size:12px;line-height:1.6;margin:0}.proof-upload-control{position:relative;width:100%}.proof-file-input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}.proof-upload-button{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;padding:14px;border:1.5px dashed var(--orange);border-radius:13px;background:#fff8ef;color:var(--navy);font-size:14px;font-weight:800;cursor:pointer}.proof-upload-icon{font-size:21px;color:var(--orange)}.proof-file-name{display:none;padding:10px 12px;background:#f3f6fa;border:1px solid var(--line);border-radius:10px;font-size:12px;overflow-wrap:anywhere}.proof-file-name.visible{display:block}.proof-preview-card{display:none;width:100%;padding:12px;background:#f8fafc;border:1px solid var(--line);border-radius:15px;gap:12px}.proof-preview-card.visible{display:flex;flex-direction:column}.proof-preview-heading,.proof-preview-footer{display:flex;align-items:center;justify-content:space-between;gap:8px}.proof-preview-heading strong{font-size:13px}.proof-ready{color:#167447;background:#e8f7ef;padding:5px 9px;border-radius:20px;font-size:10px;font-weight:800}.proof-image-stage{width:100%;min-height:100px;max-height:390px;display:flex;align-items:center;justify-content:center;padding:8px;overflow:hidden;background:#e9eef4;border:1px solid var(--line);border-radius:11px}.proof-preview-image{display:block;width:auto;height:auto;max-width:100%;max-height:360px;object-fit:contain;object-position:center;border-radius:6px}.proof-preview-footer small{color:#718096;font-size:11px}.proof-remove-button,.cancel-booking-btn{padding:9px 12px;background:#fff0f0;color:#b42318;border:1px solid #f5d0ce;border-radius:9px;font-size:11px;font-weight:800}.cancel-booking-btn{background:transparent;color:#b42318;margin-left:auto}.cancel-booking-btn:hover{background:#fff0f0}
+.mobilebar{display:none}
+@media(max-width:800px){.app{display:block}.sidebar{display:none}.main{padding:40px 16px 140px}.topbar h1{font-size:21px}.hero{grid-template-columns:1fr;min-height:0;padding:22px}.hero h2{font-size:27px}.hero-art{position:absolute;right:15px;bottom:0;font-size:65px;opacity:.55}.grid{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:12px}.stat b{font-size:18px}.menu-cards{grid-template-columns:1fr 1fr}.mobilebar{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--navy);padding:8px 5px calc(8px + env(safe-area-inset-bottom));justify-content:space-around;z-index:2000}.mobilebar button{background:transparent;color:#e1eaf3;font-size:10px;display:grid;gap:3px;justify-items:center}.mobilebar button span{font-size:19px}.mobilebar button.active{color:var(--orange)}}
+@media(max-width:430px){.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.quick{gap:6px}.quick button{font-size:11px;padding:12px 5px}.menu-cards{grid-template-columns:1fr 1fr}.proof-preview-card{padding:10px}.proof-image-stage{max-height:350px}.proof-preview-image{max-height:320px}.order{align-items:flex-start}.topbar{align-items:flex-start}}
 </style>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
 <body>
-<div id="loginScreen" style="min-height:100vh;display:grid;place-items:center;padding:20px;background:#061f38;font-family:Arial,sans-serif">
-  <form id="loginForm" style="background:white;padding:28px;border-radius:18px;width:100%;max-width:380px">
-    <h2 style="color:#061f38;margin-top:0">MZANSI GO</h2>
-    <p style="color:#718096">Rider Partner Login</p>
-    <label>Email address</label>
-    <input id="loginEmail" type="email" required style="width:100%;padding:13px;margin:8px 0 16px;border:1px solid #dce4ed;border-radius:9px">
-    <label>Password</label>
-    <input id="loginPassword" type="password" required style="width:100%;padding:13px;margin:8px 0 16px;border:1px solid #dce4ed;border-radius:9px">
-<button type="submit" style="width:100%;padding:14px;background:#ff8500;color:#061f38;border:0;border-radius:9px;font-weight:bold">LOG IN</button>
-
-<p style="text-align:center;margin:16px 0 8px">
-  <a href="#" onclick="showForgotPassword();return false;"
-     style="color:#0d365b;font-size:13px;font-weight:bold;text-decoration:none">
-    Forgot Password?
-  </a>
-</p>
-
-<p id="loginMessage" style="color:#bd3d36;font-size:13px"></p>
-  </form>
-</div>
-  <div id="forgotPasswordScreen" style="display:none;min-height:100vh;place-items:center;padding:20px;background:#061f38;font-family:Arial,sans-serif">
-  <form id="forgotPasswordForm" style="background:white;padding:28px;border-radius:18px;width:100%;max-width:380px">
-    <h2 style="color:#061f38;margin-top:0">RESET PASSWORD</h2>
-    <p style="color:#718096">Enter your registered rider email address. We will send you a recovery code.</p>
-
-    <label>Email address</label>
-    <input id="forgotEmail" type="email" required style="width:100%;padding:13px;margin:8px 0 16px;border:1px solid #dce4ed;border-radius:9px">
-
-    <button type="submit" style="width:100%;padding:14px;background:#ff8500;color:#061f38;border:0;border-radius:9px;font-weight:bold">SEND RECOVERY CODE</button>
-
-    <p id="forgotMessage" style="color:#bd3d36;font-size:13px"></p>
-
-    <p style="text-align:center">
-      <a href="#" onclick="backToRiderLogin();return false;" style="color:#0d365b;font-size:13px;font-weight:bold;text-decoration:none">Back to Login</a>
-    </p>
-  </form>
-</div>
-  <div id="resetPasswordScreen" style="display:none;min-height:100vh;place-items:center;padding:20px;background:#061f38;font-family:Arial,sans-serif">
-  <form id="resetPasswordForm" style="background:white;padding:28px;border-radius:18px;width:100%;max-width:380px">
-    <h2 style="color:#061f38;margin-top:0">CREATE NEW PASSWORD</h2>
-    <p style="color:#718096">Enter the recovery code sent to your email and choose a new password.</p>
-
-    <label>Email address</label>
-    <input id="resetEmail" type="email" required readonly style="width:100%;padding:13px;margin:8px 0 16px;border:1px solid #dce4ed;border-radius:9px">
-
-    <label>Recovery code</label>
-    <input id="resetCode" type="text" inputmode="numeric" maxlength="6" required style="width:100%;padding:13px;margin:8px 0 16px;border:1px solid #dce4ed;border-radius:9px">
-
-    <label>New password</label>
-    <input id="newPassword" type="password" minlength="10" required style="width:100%;padding:13px;margin:8px 0 16px;border:1px solid #dce4ed;border-radius:9px">
-
-    <label>Confirm new password</label>
-    <input id="confirmPassword" type="password" minlength="10" required style="width:100%;padding:13px;margin:8px 0 16px;border:1px solid #dce4ed;border-radius:9px">
-
-    <button type="submit" style="width:100%;padding:14px;background:#ff8500;color:#061f38;border:0;border-radius:9px;font-weight:bold">RESET PASSWORD</button>
-
-    <p id="resetMessage" style="color:#bd3d36;font-size:13px"></p>
-
-    <p style="text-align:center">
-      <a href="#" onclick="backToRiderLogin();return false;" style="color:#0d365b;font-size:13px;font-weight:bold;text-decoration:none">Back to Login</a>
-    </p>
-  </form>
-</div>
-<div class="app" id="riderApp" style="display:none">
+<div class="app">
 <aside class="sidebar">
- <div class="brand"><div class="logo">S</div><div><strong>SIFIKILE FLEET</strong><small>RIDER PARTNER</small></div></div>
- <div class="nav-label">RIDER WORKSPACE</div>
+ <div class="brand"><div class="logo">S</div><div><strong>SIFIKILE FLEET</strong><small>ON THE MOVE</small></div></div>
+ <div class="nav-label">CUSTOMER APP</div>
  <nav class="nav">
-  <button class="active" data-page="home"><span>⌂</span>Dashboard</button>
-  <button data-page="jobs"><span>⌁</span>Available jobs</button>
-  <button data-page="active"><span>🏍</span>My deliveries</button>
-  <button data-page="earnings"><span>R</span>Earnings</button>
-  <button data-page="profile"><span>◎</span>Rider profile</button>
+  <button class="active" data-page="home"><span>⌂</span> Overview</button>
+  <button data-page="book"><span>＋</span> Book a delivery</button>
+  <button data-page="track"><span>⌖</span> Track delivery</button>
+  <button data-page="orders"><span>▤</span> My deliveries</button>
+  <button data-page="services"><span>◈</span> Services & rates</button>
+  <button data-page="account"><span>◎</span> My account</button>
  </nav>
- <div class="side-bottom">Ride smart. Earn more.<br><b class="orange">Sifikile Fleet & Management</b><br><small>Rider app • Demo mode</small></div>
+ <div class="side-bottom">Fast, reliable bike deliveries.<br><b class="lime">Sifikile Fleet & Management</b><br><small>Customer app</small></div>
 </aside>
 <main class="main">
-<header class="topbar"><div><div class="eyebrow">MZANSI GO / RIDER PARTNER</div><h1 id="pageTitle">Rider dashboard</h1></div><div class="profile"><div class="avatar" id="avatar">TR</div><div><div id="riderName">Thabo Rider</div><div class="online"><span class="dot" id="onlineDot"></span><span id="onlineText">ONLINE</span></div></div></div></header>
+<header class="topbar"><div><div class="eyebrow">MZANSI GO / BIKE DELIVERY</div><h1 id="pageTitle">Good day 👋</h1></div><div class="profile"><div class="avatar">SF</div><span>Guest customer</span></div></header>
 <section class="page active" id="home">
- <div class="hero"><div><div class="eyebrow orange">YOUR NEXT DELIVERY STARTS HERE</div><h2>Ride. Deliver.<br><span class="orange">Earn on your terms.</span></h2><p>Find nearby delivery jobs, accept offers or counter-offer a fare that works for you. Keep track of every rand you earn.</p><button class="btn" onclick="showPage('jobs')">Find available jobs →</button></div><div class="hero-art">🏍️</div></div>
- <div class="stats">
-  <div class="stat"><small>TODAY'S EARNINGS</small><b id="todayTotal">R0.00</b><em>Completed jobs</em></div>
-  <div class="stat"><small>ACTIVE DELIVERIES</small><b id="activeCount">0</b><em>Accepted by you</em></div>
-  <div class="stat"><small>AVAILABLE JOBS</small><b id="availableCount">0</b><em>Ready to offer</em></div>
+ <div class="hero"><div><div class="eyebrow lime">YOUR CITY. YOUR DELIVERY.</div><h2>Move it smarter.<br><span class="lime">Deliver with Sifikile.</span></h2><p>Book a nearby motorbike courier for documents, parcels, food and everyday deliveries. Quick pickups. Reliable riders.</p><button class="btn" onclick="showPage('book')">Book a bike delivery&nbsp; →</button></div><div class="hero-art">🏍️</div></div>
+ <div class="stats"><div class="stat"><small>DELIVERY TYPE</small><b>🏍️ Bike</b><small>Motorbike courier</small></div><div class="stat"><small>BOOKING</small><b>24/7*</b><small>Request anytime</small></div><div class="stat"><small>TRACKING</small><b>Live*</b><small>When rider GPS is active</small></div></div>
+ <div class="grid"><div class="panel"><div class="panel-head"><h3>Start a delivery</h3><span class="sub">A few quick steps</span></div><div class="quick"><button onclick="showPage('book')"><i>📦</i>Parcel</button><button onclick="showPage('book')"><i>📄</i>Documents</button><button onclick="showPage('book')"><i>🍔</i>Food</button></div><div class="notice">Convenient deliveries with local riders, easy booking and updates from pickup to drop-off.</div></div>
+ <div class="panel"><div class="panel-head"><h3>Recent activity</h3><span class="sub">Your account</span></div><div class="list" id="recentList"><div class="order"><div><strong>No deliveries yet</strong><small>Your bookings will appear here</small></div></div></div></div></div>
+</section>
+<section class="page" id="book">
+ <div class="panel"><div class="panel-head"><div><h3>Book a bike delivery</h3><div class="sub">Enter pickup and drop-off details</div></div><span class="pill">MOTORBIKE</span></div>
+ <form id="bookingForm"><div class="form-grid">
+<div class="field autocomplete-field"><label for="pickup">Pickup address</label><input id="pickup" required autocomplete="off" placeholder="e.g. Kagiso, street / business"><div id="pickupSuggestions" class="suggestions"></div></div>
+<div class="field autocomplete-field"><label for="dropoff">Drop-off address</label><input id="dropoff" required autocomplete="off" placeholder="e.g. Krugersdorp, street"><div id="dropoffSuggestions" class="suggestions"></div></div>
+ <div class="field"><label for="kind">What are we delivering?</label><select id="kind"><option>Parcel</option><option>Documents</option><option>Food</option><option>Groceries</option><option>Other small item</option></select></div>
+ <div class="field"><label for="recipient">Recipient name</label><input id="recipient" required placeholder="Person receiving"></div>
+ <div class="field"><label for="phone">Recipient phone</label><input id="phone" required type="tel" placeholder="e.g. 07X XXX XXXX"></div>
+ <div class="field"><label for="urgency">Delivery urgency</label><select id="urgency"><option>Standard</option><option>Express</option></select></div>
+ <div class="field full"><label for="notes">Delivery instructions (optional)</label><input id="notes" placeholder="Gate code, landmarks, handling instructions"></div>
+ <div class="field full"><label>Proof of order (optional)</label><div class="proof-upload-card">
+ <p class="proof-upload-description">Upload a screenshot of your restaurant or shop order confirmation. Your rider can show it when collecting your order. JPG, PNG or WebP, maximum 5 MB.</p>
+ <div class="proof-upload-control"><input class="proof-file-input" type="file" id="proofOfOrder" accept="image/jpeg,image/png,image/webp"><label class="proof-upload-button" for="proofOfOrder"><span class="proof-upload-icon">＋</span> Choose order screenshot</label></div>
+ <div id="proofFileName" class="proof-file-name"></div>
+ <div id="proofPreview" class="proof-preview-card"><div class="proof-preview-heading"><strong>Screenshot preview</strong><span class="proof-ready">READY</span></div><div class="proof-image-stage"><img id="proofPreviewImage" class="proof-preview-image" alt="Proof of order preview"></div><div class="proof-preview-footer"><small>Check that the screenshot is readable.</small><button type="button" class="proof-remove-button" onclick="removeProofOfOrder()">Remove</button></div></div>
+ </div></div>
+ </div><div class="notice">Standard: R35 base fee + R8/km. Express: R50 base fee + R10/km. Final fare is calculated by the server.</div>
+ <div id="fareQuote" class="notice" style="display:none"></div>
+ <button class="btn full" id="bookingSubmit" type="submit">Calculate delivery fare →</button></form></div>
+</section>
+<section class="page" id="track">
+ <div class="panel"><div class="panel-head"><div><h3>Track your delivery</h3><div class="sub">Follow the progress of your parcel</div></div><span class="pill">ORDER TRACKING</span></div>
+ <div class="field"><label for="trackCode">Enter your delivery number</label><input id="trackCode" placeholder="e.g. SF-00001"></div><button class="btn dark full" id="trackButton" type="button" onclick="trackOrder()">Track delivery</button><div id="trackResult"></div></div>
+ <div class="panel" style="margin-top:16px"><div class="panel-head"><h3>Live rider location</h3><span class="pill" id="liveGpsStatus">WAITING</span></div>
+ <div id="liveTrackingMap" style="width:100%;height:300px;border-radius:14px;background:#e8edf2;display:flex;align-items:center;justify-content:center;text-align:center;padding:15px">Enter your delivery number and tap Track delivery to view your rider's location.</div>
+ <p id="liveTrackingMessage" class="sub" style="margin-top:10px">The rider's location will appear when a rider is assigned and GPS is active.</p></div>
+</section>
+<section class="page" id="orders"><div class="panel"><div class="panel-head"><div><h3>My deliveries</h3><div class="sub">Your booking history</div></div><button class="btn" onclick="showPage('book')">＋ New booking</button></div><div class="list" id="ordersList"><div class="order"><div><strong>No deliveries booked</strong><small>New bookings will show here.</small></div></div></div></div></section>
+<section class="page" id="services"><div class="panel-head"><div><h3>Delivery services</h3><div class="sub">Motorbike courier service options</div></div></div><div class="menu-cards">
+ <div class="menu-card"><div class="emoji">📦</div><h4>Parcel delivery</h4><p>Small packages and everyday items delivered by bike.</p><div class="price">From R35*</div></div>
+ <div class="menu-card"><div class="emoji">📄</div><h4>Document courier</h4><p>Important paperwork and envelopes with recipient details.</p><div class="price">From R35*</div></div>
+ <div class="menu-card"><div class="emoji">🍔</div><h4>Food delivery</h4><p>Restaurant meals and takeaway orders delivered to your door.</p><div class="price">From R35*</div></div>
+ <div class="menu-card"><div class="emoji">🛒</div><h4>Small shopping</h4><p>Convenient local grocery and shop collections.</p><div class="price">From R35*</div></div>
+ <div class="menu-card"><div class="emoji">⚡</div><h4>Express rider</h4><p>Priority pickup for time-sensitive local deliveries.</p><div class="price">From R50*</div></div>
+ <div class="menu-card"><div class="emoji">🏍️</div><h4>Business courier</h4><p>On-demand bike deliveries for shops and local businesses.</p><div class="price">Custom quote</div></div>
+ </div><div class="notice">Displayed prices are indicative. The server calculates the fare for each booking.</div></section>
+<section class="page" id="account"><div id="authPanel" class="panel" style="margin-bottom:18px">
+ <h3>Customer account</h3><p class="sub">Register or log in to Sifikile Fleet.</p>
+ <div id="authTabs" style="display:flex;gap:10px;margin:18px 0"><button type="button" class="btn" id="showRegister">Register</button><button type="button" class="btn dark" id="showLogin">Login</button></div>
+ <form id="registerForm" style="display:none"><div class="form-grid">
+ <div class="field full"><label for="regName">Full name</label><input id="regName" required minlength="2" autocomplete="name" placeholder="Enter your full name"></div>
+ <div class="field full"><label for="regEmail">Email address</label><input id="regEmail" type="email" required autocomplete="email" placeholder="Enter your email"></div>
+ <div class="field full"><label for="regPhone">Mobile number</label><input id="regPhone" type="tel" required autocomplete="tel" placeholder="Enter your mobile number"></div>
+ <div class="field full"><label for="regPassword">Password</label><input id="regPassword" type="password" required minlength="10" autocomplete="new-password" placeholder="At least 10 characters"></div></div><button class="btn full" type="submit">Create account</button></form>
+ <form id="loginForm"><div class="form-grid">
+ <div class="field full"><label for="loginEmail">Email address</label><input id="loginEmail" type="email" required autocomplete="email" placeholder="Enter your email"></div>
+ <div class="field full"><label for="loginPassword">Password</label><input id="loginPassword" type="password" required autocomplete="current-password" placeholder="Enter your password"></div></div>
+ <button class="btn full" type="submit">Login to my account</button><button type="button" id="forgotPasswordButton" class="btn ghost full">Forgot password?</button></form>
+ <form id="forgotPasswordForm" style="display:none"><h3>Recover your password</h3><p class="sub">Enter your registered email address to request a six-digit reset code.</p><div class="field full"><label for="resetEmail">Email address</label><input id="resetEmail" type="email" required placeholder="Enter your registered email"></div><button class="btn full" type="submit">Send reset code</button><button class="btn ghost full" type="button" id="cancelForgotPassword">Back to login</button></form>
+ <form id="resetPasswordForm" style="display:none"><h3>Set a new password</h3><p class="sub">Enter the six-digit code sent to your email.</p>
+ <div class="field full"><label for="resetConfirmEmail">Email address</label><input id="resetConfirmEmail" type="email" readonly required></div>
+ <div class="field full"><label for="resetCode">Six-digit reset code</label><input id="resetCode" type="text" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required placeholder="Enter six-digit code"></div>
+ <div class="field full"><label for="newPassword">New password</label><input id="newPassword" type="password" minlength="10" required autocomplete="new-password" placeholder="At least 10 characters"></div>
+ <div class="field full"><label for="confirmNewPassword">Confirm new password</label><input id="confirmNewPassword" type="password" minlength="10" required autocomplete="new-password" placeholder="Enter password again"></div>
+ <button class="btn full" type="submit">Reset password</button><button class="btn ghost full" type="button" id="backToLogin">Back to login</button></form>
+ <div id="authMessage" class="notice" style="display:none" role="status"></div>
+ <button id="logoutButton" class="btn dark full" type="button" style="display:none">Logout</button>
  </div>
- <div class="grid"><div class="panel"><div class="panel-head"><div><h3>Jobs near you</h3><div class="sub">Review the fare and delivery details</div></div><button class="btn ghost small" onclick="showPage('jobs')">See all</button></div><div class="list" id="homeJobs"></div></div>
- <div class="panel"><div class="panel-head"><div><h3>Quick overview</h3><div class="sub">Your rider activity</div></div><span class="pill green">LIVE DEMO</span></div><div class="two"><div class="mini-stat"><small>COMPLETED</small><b id="completedCount">0</b></div><div class="mini-stat"><small>ALL-TIME EARNINGS</small><b id="allTimeTotal">R0.00</b></div></div><div class="notice">Demo jobs and earnings are saved in this browser. Connect a secure server to receive real customer bookings and process payouts.</div></div></div>
-</section>
-<section class="page" id="jobs">
- <div class="panel"><div class="panel-head"><div><h3>Available delivery jobs</h3><div class="sub">Choose a job or suggest your own fare</div></div><span class="pill">OPEN OFFERS</span></div><div class="list" id="jobsList"></div><div class="notice">When you counter-offer, the customer must approve your proposed fare before the job is assigned. Fares shown are illustrative demo amounts.</div></div>
-</section>
-<section class="page" id="active">
- <div class="panel"><div class="panel-head"><div><h3>My deliveries</h3><div class="sub">Manage accepted jobs and update progress</div></div><span class="pill blue">RIDER JOBS</span></div><div class="list" id="activeList"></div></div>
-</section>
-<section class="page" id="earnings">
- <div class="earnings-hero"><small>YOUR EARNINGS · ALL TIME</small><strong id="earningsTotal">R0.00</strong><p>Money earned from deliveries marked as completed.</p></div>
- <div class="two"><div class="mini-stat"><small>COMPLETED DELIVERIES</small><b id="earningsCompleted">0</b></div><div class="mini-stat"><small>AVERAGE PER DELIVERY</small><b id="averagePay">R0.00</b></div></div>
- <div class="panel" style="margin-top:15px"><div class="panel-head"><h3>Earnings activity</h3><span class="sub">Completed jobs</span></div><div id="transactions"></div></div>
- <div class="notice">This is an earnings record, not a bank balance. Real payouts, withdrawal requests and payment confirmations require a connected payment provider and admin approval.</div>
-</section>
-<section class="page" id="profile">
- <div class="panel"><div class="panel-head"><div><h3>Rider profile</h3><div class="sub">Keep your contact and vehicle details up to date</div></div><span class="pill green">PARTNER</span></div>
- <form id="profileForm"><div class="form-grid">
- <div class="field"><label>Full name</label><input id="nameInput" value="Thabo Rider" required></div>
- <div class="field"><label>Mobile number</label><input id="phoneInput" value="071 000 0000" type="tel" required></div>
- <div class="field"><label>Email address</label><input id="emailInput" type="email" placeholder="rider@example.com"></div>
- <div class="field"><label>Vehicle</label><select id="vehicleInput"><option>Motorbike</option><option>Scooter</option><option>Bicycle</option></select></div>
- <div class="field"><label>Registration number</label><input id="regInput" placeholder="e.g. ABC 123 GP"></div>
- <div class="field"><label>Service area</label><input id="areaInput" value="Kagiso / Krugersdorp"></div>
- </div><button class="btn full" type="submit">Save rider details</button></form>
- <div style="margin-top:18px"><label class="toggle"><input type="checkbox" id="availabilityToggle" checked> I am available to receive jobs</label></div>
- <div class="notice">Switch availability off when you are not working. In this demo, the setting changes your rider status locally.</div></div>
+ <div id="profilePanel" class="panel" style="display:none"><h3>My account</h3><p class="sub">Your customer profile</p><div class="form-grid" style="margin-top:18px">
+ <div class="field"><label for="profileName">Full name</label><input id="profileName" readonly></div><div class="field"><label for="profilePhone">Mobile number</label><input id="profilePhone" readonly></div><div class="field full"><label for="profileEmail">Email address</label><input id="profileEmail" type="email" readonly></div></div>
+ <div class="notice success">Your profile is connected to your Sifikile Fleet customer account.</div></div>
 </section>
 </main></div>
-<nav class="mobilebar"><button class="active" data-page="home"><span>⌂</span>Home</button><button data-page="jobs"><span>⌁</span>Jobs</button><button data-page="active"><span>🏍</span>Deliveries</button><button data-page="earnings"><span>R</span>Earn</button><button data-page="profile"><span>◎</span>Profile</button></nav>
-<div class="toast" id="toast"></div>
+<nav class="mobilebar"><button class="active" data-page="home"><span>⌂</span>Home</button><button data-page="book"><span>＋</span>Book</button><button data-page="track"><span>⌖</span>Track</button><button data-page="orders"><span>▤</span>Orders</button><button data-page="account"><span>◎</span>Account</button></nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
-const API_URL = 'https://sifikilefleet.co.za/fleet/api/index.php';
+'use strict';
+const API_URL='https://sifikilefleet.co.za/fleet/api/index.php';
+const pages={home:'Good day 👋',book:'Book a delivery',track:'Track your delivery',orders:'My deliveries',services:'Services & rates',account:'My account'};
+let csrfToken=null,currentUser=null,deliveries=[],pendingBooking=null;
+let toastTimer=null,liveMap=null,liveMarker=null,liveRouteLine=null,liveTrackingTimer=null,statusRefreshTimer=null;
+let statusRefreshInProgress=false,activeTrackingId=null,trackingRequestVersion=0;
+const $=id=>document.getElementById(id);
 
-  function showForgotPassword() {
-  document.getElementById('loginScreen').style.display = 'none';
-  document.getElementById('forgotPasswordScreen').style.display = 'grid';
-  document.getElementById('forgotEmail').value =
-    document.getElementById('loginEmail').value;
+function toast(message){const el=$('toast');el.textContent=String(message||'');el.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>{el.style.display='none';},3500);}
+function safeText(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function showPage(name){if(!pages[name])return;document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===name));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===name));$('pageTitle').textContent=pages[name];if(name==='orders'||name==='home')renderOrders();if(name==='track'&&liveMap)setTimeout(()=>liveMap.invalidateSize(),150);window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('[data-page]').forEach(button=>button.addEventListener('click',()=>showPage(button.dataset.page)));
+
+async function apiRequest(action,data={},method='POST'){
+ const options={method,credentials:'include',headers:{}};
+ if(method==='POST'){options.headers['Content-Type']='application/json';options.body=JSON.stringify(data);if(csrfToken&&!['login','register','logout'].includes(action))options.headers['X-CSRF-Token']=csrfToken;}
+ const response=await fetch(API_URL+'?action='+encodeURIComponent(action),options);
+ let result;try{result=await response.json();}catch(e){throw new Error('The server returned an invalid response. Please try again.');}
+ if(!response.ok)throw new Error(result.error||result.message||'The request could not be completed (HTTP '+response.status+').');
+ if(result.csrf)csrfToken=result.csrf;if(result.user)currentUser=result.user;return result;
+}
+async function getJsonAction(action,params={}){
+ const query=new URLSearchParams({action,...Object.fromEntries(Object.entries(params).map(([k,v])=>[k,String(v)]))});
+ const response=await fetch(API_URL+'?'+query.toString(),{method:'GET',credentials:'include'});
+ let data;try{data=await response.json();}catch(e){throw new Error('The server returned an invalid response.');}
+ if(!response.ok||data.error)throw new Error(data.error||'Request failed.');return data;
 }
 
-function showResetPassword(email) {
-  document.getElementById('loginScreen').style.display = 'none';
-  document.getElementById('forgotPasswordScreen').style.display = 'none';
-  document.getElementById('resetPasswordScreen').style.display = 'grid';
-  document.getElementById('resetEmail').value = email;
-}
-
-function backToRiderLogin() {
-  document.getElementById('forgotPasswordScreen').style.display = 'none';
-  document.getElementById('resetPasswordScreen').style.display = 'none';
-  document.getElementById('loginScreen').style.display = 'grid';
-}
-
-async function requestRiderRecoveryCode(event) {
-  event.preventDefault();
-
-  const email = document.getElementById('forgotEmail').value.trim();
-  const message = document.getElementById('forgotMessage');
-
-  message.style.color = '#bd3d36';
-  message.textContent = 'Sending recovery code...';
-
-  try {
-    const response = await fetch(API_URL + '?action=forgot_password', {
-      method: 'POST',
-      credentials: 'include',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({ email: email })
-    });
-
-    const data = await response.json();
-
-    if (!response.ok || data.error) {
-      throw new Error(data.error || 'Could not request a recovery code.');
-    }
-
-    message.style.color = '#16803c';
-    message.textContent = data.message || 'If an active MzansiGo account exists, a recovery code will be sent to its email address.';
-
-    setTimeout(() => {
-      showResetPassword(email);
-    }, 1500);
-
-  } catch (error) {
-    message.textContent = error.message || 'Something went wrong. Please try again.';
-  }
-}
-
-async function resetRiderPassword(event) {
-  event.preventDefault();
-
-  const email = document.getElementById('resetEmail').value.trim();
-  const code = document.getElementById('resetCode').value.trim();
-  const password = document.getElementById('newPassword').value;
-  const confirmPassword = document.getElementById('confirmPassword').value;
-  const message = document.getElementById('resetMessage');
-
-  if (password.length < 10) {
-    message.textContent = 'Your password must contain at least 10 characters.';
-    return;
-  }
-
-  if (password !== confirmPassword) {
-    message.textContent = 'The passwords do not match.';
-    return;
-  }
-
-  message.style.color = '#bd3d36';
-  message.textContent = 'Resetting your password...';
-
-  try {
-    const response = await fetch(API_URL + '?action=reset_password', {
-      method: 'POST',
-      credentials: 'include',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({
-        email: email,
-        code: code,
-        new_password: password
-      })
-    });
-
-    const data = await response.json();
-
-    if (!response.ok || data.error) {
-      throw new Error(data.error || 'Password reset failed.');
-    }
-
-    message.style.color = '#16803c';
-    message.textContent = data.message || 'Your password has been reset successfully.';
-
-    document.getElementById('loginEmail').value = email;
-    document.getElementById('loginPassword').value = '';
-
-    setTimeout(() => {
-      backToRiderLogin();
-    }, 2000);
-
-  } catch (error) {
-    message.textContent = error.message || 'Something went wrong. Please try again.';
-  }
-}
-  
-let csrfToken = '';
-let jobs = [];
-let jobsRefreshTimer = null;
-let gpsWatchId = null;
-let gpsSendTimer = null;
-let latestPosition = null;
-let lastGpsSend = 0;
-let gpsSending = false;
-
-let profile = JSON.parse(localStorage.getItem('sfRiderProfile') || 'null') || {
-  name: 'Thabo Rider',
-  phone: '071 000 0000',
-  email: '',
-  vehicle: 'Motorbike',
-  reg: '',
-  area: 'Kagiso / Krugersdorp'
-};
-
-let available = localStorage.getItem('sfRiderOnline') !== 'false';
-
-async function apiRequest(action, options = {}) {
-  const response = await fetch(API_URL + '?action=' + action, {
-    credentials: 'include',
-    ...options,
-    headers: {
-      'Content-Type': 'application/json',
-      ...(options.body && csrfToken ? {'X-CSRF-Token': csrfToken} : {}),
-      ...(options.headers || {})
-    }
+/* Address autocomplete: ignores stale responses and safely handles empty results. */
+const autocompleteTimers={},autocompleteCache={},autocompleteVersions={};
+function closeDropdown(dropdown){dropdown.style.display='none';}
+function showAutocompleteSuggestions(input,dropdown,suggestions){
+ dropdown.replaceChildren();
+ if(!Array.isArray(suggestions)||!suggestions.length){closeDropdown(dropdown);return;}
+ suggestions.forEach(place=>{
+  if(!place||!place.place_id)return;
+  const item=document.createElement('button');item.type='button';item.className='suggestion-item';item.style.width='100%';item.style.textAlign='left';item.style.background='white';
+  const icon=document.createElement('span');icon.className='suggestion-icon';icon.textContent='📍';
+  const content=document.createElement('span');content.style.minWidth='0';
+  const main=document.createElement('span');main.className='suggestion-main';main.textContent=place.main_text||place.description||'Address';
+  const secondary=document.createElement('span');secondary.className='suggestion-secondary';secondary.textContent=place.secondary_text||'';
+  content.append(main,secondary);item.append(icon,content);
+  item.addEventListener('click',async()=>{
+   item.disabled=true;
+   try{
+    const details=await apiRequest('place_details',{place_id:place.place_id});
+    if(!details.address)throw new Error('The selected address could not be verified. Please choose another suggestion.');
+    input.value=details.address;input.dataset.placeId=details.place_id||place.place_id;
+    input.dataset.latitude=details.latitude??'';input.dataset.longitude=details.longitude??'';
+    closeDropdown(dropdown);input.dispatchEvent(new Event('change',{bubbles:true}));
+   }catch(error){toast(error.message);item.disabled=false;}
   });
-
-  const data = await response.json();
-
-  if (!response.ok || data.error) {
-    throw new Error(data.error || 'Server connection failed.');
-  }
-
-  return data;
+  dropdown.appendChild(item);
+ });
+ dropdown.style.display='block';
 }
-
-function money(n) {
-  return 'R' + Number(n || 0).toFixed(2);
+function setupPlaceAutocomplete(inputId,dropdownId){
+ const input=$(inputId),dropdown=$(dropdownId);if(!input||!dropdown)return;
+ input.addEventListener('input',()=>{
+  clearTimeout(autocompleteTimers[inputId]);const version=(autocompleteVersions[inputId]||0)+1;autocompleteVersions[inputId]=version;
+  input.dataset.placeId='';input.dataset.latitude='';input.dataset.longitude='';
+  const term=input.value.trim(),key=term.toLowerCase();dropdown.replaceChildren();
+  if(term.length<3){closeDropdown(dropdown);return;}
+  if(autocompleteCache[key]){showAutocompleteSuggestions(input,dropdown,autocompleteCache[key]);return;}
+  autocompleteTimers[inputId]=setTimeout(async()=>{
+   try{
+    const result=await apiRequest('places_autocomplete',{input:term});
+    if(autocompleteVersions[inputId]!==version||input.value.trim()!==term)return;
+    const suggestions=Array.isArray(result.suggestions)?result.suggestions:[];
+    autocompleteCache[key]=suggestions;showAutocompleteSuggestions(input,dropdown,suggestions);
+   }catch(error){
+    if(autocompleteVersions[inputId]!==version)return;
+    dropdown.replaceChildren();const message=document.createElement('div');message.className='suggestion-item';message.textContent='Unable to load suggestions. '+error.message;dropdown.appendChild(message);dropdown.style.display='block';
+   }
+  },350);
+ });
+ input.addEventListener('focus',()=>{if(dropdown.children.length)dropdown.style.display='block';});
+ document.addEventListener('click',event=>{if(!input.contains(event.target)&&!dropdown.contains(event.target))closeDropdown(dropdown);});
 }
+setupPlaceAutocomplete('pickup','pickupSuggestions');setupPlaceAutocomplete('dropoff','dropoffSuggestions');
 
-function toast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.style.display = 'block';
-  clearTimeout(window.toastTimer);
-  window.toastTimer = setTimeout(() => t.style.display = 'none', 2600);
+/* Account and password recovery */
+const authForms=['registerForm','loginForm','forgotPasswordForm','resetPasswordForm'];
+function showAuthForm(formId){authForms.forEach(id=>$(id).style.display=id===formId?'block':'none');}
+function authMessage(message,type='info'){const el=$('authMessage');el.textContent=message;el.className='notice '+type;el.style.display=message?'block':'none';}
+function setAuthTabs(registerVisible=true,loginVisible=true){$('showRegister').style.display=registerVisible?'':'none';$('showLogin').style.display=loginVisible?'':'none';$('authTabs').style.display=(registerVisible||loginVisible)?'flex':'none';}
+$('showRegister').addEventListener('click',()=>{showAuthForm('registerForm');setAuthTabs();authMessage('');});
+$('showLogin').addEventListener('click',()=>{showAuthForm('loginForm');setAuthTabs();authMessage('');});
+$('forgotPasswordButton').addEventListener('click',()=>{showAuthForm('forgotPasswordForm');setAuthTabs(false,false);authMessage('');});
+$('cancelForgotPassword').addEventListener('click',()=>{showAuthForm('loginForm');setAuthTabs();authMessage('');});
+$('backToLogin').addEventListener('click',()=>{showAuthForm('loginForm');setAuthTabs();authMessage('');});
+function displayLoggedInUser(user){
+ if(!user)return;currentUser=user;$('profilePanel').style.display='block';
+ $('profileName').value=user.name||'';$('profileEmail').value=user.email||'';$('profilePhone').value=user.phone||'';
+ $('authTabs').style.display='none';authForms.forEach(id=>$(id).style.display='none');
+ $('forgotPasswordButton').style.display='none';$('logoutButton').style.display='block';
+ authMessage('You are logged in successfully.','success');
+ const name=document.querySelector('.profile span');if(name)name.textContent=user.name||'Customer';
 }
-
-/* GPS STATUS DISPLAY */
-
-function gpsStatus(message, color = '#718096') {
-  let el = document.getElementById('gpsStatus');
-
-  if (!el) {
-    el = document.createElement('div');
-    el.id = 'gpsStatus';
-    el.style.cssText =
-      'font-size:11px;padding:9px 12px;margin-bottom:14px;' +
-      'border-radius:9px;background:#eaf0f6;color:#718096;';
-    document.querySelector('.topbar').insertAdjacentElement('afterend', el);
-  }
-
-  el.textContent = '📍 GPS: ' + message;
-  el.style.color = color;
-}
-
-/* RIDER GPS TRACKING */
-
-function getActiveDeliveryIds() {
-  return jobs
-    .filter(j => ['ACCEPTED', 'PICKED UP', 'IN TRANSIT'].includes(j.status))
-    .map(j => Number(j.id))
-    .filter(id => Number.isInteger(id) && id > 0);
-}
-
-async function sendRiderLocation() {
-  if (!latestPosition || gpsSending || !csrfToken) return;
-
-  const deliveryIds = getActiveDeliveryIds();
-
-  if (!deliveryIds.length) {
-    gpsStatus('Waiting for an accepted delivery.');
-    return;
-  }
-
-  gpsSending = true;
-
-  try {
-    const latitude = latestPosition.coords.latitude;
-    const longitude = latestPosition.coords.longitude;
-    const accuracy = latestPosition.coords.accuracy || null;
-
-    for (const deliveryId of deliveryIds) {
-      await apiRequest('update_location', {
-        method: 'POST',
-        body: JSON.stringify({
-          delivery_id: deliveryId,
-          latitude: latitude,
-          longitude: longitude,
-          accuracy: accuracy
-        })
-      });
-    }
-
-    lastGpsSend = Date.now();
-
-    gpsStatus(
-      'Location shared successfully • ' +
-      new Date().toLocaleTimeString(),
-      '#168653'
-    );
-
-  } catch (error) {
-    gpsStatus('Location update failed: ' + error.message, '#bd3d36');
-  } finally {
-    gpsSending = false;
-  }
-}
-
-function startRiderGps() {
-  if (!navigator.geolocation) {
-    gpsStatus('This device does not support GPS.', '#bd3d36');
-    return;
-  }
-
-  if (gpsWatchId !== null) return;
-
-  gpsStatus('Requesting location permission...');
-
-  gpsWatchId = navigator.geolocation.watchPosition(
-    position => {
-      latestPosition = position;
-
-      gpsStatus(
-        'Location detected. Preparing to share.',
-        '#168653'
-      );
-
-      if (Date.now() - lastGpsSend >= 5000) {
-        sendRiderLocation();
-      }
-    },
-    error => {
-      let message = 'Unable to get location.';
-
-      if (error.code === 1) {
-        message = 'Location permission denied. Enable location permission.';
-      } else if (error.code === 2) {
-        message = 'GPS location unavailable. Check your device location.';
-      } else if (error.code === 3) {
-        message = 'GPS request timed out. Trying again.';
-      }
-
-      gpsStatus(message, '#bd3d36');
-    },
-    {
-      enableHighAccuracy: true,
-      maximumAge: 0,
-      timeout: 20000
-    }
-  );
-
-  if (gpsSendTimer === null) {
-    gpsSendTimer = setInterval(() => {
-      if (latestPosition && getActiveDeliveryIds().length) {
-        sendRiderLocation();
-      }
-    }, 5000);
-  }
-}
-
-function stopRiderGps() {
-  if (gpsWatchId !== null) {
-    navigator.geolocation.clearWatch(gpsWatchId);
-    gpsWatchId = null;
-  }
-
-  if (gpsSendTimer !== null) {
-    clearInterval(gpsSendTimer);
-    gpsSendTimer = null;
-  }
-
-  latestPosition = null;
-  gpsStatus('GPS tracking stopped.');
-}
-
-/* LOGIN */
-
-document.getElementById('loginForm').addEventListener('submit', async function(e) {
-  e.preventDefault();
-
-  const message = document.getElementById('loginMessage');
-  const button = this.querySelector('button');
-
-  message.textContent = 'Signing in...';
-  button.disabled = true;
-
-  try {
-    const response = await fetch(API_URL + '?action=login', {
-      method: 'POST',
-      credentials: 'include',
-      headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({
-        email: document.getElementById('loginEmail').value.trim(),
-        password: document.getElementById('loginPassword').value
-      })
-    });
-
-    const data = await response.json();
-
-    if (!response.ok || !data.user) {
-      throw new Error(data.error || 'Login failed. Check your details.');
-    }
-
-    if (data.user.role !== 'rider') {
-      throw new Error('This account is not registered as a rider.');
-    }
-
-    csrfToken = data.csrf || '';
-
-    document.getElementById('loginScreen').style.display = 'none';
-    document.getElementById('riderApp').style.display = '';
-
-    toast('Welcome to Sifikile Fleet!');
-
-    await loadJobs();
-startRiderGps();
-
-if (jobsRefreshTimer !== null) {
-  clearInterval(jobsRefreshTimer);
-}
-
-jobsRefreshTimer = setInterval(() => {
-  loadJobs();
-}, 10000);
-  } catch (error) {
-    message.textContent = error.message;
-  } finally {
-    button.disabled = false;
-  }
+$('registerForm').addEventListener('submit',async event=>{
+ event.preventDefault();const button=event.submitter||$('registerForm').querySelector('[type=submit]');button.disabled=true;button.textContent='Creating account...';
+ try{
+  const result=await apiRequest('register',{name:$('regName').value.trim(),email:$('regEmail').value.trim(),phone:$('regPhone').value.trim(),password:$('regPassword').value,role:'customer'});
+  if(result.user){displayLoggedInUser(result.user);await loadDeliveries();showPage('home');toast('Your Sifikile Fleet account has been created.');}
+  else{showAuthForm('loginForm');setAuthTabs();authMessage(result.message||'Registration completed. Please log in.','success');}
+ }catch(error){authMessage(error.message,'error');}
+ finally{button.disabled=false;button.textContent='Create account';}
+});
+$('loginForm').addEventListener('submit',async event=>{
+ event.preventDefault();const button=event.submitter||$('loginForm').querySelector('[type=submit]');button.disabled=true;button.textContent='Logging in...';
+ try{
+  const result=await apiRequest('login',{email:$('loginEmail').value.trim(),password:$('loginPassword').value});let user=result.user;
+  if(!user){const session=await apiRequest('me',{},'GET');user=session.user;}
+  if(!user)throw new Error('Login was not confirmed by the server. Please try again.');
+  displayLoggedInUser(user);await loadDeliveries();showPage('home');toast('Welcome to Sifikile Fleet.');
+ }catch(error){authMessage(error.message,'error');}
+ finally{button.disabled=false;button.textContent='Login to my account';}
+});
+$('forgotPasswordForm').addEventListener('submit',async event=>{
+ event.preventDefault();const button=event.submitter;button.disabled=true;
+ try{
+  const email=$('resetEmail').value.trim();const result=await apiRequest('forgot_password',{email});
+  if(result.ok===false)throw new Error(result.message||result.error||'Could not process your request.');
+  $('resetConfirmEmail').value=email;showAuthForm('resetPasswordForm');setAuthTabs(false,false);
+  authMessage(result.message||'If your account is eligible, a reset code will be sent to your email.','success');
+ }catch(error){authMessage(error.message,'error');}
+ finally{button.disabled=false;}
+});
+$('resetPasswordForm').addEventListener('submit',async event=>{
+ event.preventDefault();const button=event.submitter;const email=$('resetConfirmEmail').value.trim(),password=$('newPassword').value;
+ if(password!==$('confirmNewPassword').value){authMessage('Your passwords do not match.','error');return;}
+ button.disabled=true;
+ try{
+  const result=await apiRequest('reset_password',{email,code:$('resetCode').value.trim(),new_password:password});
+  if(result.ok===false)throw new Error(result.message||result.error||'Password reset failed.');
+  showAuthForm('loginForm');setAuthTabs();$('loginEmail').value=email;$('loginPassword').value='';$('resetPasswordForm').reset();
+  authMessage('Your password has been changed. You can now log in.','success');
+ }catch(error){authMessage(error.message,'error');}
+ finally{button.disabled=false;}
+});
+$('logoutButton').addEventListener('click',async()=>{
+ const button=$('logoutButton');button.disabled=true;
+ try{
+  await apiRequest('logout');currentUser=null;deliveries=[];pendingBooking=null;stopTracking();
+  $('profilePanel').style.display='none';$('logoutButton').style.display='none';$('forgotPasswordButton').style.display='';
+  showAuthForm('loginForm');setAuthTabs();authMessage('You have logged out.','success');
+  document.querySelector('.profile span').textContent='Guest customer';renderOrders();toast('Logged out successfully.');
+ }catch(error){authMessage(error.message,'error');}
+ finally{button.disabled=false;}
 });
 
-document.getElementById('forgotPasswordForm').addEventListener('submit', requestRiderRecoveryCode);
+/* Proof-of-order image selection and preview. It does not invalidate a fare quote. */
+const proofInput=$('proofOfOrder');let proofObjectUrl=null;
+proofInput.addEventListener('change',()=>{
+ const file=proofInput.files&&proofInput.files[0];
+ if(proofObjectUrl){URL.revokeObjectURL(proofObjectUrl);proofObjectUrl=null;}
+ if(!file){clearProofPreview();return;}
+ if(!['image/jpeg','image/png','image/webp'].includes(file.type)){proofInput.value='';clearProofPreview();toast('Please upload a JPG, PNG or WebP image.');return;}
+ if(file.size>5*1024*1024){proofInput.value='';clearProofPreview();toast('The screenshot must be smaller than 5 MB.');return;}
+ proofObjectUrl=URL.createObjectURL(file);$('proofPreviewImage').src=proofObjectUrl;$('proofPreview').classList.add('visible');
+ $('proofFileName').textContent=file.name+' · '+(file.size/1024/1024).toFixed(2)+' MB';$('proofFileName').classList.add('visible');
+});
+function clearProofPreview(){$('proofPreviewImage').removeAttribute('src');$('proofPreview').classList.remove('visible');$('proofFileName').textContent='';$('proofFileName').classList.remove('visible');}
+function removeProofOfOrder(){proofInput.value='';if(proofObjectUrl){URL.revokeObjectURL(proofObjectUrl);proofObjectUrl=null;}clearProofPreview();}
 
-document.getElementById('resetPasswordForm').addEventListener('submit', resetRiderPassword);
-  
-/* NAVIGATION */
-
-const pageTitles = {
-  home: 'Rider dashboard',
-  jobs: 'Available jobs',
-  active: 'My deliveries',
-  earnings: 'Earnings',
-  profile: 'Rider profile'
-};
-
-function showPage(p) {
-  document.querySelectorAll('.page').forEach(x =>
-    x.classList.toggle('active', x.id === p)
-  );
-
-  document.querySelectorAll('[data-page]').forEach(x =>
-    x.classList.toggle('active', x.dataset.page === p)
-  );
-
-  document.getElementById('pageTitle').textContent = pageTitles[p];
-
-  render();
-  window.scrollTo({top: 0, behavior: 'smooth'});
+/* Booking, fare estimate and confirmation */
+const bookingForm=$('bookingForm'),bookingButton=$('bookingSubmit'),quoteBox=$('fareQuote');
+const paymentField=document.createElement('div');paymentField.className='field full';paymentField.innerHTML='<label for="paymentMethod">Payment method</label><select id="paymentMethod"><option value="cash">Cash</option><option value="online">Online payment</option></select>';
+bookingForm.querySelector('.form-grid').appendChild(paymentField);
+function getBookingDetails(){return{
+ pickup_address:$('pickup').value.trim(),dropoff_address:$('dropoff').value.trim(),
+ item_description:$('kind').value,recipient_name:$('recipient').value.trim(),recipient_phone:$('phone').value.trim(),
+ urgency:$('urgency').value.toLowerCase(),delivery_notes:$('notes').value.trim(),payment_method:$('paymentMethod').value
+};}
+function bookingFingerprint(details){return JSON.stringify(details);}
+function invalidateQuote(){pendingBooking=null;quoteBox.style.display='none';bookingButton.textContent='Calculate delivery fare →';}
+['pickup','dropoff','kind','recipient','phone','urgency','notes','paymentMethod'].forEach(id=>{
+ $(id).addEventListener('input',invalidateQuote);$(id).addEventListener('change',invalidateQuote);
+});
+async function uploadDeliveryProof(deliveryId,file){
+ const formData=new FormData();formData.append('delivery_id',String(deliveryId));formData.append('proof_image',file);
+ const headers={};if(csrfToken)headers['X-CSRF-Token']=csrfToken;
+ const response=await fetch(API_URL+'?action=upload_delivery_proof',{method:'POST',credentials:'include',headers,body:formData});
+ let result;try{result=await response.json();}catch(e){throw new Error('The server returned an invalid upload response.');}
+ if(!response.ok||result.ok===false||result.error)throw new Error(result.error||result.message||'Screenshot upload failed.');
+ return result;
 }
-
-document.querySelectorAll('[data-page]').forEach(b => {
-  b.addEventListener('click', () => showPage(b.dataset.page));
+bookingForm.addEventListener('submit',async event=>{
+ event.preventDefault();
+ if(!currentUser){toast('Please register or log in before booking.');showPage('account');return;}
+ if(!bookingForm.reportValidity())return;
+ const details=getBookingDetails(),fingerprint=bookingFingerprint(details);
+ if(!pendingBooking||pendingBooking.fingerprint!==fingerprint){
+  bookingButton.disabled=true;bookingButton.textContent='Calculating fare...';
+  try{
+   const result=await apiRequest('estimate_fare',{pickup_address:details.pickup_address,dropoff_address:details.dropoff_address,urgency:details.urgency});
+   const fare=Number(result.fare);
+   if(!Number.isFinite(fare)||fare<0)throw new Error('The server returned an invalid fare. Please try again.');
+   pendingBooking={details,fare,fingerprint};
+   quoteBox.innerHTML='<b>Delivery fare estimate</b><br>Distance: '+safeText(result.distance_km??'—')+' km<br>Billable distance: '+safeText(result.billable_km??'—')+' km<br>Estimated fare: <b>R'+fare.toFixed(2)+'</b><br>Payment method: '+safeText(details.payment_method==='cash'?'Cash':'Online payment requested')+'<br><br>Select “Confirm booking” to submit your delivery.';
+   if(details.payment_method==='online')quoteBox.innerHTML+='<br><br><b>Payment notice:</b> Online checkout must be enabled by the Sifikile Fleet payment backend. This selection alone does not take payment.';
+   quoteBox.style.display='block';bookingButton.textContent='Confirm booking →';
+  }catch(error){toast(error.message);invalidateQuote();}
+  finally{bookingButton.disabled=false;}
+  return;
+ }
+ if(pendingBooking.fingerprint!==fingerprint){invalidateQuote();toast('Your booking details changed. Please calculate the fare again.');return;}
+ bookingButton.disabled=true;bookingButton.textContent='Submitting booking...';
+ try{
+  const proofFile=proofInput.files&&proofInput.files[0];
+  const result=await apiRequest('create_delivery',{
+   pickup_address:details.pickup_address,dropoff_address:details.dropoff_address,item_description:details.item_description,
+   recipient_name:details.recipient_name,recipient_phone:details.recipient_phone,urgency:details.urgency,
+   delivery_notes:details.delivery_notes,fare:pendingBooking.fare,payment_method:details.payment_method
+  });
+  const deliveryId=result.delivery_id??result.id;
+  if(!deliveryId)throw new Error('The server did not return a delivery number. Contact Sifikile Fleet before submitting another booking.');
+  let extraMessage='';
+  if(proofFile){
+   try{await uploadDeliveryProof(deliveryId,proofFile);extraMessage=' Your order screenshot was uploaded.';}
+   catch(uploadError){extraMessage=' IMPORTANT: Your booking was created, but the screenshot upload failed: '+uploadError.message+' You can contact support to provide it.';}
+  }
+  const code='SF-'+String(deliveryId).padStart(5,'0');
+  pendingBooking=null;quoteBox.style.display='none';bookingForm.reset();removeProofOfOrder();bookingButton.textContent='Calculate delivery fare →';
+  await loadDeliveries();$('trackCode').value=code;showPage('track');await trackOrder();
+  toast('Delivery booked successfully: '+code+extraMessage);
+ }catch(error){console.error('Booking submission failed:',error);toast('Booking failed: '+error.message);}
+ finally{bookingButton.disabled=false;if(!pendingBooking)bookingButton.textContent='Calculate delivery fare →';}
 });
 
-/* LOAD REAL SERVER DELIVERIES */
-
-async function loadJobs() {
-  try {
-    const data = await apiRequest('deliveries');
-    const deliveries = data.deliveries || data.jobs || [];
-
-    jobs = deliveries.map(d => ({
-      id: String(d.id),
-      kind: d.item_description || 'Delivery',
-      pickup: d.pickup_address || 'Pickup address unavailable',
-      drop: d.dropoff_address || 'Drop-off address unavailable',
-      fee: Number(d.accepted_fare || d.customer_fare || 0),
-      customer: d.customer_name || 'Customer',
-      note: d.delivery_notes || '',
-      status: ({
-        open: 'OPEN',
-        assigned: 'ACCEPTED',
-        picked_up: 'PICKED UP',
-        in_transit: 'IN TRANSIT',
-        delivered: 'COMPLETED'
-      })[d.status] || 'OPEN'
-    }));
-
-    render();
-
-  } catch (error) {
-    toast('Could not load orders: ' + error.message);
-  }
+/* Delivery history and cancellation */
+function renderOrders(){
+ const target=$('ordersList'),recent=$('recentList');
+ const html=deliveries.length?deliveries.map(order=>{
+  const id=Number(order.id);const code='SF-'+String(id).padStart(5,'0');const status=String(order.status||'open').toLowerCase();
+  const cancel=status==='open'?'<button type="button" class="cancel-booking-btn" data-cancel-id="'+id+'">Cancel booking</button>':'';
+  return '<div class="order"><div class="order-info"><strong>'+code+'</strong><small>'+safeText(order.pickup_address)+' → '+safeText(order.dropoff_address)+'</small></div><span class="pill">'+safeText(status.replace(/_/g,' ').toUpperCase())+'</span>'+cancel+'</div>';
+ }).join(''):'<div class="order"><div><strong>No deliveries yet</strong><small>Your deliveries will appear here.</small></div></div>';
+ target.innerHTML=html;recent.innerHTML=html;
+ [target,recent].forEach(container=>container.querySelectorAll('[data-cancel-id]').forEach(button=>button.addEventListener('click',()=>cancelBooking(Number(button.dataset.cancelId)))));
+}
+async function loadDeliveries(){
+ if(!currentUser){deliveries=[];renderOrders();return;}
+ const result=await apiRequest('deliveries',{},'GET');deliveries=Array.isArray(result.deliveries)?result.deliveries:[];renderOrders();
+}
+async function cancelBooking(deliveryId){
+ if(!Number.isInteger(deliveryId)||deliveryId<=0)return;
+ if(!confirm('Are you sure you want to cancel this booking? This action cannot be undone.'))return;
+ try{const result=await apiRequest('cancel_delivery',{delivery_id:deliveryId});toast(result.message||'Your booking has been cancelled.');await loadDeliveries();}
+ catch(error){toast(error.message||'Could not cancel this booking.');}
 }
 
-
-
-
-
-async function viewDeliveryProof(id) {
-  try {
-    const url = API_URL +
-      '?action=view_delivery_proof&delivery_id=' +
-      encodeURIComponent(id);
-
-    const response = await fetch(url, {
-      method: 'GET',
-      credentials: 'include'
-    });
-
-    if (!response.ok) {
-      const error = await response.json().catch(() => ({}));
-      alert(error.error || 'Could not load order screenshot.');
-      return;
-    }
-
-    const blob = await response.blob();
-    const imageUrl = URL.createObjectURL(blob);
-
-    const viewer = window.open('', '_blank');
-
-    if (!viewer) {
-      URL.revokeObjectURL(imageUrl);
-      alert('Please allow pop-ups to view the screenshot.');
-      return;
-    }
-
-    viewer.document.write(`
-      <!DOCTYPE html>
-      <html>
-      <head>
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Order Proof</title>
-        <style>
-          * {
-            box-sizing: border-box;
-          }
-
-          body {
-            margin: 0;
-            background: #111;
-            color: white;
-            font-family: Arial, sans-serif;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-          }
-
-          .toolbar {
-            padding: 14px;
-            background: #202020;
-            display: flex;
-            align-items: center;
-          }
-
-          .back-btn {
-            background: #fff;
-            color: #111;
-            border: none;
-            padding: 11px 20px;
-            border-radius: 8px;
-            font-size: 15px;
-            font-weight: bold;
-          }
-
-          .image-area {
-  flex: 1;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 12px;
-  overflow: auto;
+/* Tracking: one active delivery, no duplicate timers or stale map layers. */
+function stopTracking(){
+ if(liveTrackingTimer){clearInterval(liveTrackingTimer);liveTrackingTimer=null;}
+ if(statusRefreshTimer){clearInterval(statusRefreshTimer);statusRefreshTimer=null;}
+ statusRefreshInProgress=false;activeTrackingId=null;trackingRequestVersion++;
+}
+function resetMapLayers(){
+ if(liveMarker&&liveMap){liveMap.removeLayer(liveMarker);}liveMarker=null;
+ if(liveRouteLine&&liveMap){liveMap.removeLayer(liveRouteLine);}liveRouteLine=null;
+}
+function trackMarkup(order){
+ const status=String(order.status||'open').toLowerCase();
+ const stages=[{key:'open',label:'Requested'},{key:'assigned',label:'Rider assigned'},{key:'picked_up',label:'Picked up'},{key:'in_transit',label:'In transit'},{key:'delivered',label:'Delivered'}];
+ const currentIndex=stages.findIndex(stage=>stage.key===status);
+ const steps=stages.map((stage,index)=>'<div class="step '+(currentIndex>=0&&index<=currentIndex?'done':'')+'"><b>'+(currentIndex>=0&&index<=currentIndex?'✓':index+1)+'</b>'+stage.label+'</div>').join('');
+ return '<div class="notice"><b>SF-'+String(order.id).padStart(5,'0')+'</b><br>'+safeText(order.pickup_address)+' → '+safeText(order.dropoff_address)+'<br>Status: <b id="trackingStatus">'+safeText(status.replace(/_/g,' ').toUpperCase())+'</b><br>Fare: R'+Number(order.accepted_fare??order.customer_fare??order.fare??0).toFixed(2)+'</div><div id="trackingSteps" class="track-steps">'+steps+'</div><div id="deliveryETA" class="notice"><b>Estimated delivery time</b><br>Waiting for rider information...</div><div id="riderContact" class="notice">Waiting for a rider to be assigned...</div>';
+}
+function decodeGooglePolyline(encoded){
+ if(typeof encoded!=='string'||!encoded)return[];const points=[];let index=0,lat=0,lng=0;
+ while(index<encoded.length){
+  let result=0,shift=0,byte;
+  do{if(index>=encoded.length)return points;byte=encoded.charCodeAt(index++)-63;result|=(byte&0x1f)<<shift;shift+=5;}while(byte>=0x20);
+  lat+=((result&1)?~(result>>1):(result>>1));
+  result=0;shift=0;
+  do{if(index>=encoded.length)return points;byte=encoded.charCodeAt(index++)-63;result|=(byte&0x1f)<<shift;shift+=5;}while(byte>=0x20);
+  lng+=((result&1)?~(result>>1):(result>>1));points.push([lat/1e5,lng/1e5]);
+ }
+ return points;
+}
+function updateRiderContact(data){
+ const box=$('riderContact');if(!box)return;
+ const name=data.rider_name||'',rawPhone=data.rider_phone||'';
+ if(!name||!rawPhone){box.textContent='Waiting for a rider to be assigned...';return;}
+ const phone=String(rawPhone).replace(/[^\d+]/g,'');let wa=String(rawPhone).replace(/\D/g,'');
+ if(wa.startsWith('0'))wa='27'+wa.slice(1);
+ if(wa.startsWith('+'))wa=wa.slice(1);
+ const message=encodeURIComponent('Hi, I am contacting you about my MzansiGo delivery.');
+ box.innerHTML='<b>Your rider</b><br>'+safeText(name)+'<br>'+safeText(rawPhone)+
+ (data.rider_vehicle_type?'<br>Vehicle: '+safeText(data.rider_vehicle_type):'')+
+ (data.rider_vehicle_registration?'<br>Registration: '+safeText(data.rider_vehicle_registration):'')+
+ '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><a href="tel:'+safeText(phone)+'" class="btn" style="display:inline-block;text-decoration:none">Call rider</a><a href="https://wa.me/'+encodeURIComponent(wa)+'?text='+message+'" target="_blank" rel="noopener noreferrer" class="btn" style="display:inline-block;text-decoration:none">WhatsApp rider</a></div>';
+}
+async function updateRiderLocation(orderId,version){
+ if(activeTrackingId!==orderId||version!==trackingRequestVersion)return;
+ const gpsStatus=$('liveGpsStatus'),gpsMessage=$('liveTrackingMessage');
+ try{
+  const data=await getJsonAction('track_location',{delivery_id:orderId});
+  if(activeTrackingId!==orderId||version!==trackingRequestVersion)return;
+  updateRiderContact(data);
+  const location=data.location||data,latitude=Number(location.latitude??location.lat),longitude=Number(location.longitude??location.lng);
+  if(!Number.isFinite(latitude)||!Number.isFinite(longitude)||latitude<-90||latitude>90||longitude<-180||longitude>180){
+   gpsStatus.textContent='WAITING';gpsMessage.textContent=data.message||'Waiting for the rider to be assigned and send GPS coordinates.';
+  }else{
+   const position=[latitude,longitude];if(!liveMarker)liveMarker=L.marker(position).addTo(liveMap);else liveMarker.setLatLng(position);
+   liveMarker.bindPopup('Your rider is here');if(!liveRouteLine)liveMap.setView(position,16);else liveMap.fitBounds(liveRouteLine.getBounds(),{padding:[30,30]});
+   gpsStatus.textContent='GPS LIVE';gpsMessage.textContent='Rider location last updated: '+(location.updated_at||'Just now');
+  }
+ }catch(error){if(activeTrackingId!==orderId||version!==trackingRequestVersion)return;gpsStatus.textContent='OFFLINE';gpsMessage.textContent='Could not retrieve the rider location. '+error.message;}
+ try{
+  const eta=await getJsonAction('delivery_eta',{delivery_id:orderId});if(activeTrackingId!==orderId||version!==trackingRequestVersion)return;
+  const box=$('deliveryETA');if(box){
+   if(!eta.available)box.innerHTML='<b>Estimated delivery time</b><br>'+safeText(eta.message||'Waiting for collection...');
+   else box.innerHTML='<b>Estimated delivery time</b><br><strong>'+Number(eta.minutes_remaining)+' minutes remaining</strong>';
+  }
+  if(eta.encoded_polyline){
+   const points=decodeGooglePolyline(eta.encoded_polyline);
+   if(points.length>1){if(!liveRouteLine)liveRouteLine=L.polyline(points,{color:'#ff8500',weight:6,opacity:.9}).addTo(liveMap);else liveRouteLine.setLatLngs(points);liveMap.fitBounds(liveRouteLine.getBounds(),{padding:[30,30]});}
+  }
+ }catch(error){const box=$('deliveryETA');if(box)box.innerHTML='<b>Estimated delivery time</b><br>Currently unavailable.';}
+}
+async function refreshDeliveryStatus(orderId,version){
+ if(statusRefreshInProgress||activeTrackingId!==orderId||version!==trackingRequestVersion)return;
+ statusRefreshInProgress=true;
+ try{
+  const result=await apiRequest('deliveries',{},'GET');if(activeTrackingId!==orderId||version!==trackingRequestVersion)return;
+  deliveries=Array.isArray(result.deliveries)?result.deliveries:[];renderOrders();
+  const latest=deliveries.find(item=>Number(item.id)===orderId);if(!latest)return;
+  const status=String(latest.status||'open').toLowerCase();const statusElement=$('trackingStatus');
+  if(statusElement)statusElement.textContent=status.replace(/_/g,' ').toUpperCase();
+  const stages=[{key:'open',label:'Requested'},{key:'assigned',label:'Rider assigned'},{key:'picked_up',label:'Picked up'},{key:'in_transit',label:'In transit'},{key:'delivered',label:'Delivered'}];
+  const index=stages.findIndex(stage=>stage.key===status);const steps=$('trackingSteps');
+  if(steps)steps.innerHTML=stages.map((stage,i)=>'<div class="step '+(index>=0&&i<=index?'done':'')+'"><b>'+(index>=0&&i<=index?'✓':i+1)+'</b>'+stage.label+'</div>').join('');
+  if(status==='delivered'){if(liveTrackingTimer){clearInterval(liveTrackingTimer);liveTrackingTimer=null;}$('liveGpsStatus').textContent='DELIVERED';$('liveTrackingMessage').textContent='This delivery has been marked as delivered.';}
+ }catch(error){console.warn('Status refresh error:',error);}
+ finally{statusRefreshInProgress=false;}
+}
+async function trackOrder(){
+ const code=$('trackCode').value.trim().toUpperCase(),resultBox=$('trackResult');
+ if(!currentUser){resultBox.innerHTML='<div class="notice">Please log in to track your deliveries.</div>';showPage('account');return;}
+ if(!code){resultBox.innerHTML='<div class="notice">Enter your delivery number first.</div>';return;}
+ try{if(!deliveries.length)await loadDeliveries();}catch(error){resultBox.innerHTML='<div class="notice error">'+safeText(error.message)+'</div>';return;}
+ const match=code.match(/^(?:SF-)?0*(\d+)$/),id=match?Number(match[1]):0;
+ const order=deliveries.find(item=>Number(item.id)===id);
+ if(!order){resultBox.innerHTML='<div class="notice">Delivery not found. Check your delivery number and make sure you are logged in to the correct account.</div>';return;}
+ stopTracking();activeTrackingId=Number(order.id);const version=trackingRequestVersion;
+ resultBox.innerHTML=trackMarkup(order);
+ const mapBox=$('liveTrackingMap');$('liveGpsStatus').textContent='CONNECTING';$('liveTrackingMessage').textContent='Connecting to your rider GPS...';
+ if(!window.L){mapBox.textContent='The map could not load. Check your internet connection and refresh the app.';return;}
+ mapBox.innerHTML='';mapBox.style.display='block';mapBox.style.padding='0';
+ if(!liveMap){liveMap=L.map('liveTrackingMap').setView([-26.1,27.7],10);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; OpenStreetMap contributors'}).addTo(liveMap);}
+ resetMapLayers();setTimeout(()=>{if(liveMap)liveMap.invalidateSize();},250);
+ await updateRiderLocation(Number(order.id),version);
+ if(activeTrackingId!==Number(order.id)||version!==trackingRequestVersion)return;
+ liveTrackingTimer=setInterval(()=>updateRiderLocation(Number(order.id),version),10000);
+ await refreshDeliveryStatus(Number(order.id),version);
+ if(activeTrackingId===Number(order.id)&&version===trackingRequestVersion)statusRefreshTimer=setInterval(()=>refreshDeliveryStatus(Number(order.id),version),15000);
 }
 
-img {
-  display: block;
-  max-width: 100%;
-  max-height: calc(100vh - 85px);
-  width: auto;
-  height: auto;
-  object-fit: contain;
+/* App startup */
+async function initializeApp(){
+ renderOrders();
+ try{
+  const token=await apiRequest('csrf',{},'GET');csrfToken=token.csrf||csrfToken;
+  const session=await apiRequest('me',{},'GET');
+  if(session.user){displayLoggedInUser(session.user);await loadDeliveries();}
+ }catch(error){currentUser=null;console.info('No active customer session:',error.message);}
 }
-        </style>
-      </head>
-      <body>
-        <div class="toolbar">
-          <button class="back-btn" onclick="window.close()">← Back</button>
-        </div>
-
-        <div class="image-area">
-          <img src="${imageUrl}" alt="Order proof screenshot">
-        </div>
-      </body>
-      </html>
-    `);
-
-    viewer.document.close();
-
-    viewer.addEventListener('pagehide', () => {
-      URL.revokeObjectURL(imageUrl);
-    }, { once: true });
-
-  } catch (error) {
-    console.error('Proof image error:', error);
-    alert('Unable to load order screenshot.');
-  }
-}
-
-
-/* DELIVERY CARDS */
-
-function jobCard(j, mode) {
-  let status = j.status === 'COUNTERED' ? 'COUNTER-OFFER SENT' : j.status;
-
-  return `<article class="job">
-    <div class="job-top">
-      <div>
-        <strong>${j.id} · ${j.kind}</strong>
-        <small>Customer: ${j.customer}</small>
-      </div>
-      <span class="pill ${j.status === 'COMPLETED' ? 'green' : ''}">${status}</span>
-    </div>
-
-    <div class="route">
-      <div class="pins">●<br>│<br>●</div>
-      <div>
-        <b>Pickup:</b> ${j.pickup}<br>
-        <b>Drop-off:</b> ${j.drop}<br>
-        <span style="color:#718096">${j.note || ''}</span>
-      </div>
-    </div>
-
-    <div class="job-bottom">
-      <div>
-        <div class="sub">CUSTOMER OFFER</div>
-        <div class="pay">${money(j.fee)}</div>
-      </div>
-
-      <div class="actions">
-        ${mode === 'open'
-          ? `<button class="btn small" onclick="acceptJob('${j.id}')">Accept job</button>`
-          : mode === 'active'
-  ? `
-      <button class="btn ghost small" onclick="viewDeliveryProof('${j.id}')">
-        View order screenshot
-      </button>
-
-      ${j.status === 'ACCEPTED'
-                ? `<button class="btn small" onclick="updateJob('${j.id}','PICKED UP')">Mark picked up</button>`
-                : ''}
-              ${j.status === 'PICKED UP'
-                ? `<button class="btn small" onclick="updateJob('${j.id}','IN TRANSIT')">Start transit</button>`
-                : ''}
-              ${j.status === 'IN TRANSIT'
-                ? `<button class="btn small" onclick="updateJob('${j.id}','COMPLETED')">Complete delivery</button>`
-                : ''}
-            `
-            : `<span class="pill green">Delivery value ${money(j.fee)}</span>`
-        }
-      </div>
-    </div>
-  </article>`;
-}
-
-/* ACCEPT DELIVERY */
-
-async function acceptJob(id) {
-  if (!available) {
-    toast('Switch your availability on first.');
-    return;
-  }
-
-  try {
-    await apiRequest('accept_job', {
-      method: 'POST',
-      body: JSON.stringify({delivery_id: Number(id)})
-    });
-
-    await loadJobs();
-    toast('Delivery accepted successfully!');
-
-  } catch (error) {
-    toast('Could not accept delivery: ' + error.message);
-  }
-}
-
-/* UPDATE DELIVERY STATUS */
-
-async function updateJob(id, status) {
-  const statusMap = {
-    'PICKED UP': 'picked_up',
-    'IN TRANSIT': 'in_transit',
-    'COMPLETED': 'delivered'
-  };
-
-  const serverStatus = statusMap[status];
-
-  if (!serverStatus) {
-    toast('Invalid delivery status.');
-    return;
-  }
-
-  try {
-    await apiRequest('delivery_status', {
-      method: 'POST',
-      body: JSON.stringify({
-        delivery_id: Number(id),
-        status: serverStatus
-      })
-    });
-
-    await loadJobs();
-
-    toast('Delivery status updated successfully.');
-
-  } catch (error) {
-    toast('Status update failed: ' + error.message);
-  }
-}
-
-/* COUNTER-OFFER */
-
-function counterJob(id) {
-  if (!available) {
-    toast('Switch your availability on first.');
-    return;
-  }
-
-  let j = jobs.find(x => x.id === id);
-
-  if (!j) return;
-
-  let raw = prompt(
-    'Enter your counter-offer in rand (customer offer: ' + money(j.fee) + ')'
-  );
-
-  if (raw === null) return;
-
-  let amount = Number(raw);
-
-  if (!Number.isFinite(amount) || amount <= 0) {
-    toast('Enter a valid amount.');
-    return;
-  }
-
-  j.counter = amount;
-  j.status = 'COUNTERED';
-
-  render();
-  toast('Counter-offer sent for customer approval.');
-}
-
-/* DASHBOARD AND EARNINGS */
-
-function render() {
-  let open = jobs.filter(x =>
-    x.status === 'OPEN' || x.status === 'COUNTERED'
-  );
-
-  let active = jobs.filter(x =>
-    ['ACCEPTED', 'PICKED UP', 'IN TRANSIT'].includes(x.status)
-  );
-
-  let done = jobs.filter(x => x.status === 'COMPLETED');
-
-  let total = done.reduce((s, x) => s + Number(x.fee), 0);
-  let today = total;
-
-  document.getElementById('todayTotal').textContent = money(today);
-  document.getElementById('activeCount').textContent = active.length;
-  document.getElementById('availableCount').textContent = open.length;
-  document.getElementById('completedCount').textContent = done.length;
-  document.getElementById('allTimeTotal').textContent = money(total);
-  document.getElementById('earningsTotal').textContent = money(total);
-  document.getElementById('earningsCompleted').textContent = done.length;
-
-  document.getElementById('averagePay').textContent =
-    money(done.length ? total / done.length : 0);
-
-  document.getElementById('jobsList').innerHTML = open.length
-    ? open.map(j => jobCard(j, 'open')).join('')
-    : '<div class="empty">No jobs available right now. Check again shortly.</div>';
-
-  document.getElementById('homeJobs').innerHTML = open.length
-    ? open.slice(0, 2).map(j => jobCard(j, 'open')).join('')
-    : '<div class="empty">No new jobs at the moment.</div>';
-
-  document.getElementById('activeList').innerHTML = active.length
-    ? active.map(j => jobCard(j, 'active')).join('')
-    : '<div class="empty">You have no active deliveries. Accept a job to get started.</div>';
-
-  document.getElementById('transactions').innerHTML = done.length
-    ? done.slice().reverse().map(j => `
-      <div class="transaction">
-        <div>
-          <b>${j.kind} · ${j.id}</b>
-          <small>${j.pickup} → ${j.drop}</small>
-        </div>
-        <span class="positive">+${money(j.fee)}</span>
-      </div>
-    `).join('')
-    : '<div class="empty">Completed delivery earnings will appear here.</div>';
-
-  document.getElementById('riderName').textContent = profile.name;
-
-  document.getElementById('avatar').textContent =
-    profile.name.split(' ').map(x => x[0]).join('').slice(0, 2).toUpperCase();
-
-  document.getElementById('onlineDot').style.background =
-    available ? '#19a66b' : '#bd3d36';
-
-  document.getElementById('onlineText').textContent =
-    available ? 'ONLINE' : 'OFFLINE';
-
-  document.getElementById('availabilityToggle').checked = available;
-}
-
-/* PROFILE */
-
-document.getElementById('profileForm').addEventListener('submit', async e => {
-  e.preventDefault();
-
-  const button = e.target.querySelector('button[type="submit"]');
-  button.disabled = true;
-  button.textContent = 'Saving...';
-
-  profile = {
-    name: nameInput.value.trim(),
-    phone: phoneInput.value.trim(),
-    email: emailInput.value.trim(),
-    vehicle: vehicleInput.value,
-    reg: regInput.value.trim(),
-    area: areaInput.value.trim()
-  };
-
-  try {
-    await apiRequest('update_rider_profile', {
-      method: 'POST',
-      body: JSON.stringify({
-        vehicle_type: profile.vehicle,
-        vehicle_registration: profile.reg
-      })
-    });
-
-    localStorage.setItem('sfRiderProfile', JSON.stringify(profile));
-
-    render();
-    toast('Rider details saved successfully.');
-
-  } catch (error) {
-    toast('Could not save vehicle details: ' + error.message);
-
-  } finally {
-    button.disabled = false;
-    button.textContent = 'Save rider details';
-  }
-});
-document.getElementById('nameInput').value = profile.name;
-document.getElementById('phoneInput').value = profile.phone;
-document.getElementById('emailInput').value = profile.email;
-document.getElementById('vehicleInput').value = profile.vehicle;
-document.getElementById('regInput').value = profile.reg;
-document.getElementById('areaInput').value = profile.area;
-
-/* AVAILABILITY */
-
-document.getElementById('availabilityToggle').addEventListener('change', e => {
-  available = e.target.checked;
-
-  localStorage.setItem('sfRiderOnline', String(available));
-
-  render();
-
-  toast(available
-    ? 'You are now online for jobs.'
-    : 'You are now offline.'
-  );
-});
-
-/* INITIAL DISPLAY */
-
-render();
+window.addEventListener('error',event=>{console.error('MzansiGo error:',event.error||event.message);});
+window.addEventListener('unhandledrejection',event=>{console.error('MzansiGo request error:',event.reason);});
+initializeApp();
 </script>
-</body></html>
+</body>
+</html>
