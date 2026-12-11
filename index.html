@@ -274,6 +274,7 @@ function fillProfileForm(){$('nameInput').value=profile.name||'';$('phoneInput')
 function showPage(page){if(!pageTitles[page])return;document.querySelectorAll('.page').forEach(el=>el.classList.toggle('active',el.id===page));document.querySelectorAll('[data-page]').forEach(el=>el.classList.toggle('active',el.dataset.page===page));$('pageTitle').textContent=pageTitles[page];render();window.scrollTo({top:0,behavior:'smooth'});}
 document.querySelectorAll('[data-page]').forEach(button=>button.addEventListener('click',()=>showPage(button.dataset.page)));
 
+
 function jobCard(j,mode){
  const status=j.status==='UNKNOWN'?'STATUS UNAVAILABLE':j.status;
 
@@ -281,6 +282,8 @@ function jobCard(j,mode){
  ? `<button class="btn small" onclick="acceptJob('${safeText(j.id)}')">Accept job</button>`
  : mode==='active'
  ? `
+ <button class="btn small" onclick="selectNavigationDelivery('${safeText(j.id)}')">Use for navigation</button>
+
  <button class="btn ghost small" onclick="viewDeliveryProof('${safeText(j.id)}')">View order screenshot</button>
 
  ${j.status==='ACCEPTED'?`<button class="btn small" onclick="updateJob('${safeText(j.id)}','PICKED UP')">Mark picked up</button>`:''}
@@ -385,6 +388,234 @@ async function viewDeliveryProof(id){
   viewer.addEventListener('pagehide',()=>URL.revokeObjectURL(imageUrl),{once:true});
  }catch(error){if(viewer&&!viewer.closed){viewer.document.querySelector('.area').innerHTML='<div class="msg">'+safeText(error.message)+'</div>';}}
 }
+
+// =====================================
+// MZANSIGO RIDER MAP NAVIGATION
+// =====================================
+
+let selectedNavigationDeliveryId = null;
+let riderMap = null;
+let riderMarker = null;
+let destinationMarker = null;
+let routeLine = null;
+
+function initializeRiderMap() {
+ if (riderMap) {
+  setTimeout(() => riderMap.invalidateSize(), 150);
+  return;
+ }
+
+ if (typeof L === 'undefined') {
+  toast('Map library could not load. Check your internet connection.');
+  return;
+ }
+
+ riderMap = L.map('riderMap').setView([-26.1, 27.8], 12);
+
+ L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  maxZoom: 19,
+  attribution: '&copy; OpenStreetMap contributors'
+ }).addTo(riderMap);
+
+ if (latestPosition) {
+  updateRiderMapPosition();
+ }
+
+ setTimeout(() => riderMap.invalidateSize(), 200);
+}
+
+function updateRiderMapPosition() {
+ if (!riderMap || !latestPosition) return;
+
+ const lat = latestPosition.coords.latitude;
+ const lng = latestPosition.coords.longitude;
+
+ if (!riderMarker) {
+  riderMarker = L.marker([lat, lng])
+   .addTo(riderMap)
+   .bindPopup('Your current location');
+ } else {
+  riderMarker.setLatLng([lat, lng]);
+ }
+
+ if (!routeLine) {
+  riderMap.setView([lat, lng], 14);
+ }
+}
+
+function decodeGooglePolyline(encoded) {
+ const points = [];
+ let index = 0;
+ let lat = 0;
+ let lng = 0;
+
+ while (index < encoded.length) {
+  let result = 0;
+  let shift = 0;
+  let byte;
+
+  do {
+   byte = encoded.charCodeAt(index++) - 63;
+   result |= (byte & 0x1f) << shift;
+   shift += 5;
+  } while (byte >= 0x20);
+
+  const deltaLat = (result & 1) ? ~(result >> 1) : (result >> 1);
+  lat += deltaLat;
+
+  result = 0;
+  shift = 0;
+
+  do {
+   byte = encoded.charCodeAt(index++) - 63;
+   result |= (byte & 0x1f) << shift;
+   shift += 5;
+  } while (byte >= 0x20);
+
+  const deltaLng = (result & 1) ? ~(result >> 1) : (result >> 1);
+  lng += deltaLng;
+
+  points.push([lat / 1e5, lng / 1e5]);
+ }
+
+ return points;
+}
+
+function selectNavigationDelivery(id) {
+ const delivery = jobs.find(j =>
+  String(j.id) === String(id) &&
+  ['ACCEPTED', 'PICKED UP', 'IN TRANSIT'].includes(j.status)
+ );
+
+ if (!delivery) {
+  toast('This delivery is no longer active.');
+  return;
+ }
+
+ selectedNavigationDeliveryId = String(delivery.id);
+
+ $('routeInfo').textContent =
+  'Selected delivery #' + delivery.id +
+  '. Choose pickup or drop-off.';
+
+ initializeRiderMap();
+
+ if (latestPosition) {
+  updateRiderMapPosition();
+ }
+
+ $('riderNavigationPanel').scrollIntoView({
+  behavior: 'smooth',
+  block: 'start'
+ });
+
+ toast('Delivery selected for navigation.');
+}
+
+async function navigateRiderTo(destination) {
+ if (!selectedNavigationDeliveryId) {
+  toast('First select a delivery using Use for navigation.');
+  return;
+ }
+
+ if (!latestPosition) {
+  toast('Waiting for your GPS location. Please enable location.');
+  return;
+ }
+
+ initializeRiderMap();
+
+ if (!riderMap) return;
+
+ const button = destination === 'pickup'
+  ? $('navigatePickupBtn')
+  : $('navigateDropoffBtn');
+
+ button.disabled = true;
+
+ $('routeInfo').textContent = 'Calculating driving route...';
+
+ try {
+  const latitude = latestPosition.coords.latitude;
+  const longitude = latestPosition.coords.longitude;
+
+  const data = await apiRequest('rider_route', {
+   method: 'POST',
+   body: JSON.stringify({
+    delivery_id: Number(selectedNavigationDeliveryId),
+    destination: destination,
+    latitude: latitude,
+    longitude: longitude
+   })
+  });
+
+  if (!data.encoded_polyline) {
+   throw new Error('The server did not return a route.');
+  }
+
+  const coordinates = decodeGooglePolyline(data.encoded_polyline);
+
+  if (!coordinates.length) {
+   throw new Error('The route contains no map coordinates.');
+  }
+
+  if (routeLine) {
+   riderMap.removeLayer(routeLine);
+  }
+
+  if (destinationMarker) {
+   riderMap.removeLayer(destinationMarker);
+  }
+
+  updateRiderMapPosition();
+
+  routeLine = L.polyline(coordinates, {
+   color: '#ff8500',
+   weight: 6,
+   opacity: 0.9
+  }).addTo(riderMap);
+
+  const destinationPoint = coordinates[coordinates.length - 1];
+
+  destinationMarker = L.marker(destinationPoint)
+   .addTo(riderMap)
+   .bindPopup(destination === 'pickup' ? 'Pickup location' : 'Drop-off location');
+
+  const bounds = routeLine.getBounds();
+
+  if (riderMarker) {
+   bounds.extend(riderMarker.getLatLng());
+  }
+
+  riderMap.fitBounds(bounds, {
+   padding: [30, 30]
+  });
+
+  const seconds = parseInt(data.duration || '0', 10);
+  const minutes = Math.ceil(seconds / 60);
+
+  $('routeInfo').textContent =
+   (destination === 'pickup' ? 'Route to pickup' : 'Route to drop-off') +
+   ' · ' + data.distance_km + ' km' +
+   (minutes > 0 ? ' · About ' + minutes + ' minutes' : '');
+
+ } catch (error) {
+  console.error('Rider navigation error:', error);
+  $('routeInfo').textContent = 'Could not calculate route.';
+  toast(error.message);
+ } finally {
+  button.disabled = false;
+ }
+}
+
+$('navigatePickupBtn').addEventListener('click', () => {
+ navigateRiderTo('pickup');
+});
+
+$('navigateDropoffBtn').addEventListener('click', () => {
+ navigateRiderTo('dropoff');
+});
+
 fillProfileForm();render();
 </script>
 </body>
