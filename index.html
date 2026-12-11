@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#061f38">
 <title>Sifikile Fleet | Rider</title>
+
+<link
+  rel="stylesheet"
+  href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+/>
+
 <style>
 :root{--navy:#061f38;--navy2:#0d365b;--orange:#ff8500;--paper:#f3f6fa;--ink:#10243a;--muted:#718096;--line:#dce4ed;--white:#fff;--green:#168653;--red:#bd3d36}
 *{box-sizing:border-box}body{margin:0;background:#e8edf3;color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
@@ -48,6 +54,9 @@ button,input,select{font:inherit}button{cursor:pointer;border:0}.app{max-width:1
 @media(max-width:800px){.app{display:block}.sidebar{display:none}.main{padding:40px 16px 150px}.topbar h1{font-size:21px}.hero{grid-template-columns:1fr;min-height:0;padding:21px}.hero h2{font-size:26px}.hero-art{position:absolute;right:14px;bottom:0;font-size:62px;opacity:.45}.grid{grid-template-columns:1fr}.stats{gap:7px}.stat{padding:11px}.stat b{font-size:18px}.mobilebar{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--navy);padding:8px 4px calc(8px + env(safe-area-inset-bottom));justify-content:space-around;z-index:5}.mobilebar button{background:transparent;color:#e1eaf3;font-size:9px;display:grid;gap:3px;justify-items:center}.mobilebar button span{font-size:19px}.mobilebar button.active{color:var(--orange)}}
 @media(max-width:430px){.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.stats{grid-template-columns:repeat(3,1fr)}.stat small{font-size:8px}.stat b{font-size:16px}.two{gap:8px}.mini-stat{padding:12px}}
 </style>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
 </head>
 <body>
 <div id="loginScreen" style="min-height:100vh;display:grid;place-items:center;padding:20px;background:#061f38;font-family:Arial,sans-serif">
@@ -86,7 +95,44 @@ button,input,select{font:inherit}button{cursor:pointer;border:0}.app{max-width:1
 <div class="grid"><div class="panel"><div class="panel-head"><div><h3>Jobs near you</h3><div class="sub">Review fare and delivery details</div></div><button class="btn ghost small" onclick="showPage('jobs')">See all</button></div><div class="list" id="homeJobs"></div></div>
 <div class="panel"><div class="panel-head"><div><h3>Quick overview</h3><div class="sub">Your rider activity</div></div><span class="pill green">CONNECTED</span></div><div class="two"><div class="mini-stat"><small>COMPLETED</small><b id="completedCount">0</b></div><div class="mini-stat"><small>ALL-TIME EARNINGS</small><b id="allTimeTotal">R0.00</b></div></div><div class="notice">Earnings shown here are calculated from completed deliveries returned by the server.</div></div></div></section>
 <section class="page" id="jobs"><div class="panel"><div class="panel-head"><div><h3>Available delivery jobs</h3><div class="sub">Accept an available delivery</div></div><span class="pill">OPEN OFFERS</span></div><div class="list" id="jobsList"></div><div class="notice">Only jobs returned as available by the server can be accepted.</div></div></section>
-<section class="page" id="active"><div class="panel"><div class="panel-head"><div><h3>My deliveries</h3><div class="sub">Manage accepted jobs and update progress</div></div><span class="pill blue">RIDER JOBS</span></div><div class="list" id="activeList"></div></div></section>
+
+<section class="page" id="active">
+
+  <div class="panel" style="margin-bottom:16px">
+    <div class="panel-head">
+      <div>
+        <h3>My deliveries</h3>
+        <div class="sub">Manage accepted jobs and update progress</div>
+      </div>
+      <span class="pill blue">RIDER JOBS</span>
+    </div>
+
+    <div class="list" id="activeList"></div>
+  </div>
+
+  <div class="panel" id="riderNavigationPanel">
+    <div class="panel-head">
+      <div>
+        <h3>Rider Navigation</h3>
+        <div class="sub" id="routeInfo">Select a delivery to navigate.</div>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+      <button class="btn small" id="navigatePickupBtn" type="button">
+        Navigate to Pickup
+      </button>
+
+      <button class="btn dark small" id="navigateDropoffBtn" type="button">
+        Navigate to Drop-off
+      </button>
+    </div>
+
+    <div id="riderMap" style="width:100%;height:350px;border-radius:13px;background:#e8edf3;z-index:1"></div>
+  </div>
+
+</section>
+
 <section class="page" id="earnings"><div class="earnings-hero"><small>YOUR EARNINGS · LOADED COMPLETED JOBS</small><strong id="earningsTotal">R0.00</strong><p>Calculated from deliveries marked as completed.</p></div><div class="two"><div class="mini-stat"><small>COMPLETED DELIVERIES</small><b id="earningsCompleted">0</b></div><div class="mini-stat"><small>AVERAGE PER DELIVERY</small><b id="averagePay">R0.00</b></div></div><div class="panel" style="margin-top:15px"><div class="panel-head"><h3>Earnings activity</h3><span class="sub">Completed jobs</span></div><div id="transactions"></div></div></section>
 <section class="page" id="profile"><div class="panel"><div class="panel-head"><div><h3>Rider profile</h3><div class="sub">Update your contact and vehicle details</div></div><span class="pill green">PARTNER</span></div>
 <form id="profileForm"><div class="form-grid"><div class="field"><label>Full name</label><input id="nameInput" required></div><div class="field"><label>Mobile number</label><input id="phoneInput" type="tel" required></div><div class="field"><label>Email address</label><input id="emailInput" type="email" readonly></div><div class="field"><label>Vehicle</label><select id="vehicleInput"><option>Motorbike</option><option>Scooter</option><option>Bicycle</option></select></div><div class="field"><label>Registration number</label><input id="regInput" placeholder="e.g. ABC 123 GP"></div><div class="field"><label>Service area</label><input id="areaInput"></div></div><button class="btn full" type="submit">Save rider details</button></form>
