@@ -257,6 +257,7 @@ async function resetRiderPassword(event) {
   
 let csrfToken = '';
 let jobs = [];
+let jobsRefreshTimer = null;
 let gpsWatchId = null;
 let gpsSendTimer = null;
 let latestPosition = null;
@@ -484,8 +485,15 @@ document.getElementById('loginForm').addEventListener('submit', async function(e
     toast('Welcome to Sifikile Fleet!');
 
     await loadJobs();
-    startRiderGps();
+startRiderGps();
 
+if (jobsRefreshTimer !== null) {
+  clearInterval(jobsRefreshTimer);
+}
+
+jobsRefreshTimer = setInterval(() => {
+  loadJobs();
+}, 10000);
   } catch (error) {
     message.textContent = error.message;
   } finally {
