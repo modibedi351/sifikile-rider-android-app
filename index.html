@@ -678,48 +678,6 @@ img {
   }
 }
 
-    function closeViewer() {
-      viewer.remove();
-      URL.revokeObjectURL(imageUrl);
-    }
-
-    backButton.onclick = closeViewer;
-
-    downloadButton.onclick = () => {
-      const mime = blob.type || 'image/jpeg';
-
-      let extension = 'jpg';
-
-      if (mime.includes('png')) extension = 'png';
-      else if (mime.includes('webp')) extension = 'webp';
-      else if (mime.includes('gif')) extension = 'gif';
-
-      const link = document.createElement('a');
-      link.href = imageUrl;
-      link.download = `delivery-proof-${id}.${extension}`;
-
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-    };
-
-    toolbar.appendChild(backButton);
-    toolbar.appendChild(downloadButton);
-    imageArea.appendChild(image);
-
-    viewer.appendChild(toolbar);
-    viewer.appendChild(imageArea);
-
-    document.body.appendChild(viewer);
-
-  } catch (error) {
-    console.error('Proof image error:', error);
-
-    if (imageUrl) URL.revokeObjectURL(imageUrl);
-
-    alert('Unable to load order screenshot.');
-  }
-}
 
 /* DELIVERY CARDS */
 
