@@ -597,7 +597,11 @@ if (!riderEarningsHistory.length) {
  $('transactions').innerHTML =
   '<div class="empty">No completed delivery earnings recorded yet.</div>';
 }
+
+}
+
 $('profileForm').addEventListener('submit',async e=>{
+
  e.preventDefault();const button=e.currentTarget.querySelector('button[type="submit"]');button.disabled=true;button.textContent='Saving...';
  const updated={name:$('nameInput').value.trim(),phone:$('phoneInput').value.trim(),email:$('emailInput').value.trim(),vehicle:$('vehicleInput').value,reg:$('regInput').value.trim(),area:$('areaInput').value.trim()};
  try{
