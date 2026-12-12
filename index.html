@@ -104,8 +104,119 @@ button,input,select{font:inherit}button{cursor:pointer;border:0}.app{max-width:1
 <label>Email address</label><input id="loginEmail" type="email" autocomplete="username" required style="width:100%;padding:13px;margin:8px 0 16px;border:1px solid #dce4ed;border-radius:9px">
 <label>Password</label><input id="loginPassword" type="password" autocomplete="current-password" required style="width:100%;padding:13px;margin:8px 0 16px;border:1px solid #dce4ed;border-radius:9px">
 <button type="submit" style="width:100%;padding:14px;background:#ff8500;color:#061f38;border:0;border-radius:9px;font-weight:bold">LOG IN</button>
+
+<button type="button" id="applyRiderBtn" style="width:100%;padding:14px;margin-top:12px;background:#061f38;color:white;border:2px solid #ff8500;border-radius:9px;font-weight:bold;cursor:pointer">
+  APPLY AS A RIDER
+</button>
 <p style="text-align:center;margin:16px 0 8px"><a href="#" id="forgotLink" style="color:#0d365b;font-size:13px;font-weight:bold;text-decoration:none">Forgot Password?</a></p><p id="loginMessage" role="alert" style="color:#bd3d36;font-size:13px"></p>
 </form></div>
+<div id="riderApplicationScreen" style="display:none;min-height:100vh;padding:20px;background:#061f38;font-family:Arial,sans-serif">
+  <div style="background:white;padding:25px;border-radius:18px;width:100%;max-width:650px;margin:20px auto">
+
+    <h2 style="color:#061f38;margin-top:0">MZANSI GO</h2>
+    <h3 style="color:#061f38">RIDER PARTNER APPLICATION</h3>
+    <p style="color:#718096">Complete your details to apply to become a Sifikile Fleet rider partner.</p>
+
+    <button type="button" id="applicationBackBtn" style="padding:10px 16px;background:#061f38;color:white;border:0;border-radius:8px;margin-bottom:20px">
+      ← Back to Login
+    </button>
+
+    <form id="riderApplicationForm">
+
+      <h3>1. Personal Information</h3>
+
+      <label>Full names and surname</label>
+      <input id="appFullName" type="text" required style="width:100%;padding:12px;margin:8px 0 15px">
+
+      <label>South African ID number</label>
+      <input id="appIdNumber" type="text" maxlength="13" required style="width:100%;padding:12px;margin:8px 0 15px">
+
+      <label>Date of birth</label>
+      <input id="appDob" type="date" required style="width:100%;padding:12px;margin:8px 0 15px">
+
+      <label>Phone number</label>
+      <input id="appPhone" type="tel" required style="width:100%;padding:12px;margin:8px 0 15px">
+
+      <label>Email address</label>
+      <input id="appEmail" type="email" required style="width:100%;padding:12px;margin:8px 0 15px">
+
+      <label>Residential address</label>
+      <textarea id="appAddress" required style="width:100%;padding:12px;margin:8px 0 15px"></textarea>
+
+      <h3>2. Identity Documents</h3>
+
+      <label>Upload ID or passport copy</label>
+      <input id="appIdentityDocument" type="file" accept=".jpg,.jpeg,.png,.pdf" required style="width:100%;padding:12px;margin:8px 0 15px">
+
+      <h3>3. Driving Information</h3>
+
+      <label>Driver's licence code</label>
+      <select id="appLicenceCode" required style="width:100%;padding:12px;margin:8px 0 15px">
+        <option value="">Select licence code</option>
+        <option value="A">Code A</option>
+        <option value="A1">Code A1</option>
+        <option value="B">Code B</option>
+        <option value="Other">Other</option>
+      </select>
+
+      <label>Upload driver's licence</label>
+      <input id="appLicenceDocument" type="file" accept=".jpg,.jpeg,.png,.pdf" required style="width:100%;padding:12px;margin:8px 0 15px">
+
+      <h3>4. Banking Information</h3>
+
+      <label>Bank name</label>
+      <input id="appBankName" type="text" required style="width:100%;padding:12px;margin:8px 0 15px">
+
+      <label>Account holder name</label>
+      <input id="appAccountHolder" type="text" required style="width:100%;padding:12px;margin:8px 0 15px">
+
+      <label>Account number</label>
+      <input id="appAccountNumber" type="text" inputmode="numeric" required style="width:100%;padding:12px;margin:8px 0 15px">
+
+      <label>Account type</label>
+      <select id="appAccountType" required style="width:100%;padding:12px;margin:8px 0 15px">
+        <option value="">Select account type</option>
+        <option value="Savings">Savings</option>
+        <option value="Cheque">Cheque / Current</option>
+        <option value="Transmission">Transmission</option>
+      </select>
+
+      <label>Branch code</label>
+      <input id="appBranchCode" type="text" required style="width:100%;padding:12px;margin:8px 0 15px">
+
+      <label>Upload proof of bank account</label>
+      <input id="appBankProof" type="file" accept=".jpg,.jpeg,.png,.pdf" required style="width:100%;padding:12px;margin:8px 0 15px">
+
+      <h3>5. Motorcycle Information</h3>
+
+      <label>Motorcycle make and model</label>
+      <input id="appBikeModel" type="text" required style="width:100%;padding:12px;margin:8px 0 15px">
+
+      <label>Motorcycle registration number</label>
+      <input id="appBikeReg" type="text" required style="width:100%;padding:12px;margin:8px 0 15px">
+
+      <h3>6. Emergency Contact</h3>
+
+      <label>Emergency contact full name</label>
+      <input id="appEmergencyName" type="text" required style="width:100%;padding:12px;margin:8px 0 15px">
+
+      <label>Emergency contact phone number</label>
+      <input id="appEmergencyPhone" type="tel" required style="width:100%;padding:12px;margin:8px 0 15px">
+
+      <label style="display:block;margin:18px 0">
+        <input id="appConsent" type="checkbox" required>
+        I confirm that the information provided is accurate and consent to Sifikile Fleet verifying my application details.
+      </label>
+
+      <button type="submit" style="width:100%;padding:15px;background:#ff8500;color:#061f38;border:0;border-radius:9px;font-weight:bold">
+        SUBMIT RIDER APPLICATION
+      </button>
+
+      <p id="applicationMessage" role="alert" style="color:#bd3d36;font-size:14px"></p>
+
+    </form>
+  </div>
+</div>
 <div id="forgotPasswordScreen" style="display:none;min-height:100vh;place-items:center;padding:20px;background:#061f38;font-family:Arial,sans-serif">
 <form id="forgotPasswordForm" style="background:white;padding:28px;border-radius:18px;width:100%;max-width:380px">
 <h2 style="color:#061f38;margin-top:0">RESET PASSWORD</h2><p style="color:#718096">Enter your registered rider email address. We will send you a recovery code.</p>
@@ -1101,6 +1212,17 @@ document.querySelectorAll('[data-page]').forEach(button => {
 
 fillProfileForm();
 render();
+// Open rider application screen
+document.getElementById('applyRiderBtn').addEventListener('click', function () {
+  document.getElementById('loginScreen').style.display = 'none';
+  document.getElementById('riderApplicationScreen').style.display = 'block';
+});
+
+// Return to rider login
+document.getElementById('applicationBackBtn').addEventListener('click', function () {
+  document.getElementById('riderApplicationScreen').style.display = 'none';
+  document.getElementById('loginScreen').style.display = 'grid';
+});
 </script>
 </body>
 </html>
