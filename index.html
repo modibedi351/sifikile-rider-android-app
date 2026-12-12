@@ -1039,7 +1039,15 @@ $('navigateDropoffBtn').addEventListener('click', () => {
  navigateRiderTo('dropoff');
 });
 
-fillProfileForm();render();
+// Connect desktop and mobile navigation buttons
+document.querySelectorAll('[data-page]').forEach(button => {
+ button.addEventListener('click', () => {
+  showPage(button.dataset.page);
+ });
+});
+
+fillProfileForm();
+render();
 </script>
 </body>
 </html>
