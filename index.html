@@ -1,3 +1,5 @@
+<!-- COMPLETE UPDATED RIDER APP -->
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -6,10 +8,7 @@
 <meta name="theme-color" content="#061f38">
 <title>Sifikile Fleet | Rider</title>
 
-<link
-  rel="stylesheet"
-  href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-/>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
 <style>
 :root{--navy:#061f38;--navy2:#0d365b;--orange:#ff8500;--paper:#f3f6fa;--ink:#10243a;--muted:#718096;--line:#dce4ed;--white:#fff;--green:#168653;--red:#bd3d36}
@@ -18,322 +17,308 @@ button,input,select{font:inherit}button{cursor:pointer;border:0}.app{max-width:1
 .sidebar{background:var(--navy);color:white;padding:25px 17px;display:flex;flex-direction:column;gap:26px}.brand{display:flex;align-items:center;gap:11px;padding:4px 8px}.logo{width:43px;height:43px;border-radius:14px;background:var(--orange);display:grid;place-items:center;color:var(--navy);font-size:25px;font-weight:950}.brand strong{display:block;font-size:15px;letter-spacing:.7px}.brand small{color:#c7d3df;font-size:10px;letter-spacing:2px}.nav-label{font-size:10px;color:#9fb2c7;letter-spacing:1.8px;padding:0 12px;margin-bottom:-15px}.nav{display:grid;gap:7px}.nav button{background:transparent;color:#e1eaf3;text-align:left;padding:13px 14px;border-radius:12px;display:flex;align-items:center;gap:12px;font-weight:650}.nav button.active,.nav button:hover{background:#ffffff18;color:var(--orange)}.nav span{font-size:19px;width:22px;text-align:center}.side-bottom{margin-top:auto;border-top:1px solid #ffffff25;padding:17px 10px;color:#c7d3df;font-size:12px;line-height:1.6}
 .main{padding:25px 30px 140px;min-width:0}.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:23px;gap:12px}.eyebrow{font-size:10px;color:var(--muted);letter-spacing:1.6px;font-weight:850}.topbar h1{font-size:25px;margin:5px 0 0;letter-spacing:-.7px}.profile{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:750}.avatar{width:39px;height:39px;border-radius:50%;background:var(--orange);display:grid;place-items:center;color:var(--navy);font-weight:950}.online{display:flex;align-items:center;gap:7px;color:var(--green);font-size:11px;font-weight:850}.dot{width:8px;height:8px;border-radius:50%;background:#19a66b}.page{display:none}.page.active{display:block}
 .hero{background:linear-gradient(115deg,var(--navy),var(--navy2));border-radius:21px;color:white;padding:25px 27px;display:grid;grid-template-columns:1.25fr .75fr;gap:15px;overflow:hidden;position:relative;min-height:185px}.hero h2{font-size:29px;line-height:1.12;margin:9px 0 10px;max-width:450px;letter-spacing:-.8px}.hero p{color:#d8e3ee;font-size:13px;max-width:450px;line-height:1.6}.orange{color:var(--orange)}.hero-art{display:grid;place-items:center;font-size:92px;filter:drop-shadow(0 15px 10px #0005);transform:rotate(-8deg)}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}.stat{background:white;border:1px solid var(--line);border-radius:15px;padding:15px}.stat small{color:var(--muted);font-size:10px;font-weight:750;letter-spacing:.6px}.stat b{font-size:23px;display:block;margin:5px 0}.stat em{font-style:normal;color:var(--muted);font-size:11px}.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;margin-top:17px}.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:19px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}.panel h3{margin:0;font-size:16px}.sub{color:var(--muted);font-size:11px;margin-top:4px}.btn{background:var(--orange);color:var(--navy);font-weight:900;border-radius:10px;padding:11px 15px}.btn.dark{background:var(--navy);color:white}.btn.ghost{background:#eaf0f6;color:var(--navy)}.btn.green{background:#e3f5eb;color:#116a40}.btn.red{background:#fff0ef;color:var(--red)}.btn.small{padding:8px 11px;font-size:11px}.btn.full{width:100%;margin-top:12px}.btn:disabled{opacity:.55;cursor:not-allowed}.contact-link{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:6px;
-  text-decoration:none;
-  font-weight:900;
-  border-radius:10px;
-  padding:9px 12px;
-  font-size:11px;
-}
-.contact-call{
-  background:#e8f0fa;
-  color:#0d365b;
-}
-.contact-whatsapp{
-  background:#e3f5eb;
-  color:#116a40;
-}
-.customer-contact{
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  gap:8px;
-  padding-top:10px;
-  border-top:1px solid var(--line);
-}
-.customer-contact small{
-  color:var(--muted);
-  font-size:11px;
-  width:100%;
-}.pill{font-size:9px;background:#fff0df;color:#925000;padding:6px 9px;border-radius:30px;font-weight:900;white-space:nowrap}.pill.green{background:#e3f5eb;color:#116a40}.pill.blue{background:#e8f0fa;color:#25527d}.list{display:grid;gap:10px}.job{border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:11px}.job-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.job strong{font-size:13px}.job small{display:block;color:var(--muted);font-size:11px;line-height:1.5;margin-top:4px}.route{display:grid;grid-template-columns:18px 1fr;gap:7px;font-size:12px;line-height:1.5;overflow-wrap:anywhere}.route .pins{color:var(--orange);font-size:14px}.job-bottom{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}.pay{font-size:20px;font-weight:950;color:var(--navy)}.actions{display:flex;gap:7px;flex-wrap:wrap}.notice{padding:11px 13px;border-radius:11px;background:#fff3e5;color:#804600;font-size:11px;line-height:1.5;margin-top:12px}.empty{padding:25px;text-align:center;color:var(--muted);font-size:12px;border:1px dashed var(--line);border-radius:12px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:grid;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:10px;color:#596777;font-weight:850}.field input,.field select{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;background:#f9fbfd;outline:none;color:var(--ink)}.field input:focus,.field select:focus{border-color:var(--orange);box-shadow:0 0 0 3px #ff850028}.earnings-hero{background:var(--navy);color:white;border-radius:17px;padding:22px}.earnings-hero small{color:#cbd7e3;font-size:11px}.earnings-hero strong{font-size:34px;display:block;margin:7px 0}.earnings-hero p{font-size:11px;color:#cbd7e3;margin:0}.two{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:14px}.mini-stat{background:#f7f9fc;border:1px solid var(--line);padding:15px;border-radius:13px}.mini-stat b{font-size:19px;display:block;margin-top:5px}.transaction{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:12px;gap:10px}.transaction:last-child{border:0}.transaction small{display:block;color:var(--muted);margin-top:4px}.positive{color:var(--green);font-weight:900}.toggle{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:800}.toggle input{accent-color:var(--green);width:18px;height:18px}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--navy);color:white;padding:12px 17px;border-radius:11px;box-shadow:0 8px 30px #0003;display:none;z-index:20;font-size:12px;max-width:90%;text-align:center}.mobilebar{display:none}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}.stat{background:white;border:1px solid var(--line);border-radius:15px;padding:15px}.stat small{color:var(--muted);font-size:10px;font-weight:750;letter-spacing:.6px}.stat b{font-size:23px;display:block;margin:5px 0}.stat em{font-style:normal;color:var(--muted);font-size:11px}.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;margin-top:17px}.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:19px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}.panel h3{margin:0;font-size:16px}.sub{color:var(--muted);font-size:11px;margin-top:4px}.btn{background:var(--orange);color:var(--navy);font-weight:900;border-radius:10px;padding:11px 15px}.btn.dark{background:var(--navy);color:white}.btn.ghost{background:#eaf0f6;color:var(--navy)}.btn.green{background:#e3f5eb;color:#116a40}.btn.red{background:#fff0ef;color:var(--red)}.btn.small{padding:8px 11px;font-size:11px}.btn.full{width:100%;margin-top:12px}.btn:disabled{opacity:.55;cursor:not-allowed}
+.contact-link{display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;font-weight:900;border-radius:10px;padding:9px 12px;font-size:11px}.contact-call{background:#e8f0fa;color:#0d365b}.contact-whatsapp{background:#e3f5eb;color:#116a40}.customer-contact{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:10px;border-top:1px solid var(--line)}.customer-contact small{color:var(--muted);font-size:11px;width:100%}
+.pill{font-size:9px;background:#fff0df;color:#925000;padding:6px 9px;border-radius:30px;font-weight:900;white-space:nowrap}.pill.green{background:#e3f5eb;color:#116a40}.pill.blue{background:#e8f0fa;color:#25527d}.list{display:grid;gap:10px}.job{border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:11px}.job-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.job strong{font-size:13px}.job small{display:block;color:var(--muted);font-size:11px;line-height:1.5;margin-top:4px}.route{display:grid;grid-template-columns:18px 1fr;gap:7px;font-size:12px;line-height:1.5;overflow-wrap:anywhere}.route .pins{color:var(--orange);font-size:14px}.job-bottom{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}.pay{font-size:20px;font-weight:950;color:var(--navy)}.actions{display:flex;gap:7px;flex-wrap:wrap}.notice{padding:11px 13px;border-radius:11px;background:#fff3e5;color:#804600;font-size:11px;line-height:1.5;margin-top:12px}.empty{padding:25px;text-align:center;color:var(--muted);font-size:12px;border:1px dashed var(--line);border-radius:12px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:grid;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:10px;color:#596777;font-weight:850}.field input,.field select{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;background:#f9fbfd;outline:none;color:var(--ink)}.field input:focus,.field select:focus{border-color:var(--orange);box-shadow:0 0 0 3px #ff850028}
+.field input[readonly]{background:#edf1f5;color:#526274;cursor:not-allowed}
+.earnings-hero{background:var(--navy);color:white;border-radius:17px;padding:22px}.earnings-hero small{color:#cbd7e3;font-size:11px}.earnings-hero strong{font-size:34px;display:block;margin:7px 0}.earnings-hero p{font-size:11px;color:#cbd7e3;margin:0}.two{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:14px}.mini-stat{background:#f7f9fc;border:1px solid var(--line);padding:15px;border-radius:13px}.mini-stat b{font-size:19px;display:block;margin-top:5px}.transaction{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:12px;gap:10px}.transaction:last-child{border:0}.transaction small{display:block;color:var(--muted);margin-top:4px}.positive{color:var(--green);font-weight:900}.toggle{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:800}.toggle input{accent-color:var(--green);width:18px;height:18px}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--navy);color:white;padding:12px 17px;border-radius:11px;box-shadow:0 8px 30px #0003;display:none;z-index:20;font-size:12px;max-width:90%;text-align:center}.mobilebar{display:none}
 #gpsStatus{font-size:11px;padding:9px 12px;margin-bottom:14px;border-radius:9px;background:#eaf0f6;color:#718096}
 @media(max-width:800px){.app{display:block}.sidebar{display:none}.main{padding:40px 16px 150px}.topbar h1{font-size:21px}.hero{grid-template-columns:1fr;min-height:0;padding:21px}.hero h2{font-size:26px}.hero-art{position:absolute;right:14px;bottom:0;font-size:62px;opacity:.45}.grid{grid-template-columns:1fr}.stats{gap:7px}.stat{padding:11px}.stat b{font-size:18px}.mobilebar{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--navy);padding:8px 4px calc(8px + env(safe-area-inset-bottom));justify-content:space-around;z-index:5}.mobilebar button{background:transparent;color:#e1eaf3;font-size:9px;display:grid;gap:3px;justify-items:center}.mobilebar button span{font-size:19px}.mobilebar button.active{color:var(--orange)}}
 @media(max-width:430px){.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.stats{grid-template-columns:repeat(3,1fr)}.stat small{font-size:8px}.stat b{font-size:16px}.two{gap:8px}.mini-stat{padding:12px}}
-
-.delivery-timeline{
- background:#f7f9fc;
- border:1px solid var(--line);
- border-radius:11px;
- padding:12px;
- display:grid;
- gap:9px;
-}
-.delivery-timeline>strong{
- font-size:10px;
- letter-spacing:1px;
- color:var(--navy);
-}
-.timeline-item{
- display:flex;
- justify-content:space-between;
- align-items:flex-start;
- gap:10px;
- font-size:11px;
-}
-.timeline-item span{
- color:var(--muted);
-}
-.timeline-item b{
- text-align:right;
- color:var(--ink);
- font-size:11px;
-}
-@media(max-width:430px){
- .timeline-item{
-  flex-direction:column;
-  gap:2px;
- }
- .timeline-item b{
-  text-align:left;
- }
-}
-
+.delivery-timeline{background:#f7f9fc;border:1px solid var(--line);border-radius:11px;padding:12px;display:grid;gap:9px}.delivery-timeline>strong{font-size:10px;letter-spacing:1px;color:var(--navy)}.timeline-item{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;font-size:11px}.timeline-item span{color:var(--muted)}.timeline-item b{text-align:right;color:var(--ink);font-size:11px}
+@media(max-width:430px){.timeline-item{flex-direction:column;gap:2px}.timeline-item b{text-align:left}}
 </style>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-
 </head>
+
 <body>
+
 <div id="loginScreen" style="min-height:100vh;display:grid;place-items:center;padding:20px;background:#061f38;font-family:Arial,sans-serif">
 <form id="loginForm" style="background:white;padding:28px;border-radius:18px;width:100%;max-width:380px">
-<h2 style="color:#061f38;margin-top:0">MZANSI GO</h2><p style="color:#718096">Rider Partner Login</p>
-<label>Email address</label><input id="loginEmail" type="email" autocomplete="username" required style="width:100%;padding:13px;margin:8px 0 16px;border:1px solid #dce4ed;border-radius:9px">
-<label>Password</label><input id="loginPassword" type="password" autocomplete="current-password" required style="width:100%;padding:13px;margin:8px 0 16px;border:1px solid #dce4ed;border-radius:9px">
+<h2 style="color:#061f38;margin-top:0">MZANSI GO</h2>
+<p style="color:#718096">Rider Partner Login</p>
+<label>Email address</label>
+<input id="loginEmail" type="email" autocomplete="username" required style="width:100%;padding:13px;margin:8px 0 16px;border:1px solid #dce4ed;border-radius:9px">
+<label>Password</label>
+<input id="loginPassword" type="password" autocomplete="current-password" required style="width:100%;padding:13px;margin:8px 0 16px;border:1px solid #dce4ed;border-radius:9px">
 <button type="submit" style="width:100%;padding:14px;background:#ff8500;color:#061f38;border:0;border-radius:9px;font-weight:bold">LOG IN</button>
+<button type="button" id="applyRiderBtn" style="width:100%;padding:14px;margin-top:12px;background:#061f38;color:white;border:2px solid #ff8500;border-radius:9px;font-weight:bold;cursor:pointer">APPLY AS A RIDER</button>
+<p style="text-align:center;margin:16px 0 8px"><a href="#" id="forgotLink" style="color:#0d365b;font-size:13px;font-weight:bold;text-decoration:none">Forgot Password?</a></p>
+<p id="loginMessage" role="alert" style="color:#bd3d36;font-size:13px"></p>
+</form>
+</div>
 
-<button type="button" id="applyRiderBtn" style="width:100%;padding:14px;margin-top:12px;background:#061f38;color:white;border:2px solid #ff8500;border-radius:9px;font-weight:bold;cursor:pointer">
-  APPLY AS A RIDER
-</button>
-<p style="text-align:center;margin:16px 0 8px"><a href="#" id="forgotLink" style="color:#0d365b;font-size:13px;font-weight:bold;text-decoration:none">Forgot Password?</a></p><p id="loginMessage" role="alert" style="color:#bd3d36;font-size:13px"></p>
-</form></div>
 <div id="riderApplicationScreen" style="display:none;min-height:100vh;padding:20px;background:#061f38;font-family:Arial,sans-serif">
-  <div style="background:white;padding:25px;border-radius:18px;width:100%;max-width:650px;margin:20px auto">
+<div style="background:white;padding:25px;border-radius:18px;width:100%;max-width:650px;margin:20px auto">
+<h2 style="color:#061f38;margin-top:0">MZANSI GO</h2>
+<h3 style="color:#061f38">RIDER PARTNER APPLICATION</h3>
+<p style="color:#718096">Complete your details to apply to become a Sifikile Fleet rider partner.</p>
+<button type="button" id="applicationBackBtn" style="padding:10px 16px;background:#061f38;color:white;border:0;border-radius:8px;margin-bottom:20px">← Back to Login</button>
 
-    <h2 style="color:#061f38;margin-top:0">MZANSI GO</h2>
-    <h3 style="color:#061f38">RIDER PARTNER APPLICATION</h3>
-    <p style="color:#718096">Complete your details to apply to become a Sifikile Fleet rider partner.</p>
+<form id="riderApplicationForm">
+<h3>1. Personal Information</h3>
+<label>Full names and surname</label>
+<input id="appFullName" name="full_name" type="text" required style="width:100%;padding:12px;margin:8px 0 15px">
+<label>South African ID number</label>
+<input id="appIdNumber" name="id_number" type="text" maxlength="13" required style="width:100%;padding:12px;margin:8px 0 15px">
+<label>Date of birth</label>
+<input id="appDob" name="date_of_birth" type="date" required style="width:100%;padding:12px;margin:8px 0 15px">
+<label>Phone number</label>
+<input id="appPhone" name="phone" type="tel" required style="width:100%;padding:12px;margin:8px 0 15px">
+<label>Email address</label>
+<input id="appEmail" name="email" type="email" required style="width:100%;padding:12px;margin:8px 0 15px">
+<label>Residential address</label>
+<textarea id="appAddress" name="residential_address" required style="width:100%;padding:12px;margin:8px 0 15px"></textarea>
 
-    <button type="button" id="applicationBackBtn" style="padding:10px 16px;background:#061f38;color:white;border:0;border-radius:8px;margin-bottom:20px">
-      ← Back to Login
-    </button>
+<h3>2. Identity Documents</h3>
+<label>Upload ID or passport copy</label>
+<input id="appIdentityDocument" name="identity_document" type="file" accept=".jpg,.jpeg,.png,.pdf" required style="width:100%;padding:12px;margin:8px 0 15px">
 
-    <form id="riderApplicationForm">
+<h3>3. Driving Information</h3>
+<label>Driver's licence code</label>
+<select id="appLicenceCode" name="licence_code" required style="width:100%;padding:12px;margin:8px 0 15px">
+<option value="">Select licence code</option><option value="A">Code A</option><option value="A1">Code A1</option><option value="B">Code B</option><option value="Other">Other</option>
+</select>
+<label>Upload driver's licence</label>
+<input id="appLicenceDocument" name="licence_document" type="file" accept=".jpg,.jpeg,.png,.pdf" required style="width:100%;padding:12px;margin:8px 0 15px">
 
-      <h3>1. Personal Information</h3>
+<h3>4. Banking Information</h3>
+<label>Bank name</label>
+<input id="appBankName" name="bank_name" type="text" required style="width:100%;padding:12px;margin:8px 0 15px">
+<label>Account holder name</label>
+<input id="appAccountHolder" name="account_holder" type="text" required style="width:100%;padding:12px;margin:8px 0 15px">
+<label>Account number</label>
+<input id="appAccountNumber" name="account_number" type="text" inputmode="numeric" required style="width:100%;padding:12px;margin:8px 0 15px">
+<label>Account type</label>
+<select id="appAccountType" name="account_type" required style="width:100%;padding:12px;margin:8px 0 15px">
+<option value="">Select account type</option><option value="Savings">Savings</option><option value="Cheque">Cheque / Current</option><option value="Transmission">Transmission</option>
+</select>
+<label>Branch code</label>
+<input id="appBranchCode" name="branch_code" type="text" required style="width:100%;padding:12px;margin:8px 0 15px">
+<label>Upload proof of bank account</label>
+<input id="appBankProof" name="bank_proof" type="file" accept=".jpg,.jpeg,.png,.pdf" required style="width:100%;padding:12px;margin:8px 0 15px">
 
-      <label>Full names and surname</label>
-      <input id="appFullName" name="full_name" type="text" required style="width:100%;padding:12px;margin:8px 0 15px">
+<h3>5. Motorcycle Information</h3>
+<label>Motorcycle make and model</label>
+<input id="appBikeModel" name="motorcycle_model" type="text" required style="width:100%;padding:12px;margin:8px 0 15px">
+<label>Motorcycle registration number</label>
+<input id="appBikeReg" name="motorcycle_registration" type="text" required style="width:100%;padding:12px;margin:8px 0 15px">
 
-      <label>South African ID number</label>
-      <input id="appIdNumber" name="id_number" type="text" maxlength="13" required style="width:100%;padding:12px;margin:8px 0 15px">
+<h3>6. Emergency Contact</h3>
+<label>Emergency contact full name</label>
+<input id="appEmergencyName" name="emergency_contact_name" type="text" required style="width:100%;padding:12px;margin:8px 0 15px">
+<label>Emergency contact phone number</label>
+<input id="appEmergencyPhone" name="emergency_contact_phone" type="tel" required style="width:100%;padding:12px;margin:8px 0 15px">
 
-      <label>Date of birth</label>
-      <input id="appDob" name="date_of_birth" type="date" required style="width:100%;padding:12px;margin:8px 0 15px">
-
-      <label>Phone number</label>
-      <input id="appPhone" name="phone" type="tel" required style="width:100%;padding:12px;margin:8px 0 15px">
-
-      <label>Email address</label>
-      <input id="appEmail" name="email" type="email" required style="width:100%;padding:12px;margin:8px 0 15px">
-
-      <label>Residential address</label>
-      <textarea id="appAddress" name="residential_address" required style="width:100%;padding:12px;margin:8px 0 15px"></textarea>
-
-      <h3>2. Identity Documents</h3>
-
-      <label>Upload ID or passport copy</label>
-      <input id="appIdentityDocument" name="identity_document" type="file" accept=".jpg,.jpeg,.png,.pdf" required style="width:100%;padding:12px;margin:8px 0 15px">
-
-      <h3>3. Driving Information</h3>
-
-      <label>Driver's licence code</label>
-      <select id="appLicenceCode" name="licence_code" required style="width:100%;padding:12px;margin:8px 0 15px">
-        <option value="">Select licence code</option>
-        <option value="A">Code A</option>
-        <option value="A1">Code A1</option>
-        <option value="B">Code B</option>
-        <option value="Other">Other</option>
-      </select>
-
-      <label>Upload driver's licence</label>
-      <input id="appLicenceDocument" name="licence_document" type="file" accept=".jpg,.jpeg,.png,.pdf" required style="width:100%;padding:12px;margin:8px 0 15px">
-
-      <h3>4. Banking Information</h3>
-
-      <label>Bank name</label>
-      <input id="appBankName" name="bank_name" type="text" required style="width:100%;padding:12px;margin:8px 0 15px">
-
-      <label>Account holder name</label>
-      <input id="appAccountHolder" name="account_holder" type="text" required style="width:100%;padding:12px;margin:8px 0 15px">
-
-      <label>Account number</label>
-      <input id="appAccountNumber" name="account_number" type="text" inputmode="numeric" required style="width:100%;padding:12px;margin:8px 0 15px">
-
-      <label>Account type</label>
-      <select id="appAccountType" name="account_type" required style="width:100%;padding:12px;margin:8px 0 15px">
-        <option value="">Select account type</option>
-        <option value="Savings">Savings</option>
-        <option value="Cheque">Cheque / Current</option>
-        <option value="Transmission">Transmission</option>
-      </select>
-
-      <label>Branch code</label>
-      <input id="appBranchCode" name="branch_code" type="text" required style="width:100%;padding:12px;margin:8px 0 15px">
-
-      <label>Upload proof of bank account</label>
-      <input id="appBankProof" name="bank_proof" type="file" accept=".jpg,.jpeg,.png,.pdf" required style="width:100%;padding:12px;margin:8px 0 15px">
-
-      <h3>5. Motorcycle Information</h3>
-
-      <label>Motorcycle make and model</label>
-      <input id="appBikeModel" name="motorcycle_model" type="text" required style="width:100%;padding:12px;margin:8px 0 15px">
-
-      <label>Motorcycle registration number</label>
-      <input id="appBikeReg" name="motorcycle_registration" type="text" required style="width:100%;padding:12px;margin:8px 0 15px">
-
-      <h3>6. Emergency Contact</h3>
-
-      <label>Emergency contact full name</label>
-      <input id="appEmergencyName" name="emergency_contact_name" type="text" required style="width:100%;padding:12px;margin:8px 0 15px">
-
-      <label>Emergency contact phone number</label>
-      <input id="appEmergencyPhone" name="emergency_contact_phone" type="tel" required style="width:100%;padding:12px;margin:8px 0 15px">
-
-      <div style="background:#fff4e5;border:1px solid #ff8500;padding:14px;border-radius:10px;margin:18px 0;color:#061f38">
-  <strong>PRIVACY NOTICE – RIDER APPLICATION</strong>
-
-  <p style="font-size:13px;line-height:1.6">
-    Sifikile Fleet & Management collects your personal information and supporting documents to assess your rider application, verify your identity and driving credentials, manage rider accounts and process payments where applicable.
-  </p>
-
-  <p style="font-size:13px;line-height:1.6">
-    Your information will only be accessible to authorised personnel who need it for these purposes. Identity, licence and banking documents will be stored securely and will not be publicly accessible.
-  </p>
-
-  <p style="font-size:13px;line-height:1.6">
-    Information will be retained only for as long as reasonably necessary for application processing, legal obligations and legitimate business purposes, subject to applicable law.
-  </p>
-
-  <p style="font-size:12px">
-    For privacy-related requests, contact:
-    <strong>deliveries@sifikilefleet.co.za</strong>
-  </p>
+<div style="background:#fff4e5;border:1px solid #ff8500;padding:14px;border-radius:10px;margin:18px 0;color:#061f38">
+<strong>PRIVACY NOTICE – RIDER APPLICATION</strong>
+<p style="font-size:13px;line-height:1.6">Sifikile Fleet &amp; Management collects your personal information and supporting documents to assess your rider application, verify your identity and driving credentials, manage rider accounts and process payments where applicable.</p>
+<p style="font-size:13px;line-height:1.6">Your information will only be accessible to authorised personnel who need it for these purposes. Identity, licence and banking documents will be stored securely and will not be publicly accessible.</p>
+<p style="font-size:13px;line-height:1.6">Information will be retained only for as long as reasonably necessary for application processing, legal obligations and legitimate business purposes, subject to applicable law.</p>
+<p style="font-size:12px">For privacy-related requests, contact: <strong>deliveries@sifikilefleet.co.za</strong></p>
 </div>
-      
-      <label style="display:block;margin:18px 0">
-        <input id="appConsent" name="consent" type="checkbox" value="1" required>
-        I confirm that the information provided is accurate and consent to Sifikile Fleet verifying my application details.
-      </label>
 
-      <button type="submit" style="width:100%;padding:15px;background:#ff8500;color:#061f38;border:0;border-radius:9px;font-weight:bold">
-        SUBMIT RIDER APPLICATION
-      </button>
-
-      <p id="applicationMessage" role="alert" style="color:#bd3d36;font-size:14px"></p>
-
-    </form>
-  </div>
+<label style="display:block;margin:18px 0">
+<input id="appConsent" name="consent" type="checkbox" value="1" required>
+I confirm that the information provided is accurate and consent to Sifikile Fleet verifying my application details.
+</label>
+<button type="submit" style="width:100%;padding:15px;background:#ff8500;color:#061f38;border:0;border-radius:9px;font-weight:bold">SUBMIT RIDER APPLICATION</button>
+<p id="applicationMessage" role="alert" style="color:#bd3d36;font-size:14px"></p>
+</form>
 </div>
+</div>
+
 <div id="forgotPasswordScreen" style="display:none;min-height:100vh;place-items:center;padding:20px;background:#061f38;font-family:Arial,sans-serif">
 <form id="forgotPasswordForm" style="background:white;padding:28px;border-radius:18px;width:100%;max-width:380px">
-<h2 style="color:#061f38;margin-top:0">RESET PASSWORD</h2><p style="color:#718096">Enter your registered rider email address. We will send you a recovery code.</p>
-<label>Email address</label><input id="forgotEmail" type="email" required style="width:100%;padding:13px;margin:8px 0 16px;border:1px solid #dce4ed;border-radius:9px">
-<button type="submit" style="width:100%;padding:14px;background:#ff8500;color:#061f38;border:0;border-radius:9px;font-weight:bold">SEND RECOVERY CODE</button><p id="forgotMessage" role="alert" style="color:#bd3d36;font-size:13px"></p>
+<h2 style="color:#061f38;margin-top:0">RESET PASSWORD</h2>
+<p style="color:#718096">Enter your registered rider email address. We will send you a recovery code.</p>
+<label>Email address</label>
+<input id="forgotEmail" type="email" required style="width:100%;padding:13px;margin:8px 0 16px;border:1px solid #dce4ed;border-radius:9px">
+<button type="submit" style="width:100%;padding:14px;background:#ff8500;color:#061f38;border:0;border-radius:9px;font-weight:bold">SEND RECOVERY CODE</button>
+<p id="forgotMessage" role="alert" style="color:#bd3d36;font-size:13px"></p>
 <p style="text-align:center"><a href="#" id="forgotBack" style="color:#0d365b;font-size:13px;font-weight:bold;text-decoration:none">Back to Login</a></p>
-</form></div>
-<div id="resetPasswordScreen" style="display:none;min-height:100vh;place-items:center;padding:20px;background:#061f38;font-family:Arial,sans-serif">
-<form id="resetPasswordForm" style="background:white;padding:28px;border-radius:18px;width:100%;max-width:380px">
-<h2 style="color:#061f38;margin-top:0">CREATE NEW PASSWORD</h2><p style="color:#718096">Enter the recovery code sent to your email and choose a new password.</p>
-<label>Email address</label><input id="resetEmail" type="email" required readonly style="width:100%;padding:13px;margin:8px 0 16px;border:1px solid #dce4ed;border-radius:9px">
-<label>Recovery code</label><input id="resetCode" type="text" inputmode="numeric" maxlength="6" required style="width:100%;padding:13px;margin:8px 0 16px;border:1px solid #dce4ed;border-radius:9px">
-<label>New password</label><input id="newPassword" type="password" minlength="10" required style="width:100%;padding:13px;margin:8px 0 16px;border:1px solid #dce4ed;border-radius:9px">
-<label>Confirm new password</label><input id="confirmPassword" type="password" minlength="10" required style="width:100%;padding:13px;margin:8px 0 16px;border:1px solid #dce4ed;border-radius:9px">
-<button type="submit" style="width:100%;padding:14px;background:#ff8500;color:#061f38;border:0;border-radius:9px;font-weight:bold">RESET PASSWORD</button><p id="resetMessage" role="alert" style="color:#bd3d36;font-size:13px"></p>
-<p style="text-align:center"><a href="#" id="resetBack" style="color:#0d365b;font-size:13px;font-weight:bold;text-decoration:none">Back to Login</a></p>
-</form></div>
-<div class="app" id="riderApp" style="display:none">
-<aside class="sidebar"><div class="brand"><div class="logo">S</div><div><strong>SIFIKILE FLEET</strong><small>RIDER PARTNER</small></div></div><div class="nav-label">RIDER WORKSPACE</div>
-<nav class="nav"><button class="active" data-page="home"><span>⌂</span>Dashboard</button><button data-page="jobs"><span>⌁</span>Available jobs</button><button data-page="active"><span>🏍</span>My deliveries</button><button data-page="earnings"><span>R</span>Earnings</button><button data-page="profile"><span>◎</span>Rider profile</button></nav>
-<div class="side-bottom">Ride smart. Earn more.<br><b class="orange">Sifikile Fleet &amp; Management</b><br><small>Rider app</small></div></aside>
-<main class="main">
-<header class="topbar"><div><div class="eyebrow">MZANSI GO / RIDER PARTNER</div><h1 id="pageTitle">Rider dashboard</h1></div><div class="profile"><div class="avatar" id="avatar">TR</div><div><div id="riderName">Rider</div><div class="online"><span class="dot" id="onlineDot"></span><span id="onlineText">ONLINE</span></div></div></div></header>
-<section class="page active" id="home"><div class="hero"><div><div class="eyebrow orange">YOUR NEXT DELIVERY STARTS HERE</div><h2>Ride. Deliver.<br><span class="orange">Earn on your terms.</span></h2><p>Find nearby delivery jobs, accept offers and keep track of your deliveries.</p><button class="btn" onclick="showPage('jobs')">Find available jobs →</button></div><div class="hero-art">🏍️</div></div>
-<div class="stats"><div class="stat"><small>COMPLETED EARNINGS</small><b id="todayTotal">R0.00</b><em>Based on loaded jobs</em></div><div class="stat"><small>ACTIVE DELIVERIES</small><b id="activeCount">0</b><em>Accepted by you</em></div><div class="stat"><small>AVAILABLE JOBS</small><b id="availableCount">0</b><em>Ready to accept</em></div></div>
-<div class="grid"><div class="panel"><div class="panel-head"><div><h3>Jobs near you</h3><div class="sub">Review fare and delivery details</div></div><button class="btn ghost small" onclick="showPage('jobs')">See all</button></div><div class="list" id="homeJobs"></div></div>
-<div class="panel"><div class="panel-head"><div><h3>Quick overview</h3><div class="sub">Your rider activity</div></div><span class="pill green">CONNECTED</span></div><div class="two"><div class="mini-stat"><small>COMPLETED</small><b id="completedCount">0</b></div><div class="mini-stat"><small>ALL-TIME EARNINGS</small><b id="allTimeTotal">R0.00</b></div></div><div class="notice">Earnings shown here are calculated from completed deliveries returned by the server.</div></div></div></section>
-<section class="page" id="jobs"><div class="panel"><div class="panel-head"><div><h3>Available delivery jobs</h3><div class="sub">Accept an available delivery</div></div><span class="pill">OPEN OFFERS</span></div><div class="list" id="jobsList"></div><div class="notice">Only jobs returned as available by the server can be accepted.</div></div></section>
-
-<section class="page" id="active">
-
-  <div class="panel" style="margin-bottom:16px">
-    <div class="panel-head">
-      <div>
-        <h3>My deliveries</h3>
-        <div class="sub">Manage accepted jobs and update progress</div>
-      </div>
-      <span class="pill blue">RIDER JOBS</span>
-    </div>
-
-    <div class="list" id="activeList"></div>
-  </div>
-
-  <div class="panel" id="riderNavigationPanel">
-    <div class="panel-head">
-      <div>
-        <h3>Rider Navigation</h3>
-        <div class="sub" id="routeInfo">Select a delivery to navigate.</div>
-      </div>
-    </div>
-
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
-      <button class="btn small" id="navigatePickupBtn" type="button">
-        Navigate to Pickup
-      </button>
-
-      <button class="btn dark small" id="navigateDropoffBtn" type="button">
-        Navigate to Drop-off
-      </button>
-    </div>
-
-    <div id="riderMap" style="width:100%;height:350px;border-radius:13px;background:#e8edf3;z-index:1"></div>
-    
-<div id="navigationInstructions" style="margin-top:12px;padding:14px;background:#f1f5f9;border-radius:12px;color:#061f38;">
- <div style="font-weight:700;margin-bottom:8px;">DRIVING DIRECTIONS</div>
- <div id="nextInstruction" style="font-size:17px;font-weight:700;">
-  Select a destination to see directions.
- </div>
- <div id="remainingInstructions" style="margin-top:10px;font-size:13px;line-height:1.8;"></div>
+</form>
 </div>
 
-  </div>
+<div id="resetPasswordScreen" style="display:none;min-height:100vh;place-items:center;padding:20px;background:#061f38;font-family:Arial,sans-serif">
+<form id="resetPasswordForm" style="background:white;padding:28px;border-radius:18px;width:100%;max-width:380px">
+<h2 style="color:#061f38;margin-top:0">CREATE NEW PASSWORD</h2>
+<p style="color:#718096">Enter the recovery code sent to your email and choose a new password.</p>
+<label>Email address</label>
+<input id="resetEmail" type="email" required readonly style="width:100%;padding:13px;margin:8px 0 16px;border:1px solid #dce4ed;border-radius:9px">
+<label>Recovery code</label>
+<input id="resetCode" type="text" inputmode="numeric" maxlength="6" required style="width:100%;padding:13px;margin:8px 0 16px;border:1px solid #dce4ed;border-radius:9px">
+<label>New password</label>
+<input id="newPassword" type="password" minlength="10" required style="width:100%;padding:13px;margin:8px 0 16px;border:1px solid #dce4ed;border-radius:9px">
+<label>Confirm new password</label>
+<input id="confirmPassword" type="password" minlength="10" required style="width:100%;padding:13px;margin:8px 0 16px;border:1px solid #dce4ed;border-radius:9px">
+<button type="submit" style="width:100%;padding:14px;background:#ff8500;color:#061f38;border:0;border-radius:9px;font-weight:bold">RESET PASSWORD</button>
+<p id="resetMessage" role="alert" style="color:#bd3d36;font-size:13px"></p>
+<p style="text-align:center"><a href="#" id="resetBack" style="color:#0d365b;font-size:13px;font-weight:bold;text-decoration:none">Back to Login</a></p>
+</form>
+</div>
 
+<div class="app" id="riderApp" style="display:none">
+<aside class="sidebar">
+<div class="brand"><div class="logo">S</div><div><strong>SIFIKILE FLEET</strong><small>RIDER PARTNER</small></div></div>
+<div class="nav-label">RIDER WORKSPACE</div>
+<nav class="nav">
+<button class="active" data-page="home"><span>⌂</span>Dashboard</button>
+<button data-page="jobs"><span>⌁</span>Available jobs</button>
+<button data-page="active"><span>🏍</span>My deliveries</button>
+<button data-page="earnings"><span>R</span>Earnings</button>
+<button data-page="profile"><span>◎</span>Rider profile</button>
+</nav>
+<div class="side-bottom">Ride smart. Earn more.<br><b class="orange">Sifikile Fleet &amp; Management</b><br><small>Rider app</small></div>
+</aside>
+
+<main class="main">
+<header class="topbar">
+<div><div class="eyebrow">MZANSI GO / RIDER PARTNER</div><h1 id="pageTitle">Rider dashboard</h1></div>
+<div class="profile"><div class="avatar" id="avatar">TR</div><div><div id="riderName">Rider</div><div class="online"><span class="dot" id="onlineDot"></span><span id="onlineText">ONLINE</span></div></div></div>
+</header>
+
+<section class="page active" id="home">
+<div class="hero"><div><div class="eyebrow orange">YOUR NEXT DELIVERY STARTS HERE</div><h2>Ride. Deliver.<br><span class="orange">Earn on your terms.</span></h2><p>Find nearby delivery jobs, accept offers and keep track of your deliveries.</p><button class="btn" onclick="showPage('jobs')">Find available jobs →</button></div><div class="hero-art">🏍️</div></div>
+<div class="stats">
+<div class="stat"><small>COMPLETED EARNINGS</small><b id="todayTotal">R0.00</b><em>Based on loaded jobs</em></div>
+<div class="stat"><small>ACTIVE DELIVERIES</small><b id="activeCount">0</b><em>Accepted by you</em></div>
+<div class="stat"><small>AVAILABLE JOBS</small><b id="availableCount">0</b><em>Ready to accept</em></div>
+</div>
+<div class="grid">
+<div class="panel"><div class="panel-head"><div><h3>Jobs near you</h3><div class="sub">Review fare and delivery details</div></div><button class="btn ghost small" onclick="showPage('jobs')">See all</button></div><div class="list" id="homeJobs"></div></div>
+<div class="panel"><div class="panel-head"><div><h3>Quick overview</h3><div class="sub">Your rider activity</div></div><span class="pill green">CONNECTED</span></div><div class="two"><div class="mini-stat"><small>COMPLETED</small><b id="completedCount">0</b></div><div class="mini-stat"><small>ALL-TIME EARNINGS</small><b id="allTimeTotal">R0.00</b></div></div><div class="notice">Earnings shown here are calculated from completed deliveries returned by the server.</div></div>
+</div>
 </section>
 
-<section class="page" id="earnings"><div class="earnings-hero"><small>YOUR EARNINGS · LOADED COMPLETED JOBS</small><strong id="earningsTotal">R0.00</strong><p>Calculated from deliveries marked as completed.</p></div><div class="two"><div class="mini-stat"><small>COMPLETED DELIVERIES</small><b id="earningsCompleted">0</b></div><div class="mini-stat"><small>AVERAGE PER DELIVERY</small><b id="averagePay">R0.00</b></div></div><div class="panel" style="margin-top:15px"><div class="panel-head"><h3>Earnings activity</h3><span class="sub">Completed jobs</span></div><div id="transactions"></div></div></section>
-<section class="page" id="profile"><div class="panel"><div class="panel-head"><div><h3>Rider profile</h3><div class="sub">Update your contact and vehicle details</div></div><span class="pill green">PARTNER</span></div>
-<form id="profileForm"><div class="form-grid"><div class="field"><label>Full name</label><input id="nameInput" required></div><div class="field"><label>Mobile number</label><input id="phoneInput" type="tel" required></div><div class="field"><label>Email address</label><input id="emailInput" type="email" readonly></div><div class="field"><label>Vehicle</label><select id="vehicleInput"><option>Motorbike</option><option>Scooter</option><option>Bicycle</option></select></div><div class="field"><label>Registration number</label><input id="regInput" placeholder="e.g. ABC 123 GP"></div><div class="field"><label>Service area</label><input id="areaInput"></div></div><button class="btn full" type="submit">Save rider details</button></form>
-<div style="margin-top:18px"><label class="toggle"><input type="checkbox" id="availabilityToggle" checked> I am available to receive jobs</label></div><div class="notice">Availability is stored on this device. Your server must also support rider availability for it to affect job allocation.</div></div></section>
-</main></div>
-<nav class="mobilebar"><button class="active" data-page="home"><span>⌂</span>Home</button><button data-page="jobs"><span>⌁</span>Jobs</button><button data-page="active"><span>🏍</span>Deliveries</button><button data-page="earnings"><span>R</span>Earn</button><button data-page="profile"><span>◎</span>Profile</button></nav>
+<section class="page" id="jobs">
+<div class="panel"><div class="panel-head"><div><h3>Available delivery jobs</h3><div class="sub">Accept an available delivery</div></div><span class="pill">OPEN OFFERS</span></div><div class="list" id="jobsList"></div><div class="notice">Only jobs returned as available by the server can be accepted.</div></div>
+</section>
+
+<section class="page" id="active">
+<div class="panel" style="margin-bottom:16px">
+<div class="panel-head"><div><h3>My deliveries</h3><div class="sub">Manage accepted jobs and update progress</div></div><span class="pill blue">RIDER JOBS</span></div>
+<div class="list" id="activeList"></div>
+</div>
+<div class="panel" id="riderNavigationPanel">
+<div class="panel-head"><div><h3>Rider Navigation</h3><div class="sub" id="routeInfo">Select a delivery to navigate.</div></div></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+<button class="btn small" id="navigatePickupBtn" type="button">Navigate to Pickup</button>
+<button class="btn dark small" id="navigateDropoffBtn" type="button">Navigate to Drop-off</button>
+</div>
+<div id="riderMap" style="width:100%;height:350px;border-radius:13px;background:#e8edf3;z-index:1"></div>
+<div id="navigationInstructions" style="margin-top:12px;padding:14px;background:#f1f5f9;border-radius:12px;color:#061f38;">
+<div style="font-weight:700;margin-bottom:8px;">DRIVING DIRECTIONS</div>
+<div id="nextInstruction" style="font-size:17px;font-weight:700;">Select a destination to see directions.</div>
+<div id="remainingInstructions" style="margin-top:10px;font-size:13px;line-height:1.8;"></div>
+</div>
+</div>
+</section>
+
+<section class="page" id="earnings">
+<div class="earnings-hero"><small>YOUR EARNINGS · LOADED COMPLETED JOBS</small><strong id="earningsTotal">R0.00</strong><p>Calculated from deliveries marked as completed.</p></div>
+<div class="two"><div class="mini-stat"><small>COMPLETED DELIVERIES</small><b id="earningsCompleted">0</b></div><div class="mini-stat"><small>AVERAGE PER DELIVERY</small><b id="averagePay">R0.00</b></div></div>
+<div class="panel" style="margin-top:15px"><div class="panel-head"><h3>Earnings activity</h3><span class="sub">Completed jobs</span></div><div id="transactions"></div></div>
+</section>
+
+<!-- UPDATED RIDER PROFILE -->
+<section class="page" id="profile">
+<div class="panel">
+<div class="panel-head">
+<div><h3>Rider profile</h3><div class="sub">Your registered contact and motorcycle details</div></div>
+<span class="pill green">PARTNER</span>
+</div>
+
+<form id="profileForm">
+<div class="form-grid">
+
+<div class="field">
+<label>Full name</label>
+<input id="nameInput" required>
+</div>
+
+<div class="field">
+<label>Mobile number</label>
+<input id="phoneInput" type="tel" required>
+</div>
+
+<div class="field">
+<label>Email address</label>
+<input id="emailInput" type="email" readonly>
+</div>
+
+<div class="field">
+<label>Vehicle type</label>
+<input id="vehicleInput" readonly>
+</div>
+
+<div class="field">
+<label>Motorcycle make and model</label>
+<input id="modelInput" readonly>
+</div>
+
+<div class="field">
+<label>Registration number</label>
+<input id="regInput" readonly>
+</div>
+
+<div class="field">
+<label>Service area</label>
+<input id="areaInput">
+</div>
+
+</div>
+
+<button class="btn full" type="submit">Save rider details</button>
+</form>
+
+<div style="margin-top:18px">
+<label class="toggle"><input type="checkbox" id="availabilityToggle" checked> I am available to receive jobs</label>
+</div>
+
+<div class="notice">
+Your approved motorcycle details are supplied by Sifikile Fleet.
+Contact administration if your motorcycle information needs correction.
+</div>
+</div>
+</section>
+
+</main>
+</div>
+
+<nav class="mobilebar">
+<button class="active" data-page="home"><span>⌂</span>Home</button>
+<button data-page="jobs"><span>⌁</span>Jobs</button>
+<button data-page="active"><span>🏍</span>Deliveries</button>
+<button data-page="earnings"><span>R</span>Earn</button>
+<button data-page="profile"><span>◎</span>Profile</button>
+</nav>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script>
 'use strict';
+
 const API_URL='https://sifikilefleet.co.za/fleet/api/index.php';
-let csrfToken='',jobs=[],jobsRefreshTimer=null,gpsWatchId=null,gpsSendTimer=null,latestPosition=null,lastGpsSend=0,gpsSending=false,jobsLoading=false,toastTimer=null;const pageTitles={home:'Rider dashboard',jobs:'Available jobs',active:'My deliveries',earnings:'Earnings',profile:'Rider profile'};
+
+let csrfToken='',jobs=[],jobsRefreshTimer=null,gpsWatchId=null,gpsSendTimer=null,latestPosition=null,lastGpsSend=0,gpsSending=false,jobsLoading=false,toastTimer=null;
+
+const pageTitles={home:'Rider dashboard',jobs:'Available jobs',active:'My deliveries',earnings:'Earnings',profile:'Rider profile'};
 const $=id=>document.getElementById(id);
-function safeText(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function money(value){const n=Number(value);return 'R'+(Number.isFinite(n)?n:0).toFixed(2);}
 
-function formatDeliveryTime(value, emptyText='Not recorded'){
+function safeText(value){
+ return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function money(value){
+ const n=Number(value);
+ return 'R'+(Number.isFinite(n)?n:0).toFixed(2);
+}
+
+function formatDeliveryTime(value,emptyText='Not recorded'){
  if(!value)return emptyText;
-
  let date;
-
- // MySQL DATETIME/TIMESTAMP values are interpreted as South African time.
  const raw=String(value).trim();
 
  if(/^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}:\d{2}$/.test(raw)){
@@ -357,64 +342,303 @@ function formatDeliveryTime(value, emptyText='Not recorded'){
 
 function whatsappNumber(phone){
  let digits=String(phone||'').replace(/\D/g,'');
-
- // Convert South African numbers to international format.
- if(digits.startsWith('0')){
-  digits='27'+digits.slice(1);
- }else if(digits.length===9){
-  digits='27'+digits;
- }
-
+ if(digits.startsWith('0'))digits='27'+digits.slice(1);
+ else if(digits.length===9)digits='27'+digits;
  return digits;
 }
 
-function toast(message){const el=$('toast');el.textContent=message;el.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.style.display='none',3000);}
-function setScreen(screen){['loginScreen','forgotPasswordScreen','resetPasswordScreen'].forEach(id=>$(id).style.display=id===screen?'grid':'none');}
-function showForgotPassword(){ $('forgotEmail').value=$('loginEmail').value;setScreen('forgotPasswordScreen');}
-function showResetPassword(email){$('resetEmail').value=email;setScreen('resetPasswordScreen');}
-function backToRiderLogin(){setScreen('loginScreen');}
-$('forgotLink').addEventListener('click',e=>{e.preventDefault();showForgotPassword();});
-$('forgotBack').addEventListener('click',e=>{e.preventDefault();backToRiderLogin();});
-$('resetBack').addEventListener('click',e=>{e.preventDefault();backToRiderLogin();});
-function parseResponseText(text){try{return text?JSON.parse(text):{};}catch(_){throw new Error('The server returned an unreadable response. Please try again.');}}
+function toast(message){
+ const el=$('toast');
+ el.textContent=message;
+ el.style.display='block';
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>el.style.display='none',3000);
+}
+
+function setScreen(screen){
+ ['loginScreen','forgotPasswordScreen','resetPasswordScreen'].forEach(id=>{
+  $(id).style.display=id===screen?'grid':'none';
+ });
+}
+
+function showForgotPassword(){
+ $('forgotEmail').value=$('loginEmail').value;
+ setScreen('forgotPasswordScreen');
+}
+
+function showResetPassword(email){
+ $('resetEmail').value=email;
+ setScreen('resetPasswordScreen');
+}
+
+function backToRiderLogin(){
+ setScreen('loginScreen');
+}
+
+$('forgotLink').addEventListener('click',e=>{
+ e.preventDefault();
+ showForgotPassword();
+});
+
+$('forgotBack').addEventListener('click',e=>{
+ e.preventDefault();
+ backToRiderLogin();
+});
+
+$('resetBack').addEventListener('click',e=>{
+ e.preventDefault();
+ backToRiderLogin();
+});
+
+function parseResponseText(text){
+ try{return text?JSON.parse(text):{};}
+ catch(_){throw new Error('The server returned an unreadable response. Please try again.');}
+}
+
 async function apiRequest(action,options={}){
- const headers={'Accept':'application/json',...(options.body?{'Content-Type':'application/json'}:{}),...(options.body&&csrfToken?{'X-CSRF-Token':csrfToken}:{}),...(options.headers||{})};
- const response=await fetch(API_URL+'?action='+encodeURIComponent(action),{credentials:'include',...options,headers});
- const raw=await response.text(),data=parseResponseText(raw);
- if(response.status===401||response.status===403){throw new Error(data.error||'Your session may have expired. Please log in again.');}
- if(!response.ok||data.error){throw new Error(data.error||('Server request failed ('+response.status+').'));}
+ const headers={
+  'Accept':'application/json',
+  ...(options.body?{'Content-Type':'application/json'}:{}),
+  ...(options.body&&csrfToken?{'X-CSRF-Token':csrfToken}:{}),
+  ...(options.headers||{})
+ };
+
+ const response=await fetch(API_URL+'?action='+encodeURIComponent(action),{
+  credentials:'include',
+  ...options,
+  headers
+ });
+
+ const raw=await response.text();
+ const data=parseResponseText(raw);
+
+ if(response.status===401||response.status===403){
+  throw new Error(data.error||'Your session may have expired. Please log in again.');
+ }
+
+ if(!response.ok||data.error){
+  throw new Error(data.error||('Server request failed ('+response.status+').'));
+ }
+
  return data;
 }
+
 async function requestRiderRecoveryCode(event){
- event.preventDefault();const email=$('forgotEmail').value.trim(),message=$('forgotMessage');message.style.color='#bd3d36';message.textContent='Sending recovery code...';
- try{const data=await apiRequest('forgot_password',{method:'POST',body:JSON.stringify({email})});message.style.color='#16803c';message.textContent=data.message||'If an active MzansiGo account exists, a recovery code will be sent.';setTimeout(()=>showResetPassword(email),1500);}
- catch(error){message.textContent=error.message;}
+ event.preventDefault();
+
+ const email=$('forgotEmail').value.trim();
+ const message=$('forgotMessage');
+
+ message.style.color='#bd3d36';
+ message.textContent='Sending recovery code...';
+
+ try{
+  const data=await apiRequest('forgot_password',{
+   method:'POST',
+   body:JSON.stringify({email})
+  });
+
+  message.style.color='#16803c';
+  message.textContent=data.message||'If an active MzansiGo account exists, a recovery code will be sent.';
+
+  setTimeout(()=>showResetPassword(email),1500);
+
+ }catch(error){
+  message.textContent=error.message;
+ }
 }
+
 async function resetRiderPassword(event){
- event.preventDefault();const email=$('resetEmail').value.trim(),code=$('resetCode').value.trim(),password=$('newPassword').value,confirm=$('confirmPassword').value,message=$('resetMessage');
- if(password.length<10){message.textContent='Your password must contain at least 10 characters.';return;}if(password!==confirm){message.textContent='The passwords do not match.';return;}
+ event.preventDefault();
+
+ const email=$('resetEmail').value.trim();
+ const code=$('resetCode').value.trim();
+ const password=$('newPassword').value;
+ const confirm=$('confirmPassword').value;
+ const message=$('resetMessage');
+
+ if(password.length<10){
+  message.textContent='Your password must contain at least 10 characters.';
+  return;
+ }
+
+ if(password!==confirm){
+  message.textContent='The passwords do not match.';
+  return;
+ }
+
  message.textContent='Resetting your password...';
- try{const data=await apiRequest('reset_password',{method:'POST',body:JSON.stringify({email,code,new_password:password})});message.style.color='#16803c';message.textContent=data.message||'Your password has been reset.';$('loginEmail').value=email;$('loginPassword').value='';setTimeout(backToRiderLogin,1800);}
- catch(error){message.style.color='#bd3d36';message.textContent=error.message;}
+
+ try{
+  const data=await apiRequest('reset_password',{
+   method:'POST',
+   body:JSON.stringify({email,code,new_password:password})
+  });
+
+  message.style.color='#16803c';
+  message.textContent=data.message||'Your password has been reset.';
+
+  $('loginEmail').value=email;
+  $('loginPassword').value='';
+
+  setTimeout(backToRiderLogin,1800);
+
+ }catch(error){
+  message.style.color='#bd3d36';
+  message.textContent=error.message;
+ }
 }
+
 $('forgotPasswordForm').addEventListener('submit',requestRiderRecoveryCode);
 $('resetPasswordForm').addEventListener('submit',resetRiderPassword);
-let profile={name:'Rider',phone:'',email:'',vehicle:'Motorbike',reg:'',area:''};
-try{const saved=JSON.parse(localStorage.getItem('sfRiderProfile')||'null');if(saved&&typeof saved==='object')profile={...profile,...saved};}catch(_){}
+
+/* Rider profile */
+let profile={
+ name:'Rider',
+ phone:'',
+ email:'',
+ vehicle:'Motorbike',
+ model:'',
+ reg:'',
+ area:''
+};
+
+try{
+ const saved=JSON.parse(localStorage.getItem('sfRiderProfile')||'null');
+ if(saved&&typeof saved==='object'){
+  profile={...profile,...saved};
+ }
+}catch(_){}
+
 let available=localStorage.getItem('sfRiderOnline')!=='false';
-function gpsStatus(message,color='#718096'){let el=$('gpsStatus');if(!el){el=document.createElement('div');el.id='gpsStatus';$('riderApp').querySelector('.topbar').insertAdjacentElement('afterend',el);}el.textContent='📍 GPS: '+message;el.style.color=color;}
-function getActiveDeliveryIds(){return jobs.filter(j=>['ACCEPTED','PICKED UP','IN TRANSIT'].includes(j.status)).map(j=>Number(j.id)).filter(id=>Number.isInteger(id)&&id>0);}
+
+function fillProfileForm(){
+ $('nameInput').value=profile.name||'';
+ $('phoneInput').value=profile.phone||'';
+ $('emailInput').value=profile.email||'';
+ $('vehicleInput').value=profile.vehicle||'Motorbike';
+ $('modelInput').value=profile.model||'';
+ $('regInput').value=profile.reg||'';
+ $('areaInput').value=profile.area||'';
+}
+
+function gpsStatus(message,color='#718096'){
+ let el=$('gpsStatus');
+
+ if(!el){
+  el=document.createElement('div');
+  el.id='gpsStatus';
+  $('riderApp').querySelector('.topbar').insertAdjacentElement('afterend',el);
+ }
+
+ el.textContent='📍 GPS: '+message;
+ el.style.color=color;
+}
+
+function getActiveDeliveryIds(){
+ return jobs
+  .filter(j=>['ACCEPTED','PICKED UP','IN TRANSIT'].includes(j.status))
+  .map(j=>Number(j.id))
+  .filter(id=>Number.isInteger(id)&&id>0);
+}
+
 async function sendRiderLocation(){
- if(!latestPosition||gpsSending||!csrfToken)return;const ids=getActiveDeliveryIds();if(!ids.length){gpsStatus('Waiting for an accepted delivery.');return;}gpsSending=true;
- try{const {latitude,longitude,accuracy}=latestPosition.coords;for(const deliveryId of ids){await apiRequest('update_location',{method:'POST',body:JSON.stringify({delivery_id:deliveryId,latitude,longitude,accuracy:accuracy||null})});}lastGpsSend=Date.now();gpsStatus('Location shared successfully • '+new Date().toLocaleTimeString(),'#168653');}
- catch(error){gpsStatus('Location update failed: '+error.message,'#bd3d36');}finally{gpsSending=false;}
+ if(!latestPosition||gpsSending||!csrfToken)return;
+
+ const ids=getActiveDeliveryIds();
+
+ if(!ids.length){
+  gpsStatus('Waiting for an accepted delivery.');
+  return;
+ }
+
+ gpsSending=true;
+
+ try{
+  const {latitude,longitude,accuracy}=latestPosition.coords;
+
+  for(const deliveryId of ids){
+   await apiRequest('update_location',{
+    method:'POST',
+    body:JSON.stringify({
+     delivery_id:deliveryId,
+     latitude,
+     longitude,
+     accuracy:accuracy||null
+    })
+   });
+  }
+
+  lastGpsSend=Date.now();
+  gpsStatus('Location shared successfully • '+new Date().toLocaleTimeString(),'#168653');
+
+ }catch(error){
+  gpsStatus('Location update failed: '+error.message,'#bd3d36');
+ }finally{
+  gpsSending=false;
+ }
 }
+
 function startRiderGps(){
- if(!navigator.geolocation){gpsStatus('This device does not support GPS.','#bd3d36');return;}if(gpsWatchId!==null)return;gpsStatus('Requesting location permission...');
- gpsWatchId=navigator.geolocation.watchPosition(position=>{latestPosition=position;gpsStatus('Location detected. Preparing to share.','#168653');if(Date.now()-lastGpsSend>=5000)sendRiderLocation();},error=>{const messages={1:'Location permission denied. Enable location permission.',2:'GPS location unavailable. Check device location.',3:'GPS request timed out. Trying again.'};gpsStatus(messages[error.code]||'Unable to get location.','#bd3d36');},{enableHighAccuracy:true,maximumAge:5000,timeout:20000});
- if(gpsSendTimer===null)gpsSendTimer=setInterval(()=>{if(latestPosition&&getActiveDeliveryIds().length)sendRiderLocation();},5000);
+ if(!navigator.geolocation){
+  gpsStatus('This device does not support GPS.','#bd3d36');
+  return;
+ }
+
+ if(gpsWatchId!==null)return;
+
+ gpsStatus('Requesting location permission...');
+
+ gpsWatchId=navigator.geolocation.watchPosition(
+  position=>{
+   latestPosition=position;
+   gpsStatus('Location detected. Preparing to share.','#168653');
+
+   if(Date.now()-lastGpsSend>=5000){
+    sendRiderLocation();
+   }
+
+   updateRiderMapPosition();
+  },
+  error=>{
+   const messages={
+    1:'Location permission denied. Enable location permission.',
+    2:'GPS location unavailable. Check device location.',
+    3:'GPS request timed out. Trying again.'
+   };
+
+   gpsStatus(messages[error.code]||'Unable to get location.','#bd3d36');
+  },
+  {
+   enableHighAccuracy:true,
+   maximumAge:5000,
+   timeout:20000
+  }
+ );
+
+ if(gpsSendTimer===null){
+  gpsSendTimer=setInterval(()=>{
+   if(latestPosition&&getActiveDeliveryIds().length){
+    sendRiderLocation();
+   }
+  },5000);
+ }
 }
-function stopRiderGps(){if(gpsWatchId!==null&&navigator.geolocation){navigator.geolocation.clearWatch(gpsWatchId);gpsWatchId=null;}if(gpsSendTimer!==null){clearInterval(gpsSendTimer);gpsSendTimer=null;}latestPosition=null;gpsStatus('GPS tracking stopped.');}
+
+function stopRiderGps(){
+ if(gpsWatchId!==null&&navigator.geolocation){
+  navigator.geolocation.clearWatch(gpsWatchId);
+  gpsWatchId=null;
+ }
+
+ if(gpsSendTimer!==null){
+  clearInterval(gpsSendTimer);
+  gpsSendTimer=null;
+ }
+
+ latestPosition=null;
+ gpsStatus('GPS tracking stopped.');
+}
 
 function normalizeDelivery(d){
  const rawStatus=String(d.status||'').toLowerCase().trim();
@@ -438,118 +662,208 @@ function normalizeDelivery(d){
   fee:Number(d.accepted_fare??d.customer_fare??0),
   customer:d.customer_name||'Customer',
   customerPhone:String(d.customer_phone||'').trim(),
-note:d.delivery_notes||'',
-requestedAt:d.created_at||null,
-acceptedAt:d.accepted_at||null,
-pickedUpAt:d.picked_up_at||null,
-completedAt:d.completed_at||null,
-status:statusMap[rawStatus]||'UNKNOWN' };
+  note:d.delivery_notes||'',
+  requestedAt:d.created_at||null,
+  acceptedAt:d.accepted_at||null,
+  pickedUpAt:d.picked_up_at||null,
+  completedAt:d.completed_at||null,
+  status:statusMap[rawStatus]||'UNKNOWN'
+ };
 }
 
 async function loadJobs(options={}){
- if(jobsLoading||!csrfToken)return;if(!navigator.onLine){if(options.showErrors)toast('You are offline. Bookings will refresh when connection returns.');return;}
+ if(jobsLoading||!csrfToken)return;
+
+ if(!navigator.onLine){
+  if(options.showErrors)toast('You are offline. Bookings will refresh when connection returns.');
+  return;
+ }
+
  jobsLoading=true;
+
  try{
-  const data=await apiRequest('deliveries');const rows=data.deliveries??data.jobs;
-  if(!Array.isArray(rows))throw new Error('The deliveries response did not contain a deliveries list.');
+  const data=await apiRequest('deliveries');
+  const rows=data.deliveries??data.jobs;
+
+  if(!Array.isArray(rows)){
+   throw new Error('The deliveries response did not contain a deliveries list.');
+  }
+
   jobs=rows.map(normalizeDelivery).filter(j=>j.id);
   render();
+
  }catch(error){
   console.error('Could not load rider deliveries:',error);
-  if(options.showErrors)toast('Could not refresh bookings: '+error.message);
-  if(/session may have expired|unauthori[sz]ed|log in again/i.test(error.message))stopRefreshAndGps();
- }finally{jobsLoading=false;}
+
+  if(options.showErrors){
+   toast('Could not refresh bookings: '+error.message);
+  }
+
+  if(/session may have expired|unauthori[sz]ed|log in again/i.test(error.message)){
+   stopRefreshAndGps();
+  }
+
+ }finally{
+  jobsLoading=false;
+ }
 }
 
-  let riderEarningsData = {
- completed_deliveries: 0,
- gross_earnings: 0,
- commission: 0,
- total_earnings: 0
+let riderEarningsData={
+ completed_deliveries:0,
+ gross_earnings:0,
+ commission:0,
+ total_earnings:0
 };
 
-let riderEarningsHistory = [];
+let riderEarningsHistory=[];
 
 async function loadRiderEarnings(){
- if(!csrfToken) return;
+ if(!csrfToken)return;
 
  try{
-  const data = await apiRequest('rider_earnings');
+  const data=await apiRequest('rider_earnings');
 
-  if(!data.ok || !data.earnings){
+  if(!data.ok||!data.earnings){
    throw new Error('Invalid earnings response.');
   }
 
-  riderEarningsData = data.earnings;
-  riderEarningsHistory = Array.isArray(data.history)
-   ? data.history
-   : [];
+  riderEarningsData=data.earnings;
+  riderEarningsHistory=Array.isArray(data.history)?data.history:[];
 
-  const total = Number(riderEarningsData.total_earnings) || 0;
-  const completed = Number(riderEarningsData.completed_deliveries) || 0;
+  const total=Number(riderEarningsData.total_earnings)||0;
+  const completed=Number(riderEarningsData.completed_deliveries)||0;
 
-  $('earningsTotal').textContent = money(total);
-  $('earningsCompleted').textContent = completed;
-  $('averagePay').textContent = money(completed ? total / completed : 0);
+  $('earningsTotal').textContent=money(total);
+  $('earningsCompleted').textContent=completed;
+  $('averagePay').textContent=money(completed?total/completed:0);
 
-  $('todayTotal').textContent = money(total);
-  $('allTimeTotal').textContent = money(total);
-  $('completedCount').textContent = completed;
+  $('todayTotal').textContent=money(total);
+  $('allTimeTotal').textContent=money(total);
+  $('completedCount').textContent=completed;
 
-  $('transactions').innerHTML = riderEarningsHistory.length
-   ? riderEarningsHistory.map(item => `
-     <div class="transaction">
-      <div>
-       <b>Delivery #${safeText(item.delivery_id)}</b>
-       <small>Completed: ${safeText(formatDeliveryTime(item.completed_at))}</small>
-       <small>Gross: ${money(item.gross_amount)}</small>
-       <small>Commission (${safeText(item.commission_percent)}%): ${money(item.commission_amount)}</small>
-      </div>
-      <span class="positive">+${money(item.rider_amount)}</span>
+  $('transactions').innerHTML=riderEarningsHistory.length
+   ?riderEarningsHistory.map(item=>`
+    <div class="transaction">
+     <div>
+      <b>Delivery #${safeText(item.delivery_id)}</b>
+      <small>Completed: ${safeText(formatDeliveryTime(item.completed_at))}</small>
+      <small>Gross: ${money(item.gross_amount)}</small>
+      <small>Commission (${safeText(item.commission_percent)}%): ${money(item.commission_amount)}</small>
      </div>
-    `).join('')
-   : '<div class="empty">No completed delivery earnings recorded yet.</div>';
+     <span class="positive">+${money(item.rider_amount)}</span>
+    </div>
+   `).join('')
+   :'<div class="empty">No completed delivery earnings recorded yet.</div>';
 
  }catch(error){
-  console.error('Could not load rider earnings:', error);
-  toast('Could not load earnings: ' + error.message);
+  console.error('Could not load rider earnings:',error);
+  toast('Could not load earnings: '+error.message);
  }
 }
-  
+
 function startJobsRefresh(){
  if(jobsRefreshTimer!==null)clearInterval(jobsRefreshTimer);
  jobsRefreshTimer=setInterval(()=>loadJobs(),10000);
 }
-function stopRefreshAndGps(){if(jobsRefreshTimer!==null){clearInterval(jobsRefreshTimer);jobsRefreshTimer=null;}stopRiderGps();}
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&csrfToken)loadJobs({showErrors:false});});
-window.addEventListener('online',()=>{if(csrfToken)loadJobs({showErrors:true});});
-$('loginForm').addEventListener('submit',async function(e){
- e.preventDefault();const message=$('loginMessage'),button=this.querySelector('button[type="submit"]');message.textContent='Signing in...';button.disabled=true;
- try{
-  const response=await fetch(API_URL+'?action=login',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({email:$('loginEmail').value.trim(),password:$('loginPassword').value})});
-  const data=parseResponseText(await response.text());if(!response.ok||data.error||!data.user)throw new Error(data.error||'Login failed. Check your details.');
-  if(data.user.role!=='rider')throw new Error('This account is not registered as a rider.');
-  csrfToken=data.csrf||'';if(!csrfToken)console.warn('Login response did not include a CSRF token.');
-  profile.name=data.user.name||profile.name;profile.phone=data.user.phone||profile.phone;profile.email=data.user.email||$('loginEmail').value.trim();
-  $('loginScreen').style.display='none';$('riderApp').style.display='';fillProfileForm();render();
- await loadJobs({showErrors:true});
-await loadRiderEarnings();
-startRiderGps();
-startJobsRefresh();
-toast('Welcome to Sifikile Fleet!');
- }catch(error){message.textContent=error.message;}finally{button.disabled=false;}
+
+function stopRefreshAndGps(){
+ if(jobsRefreshTimer!==null){
+  clearInterval(jobsRefreshTimer);
+  jobsRefreshTimer=null;
+ }
+ stopRiderGps();
+}
+
+document.addEventListener('visibilitychange',()=>{
+ if(document.visibilityState==='visible'&&csrfToken){
+  loadJobs({showErrors:false});
+ }
 });
-function fillProfileForm(){$('nameInput').value=profile.name||'';$('phoneInput').value=profile.phone||'';$('emailInput').value=profile.email||'';$('vehicleInput').value=profile.vehicle||'Motorbike';$('regInput').value=profile.reg||'';$('areaInput').value=profile.area||'';}
+
+window.addEventListener('online',()=>{
+ if(csrfToken)loadJobs({showErrors:true});
+});
+
+/* Login */
+$('loginForm').addEventListener('submit',async function(e){
+ e.preventDefault();
+
+ const message=$('loginMessage');
+ const button=this.querySelector('button[type="submit"]');
+
+ message.textContent='Signing in...';
+ button.disabled=true;
+
+ try{
+  const response=await fetch(API_URL+'?action=login',{
+   method:'POST',
+   credentials:'include',
+   headers:{
+    'Content-Type':'application/json',
+    'Accept':'application/json'
+   },
+   body:JSON.stringify({
+    email:$('loginEmail').value.trim(),
+    password:$('loginPassword').value
+   })
+  });
+
+  const data=parseResponseText(await response.text());
+
+  if(!response.ok||data.error||!data.user){
+   throw new Error(data.error||'Login failed. Check your details.');
+  }
+
+  if(data.user.role!=='rider'){
+   throw new Error('This account is not registered as a rider.');
+  }
+
+  csrfToken=data.csrf||'';
+
+  if(!csrfToken){
+   console.warn('Login response did not include a CSRF token.');
+  }
+
+  profile.name=data.user.name||profile.name;
+  profile.phone=data.user.phone||profile.phone;
+  profile.email=data.user.email||$('loginEmail').value.trim();
+
+  /* Load approved motorcycle details from the server */
+  profile.vehicle=data.user.vehicle_type||'Motorbike';
+  profile.model=data.user.vehicle_model||'';
+  profile.reg=data.user.vehicle_registration||'';
+
+  $('loginScreen').style.display='none';
+  $('riderApp').style.display='';
+
+  fillProfileForm();
+  render();
+
+  await loadJobs({showErrors:true});
+  await loadRiderEarnings();
+
+  startRiderGps();
+  startJobsRefresh();
+
+  toast('Welcome to Sifikile Fleet!');
+
+ }catch(error){
+  message.textContent=error.message;
+ }finally{
+  button.disabled=false;
+ }
+});
+
 function showPage(page){
  if(!pageTitles[page])return;
 
- document.querySelectorAll('.page').forEach(el=>
-  el.classList.toggle('active',el.id===page)
- );
+ document.querySelectorAll('.page').forEach(el=>{
+  el.classList.toggle('active',el.id===page);
+ });
 
- document.querySelectorAll('[data-page]').forEach(el=>
-  el.classList.toggle('active',el.dataset.page===page)
- );
+ document.querySelectorAll('[data-page]').forEach(el=>{
+  el.classList.toggle('active',el.dataset.page===page);
+ });
 
  $('pageTitle').textContent=pageTitles[page];
 
@@ -559,116 +873,79 @@ function showPage(page){
   loadRiderEarnings();
  }
 
+ if(page==='active'){
+  initializeRiderMap();
+ }
+
+ if(page==='profile'){
+  fillProfileForm();
+ }
+
  window.scrollTo({top:0,behavior:'smooth'});
 }
+
 function riderHasActiveDelivery(){
- return jobs.some(j =>
-  ['ACCEPTED','PICKED UP','IN TRANSIT'].includes(j.status)
- );
+ return jobs.some(j=>['ACCEPTED','PICKED UP','IN TRANSIT'].includes(j.status));
 }
-  
+
 function jobCard(j,mode){
  const status=j.status==='UNKNOWN'?'STATUS UNAVAILABLE':j.status;
- 
-const timeline=`
+
+ const timeline=`
  <div class="delivery-timeline">
   <strong>DELIVERY TIMELINE</strong>
-
-  <div class="timeline-item">
-   <span>1. Order requested</span>
-   <b>${safeText(formatDeliveryTime(j.requestedAt))}</b>
-  </div>
-
-  <div class="timeline-item">
-   <span>2. Job accepted</span>
-   <b>${safeText(formatDeliveryTime(j.acceptedAt,j.status==='OPEN'?'Pending':'Not recorded'))}</b>
-  </div>
-
-  <div class="timeline-item">
-   <span>3. Order collected</span>
-   <b>${safeText(formatDeliveryTime(j.pickedUpAt,['OPEN','ACCEPTED'].includes(j.status)?'Pending':'Not recorded'))}</b>
-  </div>
-
-  <div class="timeline-item">
-   <span>4. Delivery completed</span>
-   <b>${safeText(formatDeliveryTime(j.completedAt,j.status==='COMPLETED'?'Not recorded':'Pending'))}</b>
-  </div>
+  <div class="timeline-item"><span>1. Order requested</span><b>${safeText(formatDeliveryTime(j.requestedAt))}</b></div>
+  <div class="timeline-item"><span>2. Job accepted</span><b>${safeText(formatDeliveryTime(j.acceptedAt,j.status==='OPEN'?'Pending':'Not recorded'))}</b></div>
+  <div class="timeline-item"><span>3. Order collected</span><b>${safeText(formatDeliveryTime(j.pickedUpAt,['OPEN','ACCEPTED'].includes(j.status)?'Pending':'Not recorded'))}</b></div>
+  <div class="timeline-item"><span>4. Delivery completed</span><b>${safeText(formatDeliveryTime(j.completedAt,j.status==='COMPLETED'?'Not recorded':'Pending'))}</b></div>
  </div>
-`;
-
+ `;
 
  const actions=mode==='open'
- ? (riderHasActiveDelivery()
-    ? `<button class="btn small" disabled style="opacity:.5;cursor:not-allowed">Complete current delivery first</button>`
-    : `<button class="btn small" onclick="acceptJob('${safeText(j.id)}')">Accept job</button>`)
- : mode==='active'
- ? `
- <button class="btn small" onclick="selectNavigationDelivery('${safeText(j.id)}')">Use for navigation</button>
+  ?(riderHasActiveDelivery()
+   ?'<button class="btn small" disabled style="opacity:.5;cursor:not-allowed">Complete current delivery first</button>'
+   :`<button class="btn small" onclick="acceptJob('${safeText(j.id)}')">Accept job</button>`)
+  :mode==='active'
+   ?`
+    <button class="btn small" onclick="selectNavigationDelivery('${safeText(j.id)}')">Use for navigation</button>
+    <button class="btn ghost small" onclick="viewDeliveryProof('${safeText(j.id)}')">View order screenshot</button>
+    ${j.status==='ACCEPTED'?`<button class="btn small" onclick="updateJob('${safeText(j.id)}','PICKED UP')">Mark picked up</button>`:''}
+    ${j.status==='PICKED UP'?`<button class="btn small" onclick="updateJob('${safeText(j.id)}','IN TRANSIT')">Start transit</button>`:''}
+    ${j.status==='IN TRANSIT'?`<button class="btn small" onclick="updateJob('${safeText(j.id)}','COMPLETED')">Complete delivery</button>`:''}
+   `
+   :`<span class="pill green">Delivery value ${money(j.fee)}</span>`;
 
- <button class="btn ghost small" onclick="viewDeliveryProof('${safeText(j.id)}')">View order screenshot</button>
-
- ${j.status==='ACCEPTED'?`<button class="btn small" onclick="updateJob('${safeText(j.id)}','PICKED UP')">Mark picked up</button>`:''}
-
- ${j.status==='PICKED UP'?`<button class="btn small" onclick="updateJob('${safeText(j.id)}','IN TRANSIT')">Start transit</button>`:''}
-
- ${j.status==='IN TRANSIT'?`<button class="btn small" onclick="updateJob('${safeText(j.id)}','COMPLETED')">Complete delivery</button>`:''}
- `
- : `<span class="pill green">Delivery value ${money(j.fee)}</span>`;
-
- const contact=mode==='active' && j.customerPhone
- ? `
- <div class="customer-contact">
-  <small>CONTACT CUSTOMER · ${safeText(j.customerPhone)}</small>
-  <a class="contact-link contact-call"
-     href="tel:${encodeURIComponent(j.customerPhone)}">
-     ☎ Call Customer
-  </a>
-  <a class="contact-link contact-whatsapp"
-     href="https://wa.me/${whatsappNumber(j.customerPhone)}"
-     target="_blank"
-     rel="noopener noreferrer">
-     ◉ WhatsApp Customer
-  </a>
- </div>
- `
- : '';
+ const contact=mode==='active'&&j.customerPhone
+  ?`
+   <div class="customer-contact">
+    <small>CONTACT CUSTOMER · ${safeText(j.customerPhone)}</small>
+    <a class="contact-link contact-call" href="tel:${encodeURIComponent(j.customerPhone)}">☎ Call Customer</a>
+    <a class="contact-link contact-whatsapp" href="https://wa.me/${whatsappNumber(j.customerPhone)}" target="_blank" rel="noopener noreferrer">◉ WhatsApp Customer</a>
+   </div>
+  `
+  :'';
 
  return `
  <article class="job">
   <div class="job-top">
-   <div>
-    <strong>${safeText(j.id)} · ${safeText(j.kind)}</strong>
-    <small>Customer: ${safeText(j.customer)}</small>
-   </div>
-   <span class="pill ${j.status==='COMPLETED'?'green':''}">
-    ${safeText(status)}
-   </span>
+   <div><strong>${safeText(j.id)} · ${safeText(j.kind)}</strong><small>Customer: ${safeText(j.customer)}</small></div>
+   <span class="pill ${j.status==='COMPLETED'?'green':''}">${safeText(status)}</span>
   </div>
-
   <div class="route">
    <div class="pins">●<br>│<br>●</div>
-   <div>
-    <b>Pickup:</b> ${safeText(j.pickup)}<br>
-    <b>Drop-off:</b> ${safeText(j.drop)}<br>
-    <span style="color:#718096">${safeText(j.note)}</span>
-   </div>
+   <div><b>Pickup:</b> ${safeText(j.pickup)}<br><b>Drop-off:</b> ${safeText(j.drop)}<br><span style="color:#718096">${safeText(j.note)}</span></div>
   </div>
-
-${timeline}
+  ${timeline}
   ${contact}
-
   <div class="job-bottom">
-   <div>
-    <div class="sub">CUSTOMER OFFER</div>
-    <div class="pay">${money(j.fee)}</div>
-   </div>
+   <div><div class="sub">CUSTOMER OFFER</div><div class="pay">${money(j.fee)}</div></div>
    <div class="actions">${actions}</div>
   </div>
  </article>
  `;
 }
-async function acceptJob(id){
 
+async function acceptJob(id){
  if(!available){
   toast('Switch your availability on first.');
   return;
@@ -692,8 +969,15 @@ async function acceptJob(id){
   toast('Could not accept delivery: '+error.message);
  }
 }
+
 async function updateJob(id,status){
- const statusMap={'PICKED UP':'picked_up','IN TRANSIT':'in_transit','COMPLETED':'delivered'},serverStatus=statusMap[status];
+ const statusMap={
+  'PICKED UP':'picked_up',
+  'IN TRANSIT':'in_transit',
+  'COMPLETED':'delivered'
+ };
+
+ const serverStatus=statusMap[status];
 
  if(!serverStatus){
   toast('Invalid delivery status.');
@@ -713,608 +997,548 @@ async function updateJob(id,status){
   await loadRiderEarnings();
 
   toast('Delivery status updated successfully.');
- }
- catch(error){
+
+ }catch(error){
   toast('Status update failed: '+error.message);
  }
-}/* Counter-offers are intentionally not submitted here: the current API integration has no confirmed counter-offer action. */
-function counterJob(){toast('Counter-offers are not enabled yet.');}
+}
+
+function counterJob(){
+ toast('Counter-offers are not enabled yet.');
+}
+
 function render(){
- const open=jobs.filter(j=>j.status==='OPEN'),active=jobs.filter(j=>['ACCEPTED','PICKED UP','IN TRANSIT'].includes(j.status)),done=jobs.filter(j=>j.status==='COMPLETED');
+ const open=jobs.filter(j=>j.status==='OPEN');
+ const active=jobs.filter(j=>['ACCEPTED','PICKED UP','IN TRANSIT'].includes(j.status));
+
  const total=Number(riderEarningsData.total_earnings)||0;
-const completed=Number(riderEarningsData.completed_deliveries)||0;
+ const completed=Number(riderEarningsData.completed_deliveries)||0;
+
  $('todayTotal').textContent=money(total);
-$('activeCount').textContent=active.length;
-$('availableCount').textContent=open.length;
-$('completedCount').textContent=completed;
-$('allTimeTotal').textContent=money(total);
-$('earningsTotal').textContent=money(total);
-$('earningsCompleted').textContent=completed;
-$('averagePay').textContent=money(completed?total/completed:0);
- $('jobsList').innerHTML=open.length?open.map(j=>jobCard(j,'open')).join(''):'<div class="empty">No jobs available right now. Check again shortly.</div>';
- $('homeJobs').innerHTML=open.length?open.slice(0,2).map(j=>jobCard(j,'open')).join(''):'<div class="empty">No new jobs at the moment.</div>';
- $('activeList').innerHTML=active.length?active.map(j=>jobCard(j,'active')).join(''):'<div class="empty">You have no active deliveries. Accept a job to get started.</div>';
-if (!riderEarningsHistory.length) {
- $('transactions').innerHTML =
-  '<div class="empty">No completed delivery earnings recorded yet.</div>';
+ $('activeCount').textContent=active.length;
+ $('availableCount').textContent=open.length;
+ $('completedCount').textContent=completed;
+ $('allTimeTotal').textContent=money(total);
+ $('earningsTotal').textContent=money(total);
+ $('earningsCompleted').textContent=completed;
+ $('averagePay').textContent=money(completed?total/completed:0);
+
+ $('jobsList').innerHTML=open.length
+  ?open.map(j=>jobCard(j,'open')).join('')
+  :'<div class="empty">No jobs available right now. Check again shortly.</div>';
+
+ $('homeJobs').innerHTML=open.length
+  ?open.slice(0,2).map(j=>jobCard(j,'open')).join('')
+  :'<div class="empty">No new jobs at the moment.</div>';
+
+ $('activeList').innerHTML=active.length
+  ?active.map(j=>jobCard(j,'active')).join('')
+  :'<div class="empty">You have no active deliveries. Accept a job to get started.</div>';
+
+ if(!riderEarningsHistory.length){
+  $('transactions').innerHTML='<div class="empty">No completed delivery earnings recorded yet.</div>';
+ }
 }
 
-}
-
+/* Save rider profile */
 $('profileForm').addEventListener('submit',async e=>{
+ e.preventDefault();
 
- e.preventDefault();const button=e.currentTarget.querySelector('button[type="submit"]');button.disabled=true;button.textContent='Saving...';
- const updated={name:$('nameInput').value.trim(),phone:$('phoneInput').value.trim(),email:$('emailInput').value.trim(),vehicle:$('vehicleInput').value,reg:$('regInput').value.trim(),area:$('areaInput').value.trim()};
+ const button=e.currentTarget.querySelector('button[type="submit"]');
+ button.disabled=true;
+ button.textContent='Saving...';
+
+ const updated={
+  name:$('nameInput').value.trim(),
+  phone:$('phoneInput').value.trim(),
+  email:$('emailInput').value.trim(),
+  vehicle:profile.vehicle,
+  model:profile.model,
+  reg:profile.reg,
+  area:$('areaInput').value.trim()
+ };
+
  try{
-  await apiRequest('update_rider_profile',{method:'POST',body:JSON.stringify({vehicle_type:updated.vehicle,vehicle_registration:updated.reg})});
-  profile=updated;localStorage.setItem('sfRiderProfile',JSON.stringify(profile));render();toast('Vehicle details saved to your account. Other profile fields are saved on this device only.');
- }catch(error){toast('Could not save vehicle details: '+error.message);}
- finally{button.disabled=false;button.textContent='Save rider details';}
+  await apiRequest('update_rider_profile',{
+   method:'POST',
+   body:JSON.stringify({
+    vehicle_type:updated.vehicle,
+    vehicle_registration:updated.reg
+   })
+  });
+
+  profile=updated;
+  localStorage.setItem('sfRiderProfile',JSON.stringify(profile));
+
+  render();
+  toast('Rider profile saved successfully.');
+
+ }catch(error){
+  toast('Could not save rider details: '+error.message);
+
+ }finally{
+  button.disabled=false;
+  button.textContent='Save rider details';
+ }
 });
-$('availabilityToggle').addEventListener('change',e=>{available=e.target.checked;localStorage.setItem('sfRiderOnline',String(available));render();toast(available?'You are now marked online on this device.':'You are now marked offline on this device.');});
-/* Open the viewer synchronously from the tap, before awaiting the image request, to reduce popup blocking. */
 
-let proofViewerOverlay = null;
-let proofImageUrl = null;
-let proofHistoryOpen = false;
+$('availabilityToggle').addEventListener('change',e=>{
+ available=e.target.checked;
+ localStorage.setItem('sfRiderOnline',String(available));
+ render();
+ toast(available?'You are now marked online on this device.':'You are now marked offline on this device.');
+});
 
-function closeDeliveryProof(fromHistory = false) {
+/* Order screenshot viewer */
+let proofViewerOverlay=null;
+let proofImageUrl=null;
+let proofHistoryOpen=false;
 
-    if (!proofViewerOverlay) return;
+function closeDeliveryProof(fromHistory=false){
+ if(!proofViewerOverlay)return;
 
-    proofViewerOverlay.remove();
-    proofViewerOverlay = null;
+ proofViewerOverlay.remove();
+ proofViewerOverlay=null;
+ document.body.style.overflow='';
 
-    if (proofImageUrl) {
-        URL.revokeObjectURL(proofImageUrl);
-        proofImageUrl = null;
-    }
+ if(proofImageUrl){
+  URL.revokeObjectURL(proofImageUrl);
+  proofImageUrl=null;
+ }
 
-    if (proofHistoryOpen && !fromHistory) {
-        proofHistoryOpen = false;
-        history.back();
-    } else {
-        proofHistoryOpen = false;
-    }
+ if(proofHistoryOpen&&!fromHistory){
+  proofHistoryOpen=false;
+  history.back();
+ }else{
+  proofHistoryOpen=false;
+ }
 }
 
-window.addEventListener('popstate', function () {
-    if (proofViewerOverlay) {
-        closeDeliveryProof(true);
-    }
+window.addEventListener('popstate',function(){
+ if(proofViewerOverlay){
+  closeDeliveryProof(true);
+ }
 });
 
-async function viewDeliveryProof(id) {
+async function viewDeliveryProof(id){
+ if(proofViewerOverlay){
+  closeDeliveryProof();
+ }
 
-    // Close any previously opened screenshot.
-    if (proofViewerOverlay) {
-        closeDeliveryProof();
-    }
+ const viewer=document.createElement('div');
 
-    // Create full-screen screenshot viewer.
-    const viewer = document.createElement('div');
+ viewer.style.cssText=`
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  background:#f3f6fa;
+  z-index:999999;
+  display:flex;
+  flex-direction:column;
+  font-family:Arial,sans-serif;
+ `;
 
-    viewer.style.cssText = `
-        position:fixed;
-        inset:0;
-        width:100%;
-        height:100%;
-        background:#f3f6fa;
-        z-index:999999;
-        display:flex;
-        flex-direction:column;
-        font-family:Arial,sans-serif;
-    `;
+ viewer.innerHTML=`
+  <div style="background:#061f38;padding:12px 15px;display:flex;align-items:center;gap:15px;min-height:58px;padding-top:calc(12px + env(safe-area-inset-top));">
+   <button id="proofBackButton" type="button" style="background:#ff8500;color:#061f38;border:0;border-radius:9px;padding:11px 17px;font-weight:bold;font-size:14px">← Back</button>
+   <strong style="color:white;font-size:14px">ORDER SCREENSHOT</strong>
+  </div>
+  <div id="proofImageArea" style="flex:1;min-height:0;display:flex;justify-content:center;align-items:center;padding:12px;overflow:auto;">
+   <div style="text-align:center;color:#718096">Loading order screenshot...</div>
+  </div>
+ `;
 
-    viewer.innerHTML = `
-        <div style="
-            background:#061f38;
-            padding:12px 15px;
-            display:flex;
-            align-items:center;
-            gap:15px;
-            min-height:58px;
-            padding-top:calc(12px + env(safe-area-inset-top));
-        ">
-            <button id="proofBackButton" type="button" style="
-                background:#ff8500;
-                color:#061f38;
-                border:0;
-                border-radius:9px;
-                padding:11px 17px;
-                font-weight:bold;
-                font-size:14px;
-            ">← Back</button>
+ document.body.appendChild(viewer);
+ proofViewerOverlay=viewer;
+ document.body.style.overflow='hidden';
 
-            <strong style="color:white;font-size:14px;">
-                ORDER SCREENSHOT
-            </strong>
-        </div>
+ history.pushState({proofViewer:true},'');
+ proofHistoryOpen=true;
 
-        <div id="proofImageArea" style="
-            flex:1;
-            min-height:0;
-            display:flex;
-            justify-content:center;
-            align-items:center;
-            padding:12px;
-            overflow:auto;
-        ">
-            <div style="text-align:center;color:#718096;">
-                Loading order screenshot...
-            </div>
-        </div>
-    `;
+ function closeViewer(){
+  if(!proofViewerOverlay)return;
+  closeDeliveryProof();
+ }
 
-    document.body.appendChild(viewer);
+ viewer.querySelector('#proofBackButton').addEventListener('click',closeViewer);
 
-    proofViewerOverlay = viewer;
+ function escapeHandler(e){
+  if(e.key==='Escape'&&proofViewerOverlay){
+   closeViewer();
+  }
+ }
 
-    // Prevent background scrolling.
-    document.body.style.overflow = 'hidden';
+ document.addEventListener('keydown',escapeHandler);
 
-    // Restore scrolling when viewer closes.
-    const originalClose = closeDeliveryProof;
+ try{
+  const response=await fetch(
+   API_URL+'?action=view_delivery_proof&delivery_id='+encodeURIComponent(id),
+   {
+    credentials:'include',
+    headers:csrfToken?{'X-CSRF-Token':csrfToken}:{}
+   }
+  );
 
-    // Add browser history entry for Android Back button.
-    history.pushState({ proofViewer: true }, '');
+  if(!response.ok){
+   const data=parseResponseText(await response.text());
+   throw new Error(data.error||'Could not load order screenshot.');
+  }
 
-    proofHistoryOpen = true;
+  const blob=await response.blob();
 
-    function closeViewer() {
-        if (!proofViewerOverlay) return;
+  if(!blob.type.startsWith('image/')){
+   throw new Error('The server did not return a valid image.');
+  }
 
-        document.body.style.overflow = '';
+  if(!proofViewerOverlay)return;
 
-        closeDeliveryProof();
-    }
+  proofImageUrl=URL.createObjectURL(blob);
 
-    viewer.querySelector('#proofBackButton')
-        .addEventListener('click', closeViewer);
+  const area=viewer.querySelector('#proofImageArea');
+  area.innerHTML='';
 
-    // Also allow keyboard Escape.
-    function escapeHandler(e) {
-        if (e.key === 'Escape' && proofViewerOverlay) {
-            closeViewer();
-        }
-    }
+  const image=document.createElement('img');
+  image.src=proofImageUrl;
+  image.alt='Customer order proof';
+  image.style.cssText='max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain';
 
-    document.addEventListener('keydown', escapeHandler);
+  area.appendChild(image);
 
-    const cleanup = () => {
-        document.removeEventListener('keydown', escapeHandler);
-    };
-
-    const backButton = viewer.querySelector('#proofBackButton');
-
-    backButton.addEventListener('click', cleanup, { once: true });
-
-    try {
-
-        const response = await fetch(
-            API_URL + '?action=view_delivery_proof&delivery_id=' +
-            encodeURIComponent(id),
-            {
-                credentials: 'include',
-                headers: csrfToken
-                    ? { 'X-CSRF-Token': csrfToken }
-                    : {}
-            }
-        );
-
-        if (!response.ok) {
-            const data = parseResponseText(await response.text());
-            throw new Error(
-                data.error || 'Could not load order screenshot.'
-            );
-        }
-
-        const blob = await response.blob();
-
-        if (!blob.type.startsWith('image/')) {
-            throw new Error('The server did not return a valid image.');
-        }
-
-        if (!proofViewerOverlay) return;
-
-        proofImageUrl = URL.createObjectURL(blob);
-
-        const area = viewer.querySelector('#proofImageArea');
-
-        area.innerHTML = '';
-
-        const image = document.createElement('img');
-
-        image.src = proofImageUrl;
-        image.alt = 'Customer order proof';
-
-        image.style.cssText = `
-            max-width:100%;
-            max-height:100%;
-            width:auto;
-            height:auto;
-            object-fit:contain;
-        `;
-
-        area.appendChild(image);
-
-    } catch (error) {
-
-        if (proofViewerOverlay === viewer) {
-
-            const area = viewer.querySelector('#proofImageArea');
-
-            area.textContent = error.message;
-
-            area.style.color = '#bd3d36';
-            area.style.textAlign = 'center';
-        }
-
-    }
+ }catch(error){
+  if(proofViewerOverlay===viewer){
+   const area=viewer.querySelector('#proofImageArea');
+   area.textContent=error.message;
+   area.style.color='#bd3d36';
+   area.style.textAlign='center';
+  }
+ }
 }
 
-// =====================================
-// MZANSIGO RIDER MAP NAVIGATION
-// =====================================
+/* Map navigation */
+let selectedNavigationDeliveryId=null;
+let riderMap=null;
+let riderMarker=null;
+let destinationMarker=null;
+let routeLine=null;
 
-let selectedNavigationDeliveryId = null;
-let riderMap = null;
-let riderMarker = null;
-const riderIcon = L.divIcon({
- html: '<div style="font-size:30px;text-align:center;">🏍️</div>',
- className: 'rider-map-icon',
- iconSize: [36, 36],
- iconAnchor: [18, 18]
+const riderIcon=L.divIcon({
+ html:'<div style="font-size:30px;text-align:center;">🏍️</div>',
+ className:'rider-map-icon',
+ iconSize:[36,36],
+ iconAnchor:[18,18]
 });
-let destinationMarker = null;
-let routeLine = null;
 
-function initializeRiderMap() {
- if (riderMap) {
-  setTimeout(() => riderMap.invalidateSize(), 150);
+function initializeRiderMap(){
+ if(riderMap){
+  setTimeout(()=>riderMap.invalidateSize(),150);
   return;
  }
 
- if (typeof L === 'undefined') {
+ if(typeof L==='undefined'){
   toast('Map library could not load. Check your internet connection.');
   return;
  }
 
- riderMap = L.map('riderMap').setView([-26.1, 27.8], 12);
+ riderMap=L.map('riderMap').setView([-26.1,27.8],12);
 
- L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-  maxZoom: 19,
-  attribution: '&copy; OpenStreetMap contributors'
+ L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+  maxZoom:19,
+  attribution:'&copy; OpenStreetMap contributors'
  }).addTo(riderMap);
 
- if (latestPosition) {
+ if(latestPosition){
   updateRiderMapPosition();
  }
 
- setTimeout(() => riderMap.invalidateSize(), 200);
+ setTimeout(()=>riderMap.invalidateSize(),200);
 }
 
-function updateRiderMapPosition() {
- if (!riderMap || !latestPosition) return;
+function updateRiderMapPosition(){
+ if(!riderMap||!latestPosition)return;
 
- const lat = latestPosition.coords.latitude;
- const lng = latestPosition.coords.longitude;
+ const lat=latestPosition.coords.latitude;
+ const lng=latestPosition.coords.longitude;
 
- if (!riderMarker) {
-  riderMarker = L.marker([lat, lng], {
-   icon: riderIcon
-  })
+ if(!riderMarker){
+  riderMarker=L.marker([lat,lng],{icon:riderIcon})
    .addTo(riderMap)
    .bindPopup('🏍️ Rider — Your current location');
- } else {
-  riderMarker.setLatLng([lat, lng]);
+ }else{
+  riderMarker.setLatLng([lat,lng]);
  }
 
- if (!routeLine) {
-  riderMap.setView([lat, lng], 14);
+ if(!routeLine){
+  riderMap.setView([lat,lng],14);
  }
 }
 
-function decodeGooglePolyline(encoded) {
- const points = [];
- let index = 0;
- let lat = 0;
- let lng = 0;
+function decodeGooglePolyline(encoded){
+ const points=[];
+ let index=0;
+ let lat=0;
+ let lng=0;
 
- while (index < encoded.length) {
-  let result = 0;
-  let shift = 0;
+ while(index<encoded.length){
+  let result=0;
+  let shift=0;
   let byte;
 
-  do {
-   byte = encoded.charCodeAt(index++) - 63;
-   result |= (byte & 0x1f) << shift;
-   shift += 5;
-  } while (byte >= 0x20);
+  do{
+   byte=encoded.charCodeAt(index++)-63;
+   result|=(byte&0x1f)<<shift;
+   shift+=5;
+  }while(byte>=0x20);
 
-  const deltaLat = (result & 1) ? ~(result >> 1) : (result >> 1);
-  lat += deltaLat;
+  const deltaLat=(result&1)?~(result>>1):(result>>1);
+  lat+=deltaLat;
 
-  result = 0;
-  shift = 0;
+  result=0;
+  shift=0;
 
-  do {
-   byte = encoded.charCodeAt(index++) - 63;
-   result |= (byte & 0x1f) << shift;
-   shift += 5;
-  } while (byte >= 0x20);
+  do{
+   byte=encoded.charCodeAt(index++)-63;
+   result|=(byte&0x1f)<<shift;
+   shift+=5;
+  }while(byte>=0x20);
 
-  const deltaLng = (result & 1) ? ~(result >> 1) : (result >> 1);
-  lng += deltaLng;
+  const deltaLng=(result&1)?~(result>>1):(result>>1);
+  lng+=deltaLng;
 
-  points.push([lat / 1e5, lng / 1e5]);
+  points.push([lat/1e5,lng/1e5]);
  }
 
  return points;
 }
 
-function selectNavigationDelivery(id) {
- const delivery = jobs.find(j =>
-  String(j.id) === String(id) &&
-  ['ACCEPTED', 'PICKED UP', 'IN TRANSIT'].includes(j.status)
+function selectNavigationDelivery(id){
+ const delivery=jobs.find(j=>
+  String(j.id)===String(id)&&
+  ['ACCEPTED','PICKED UP','IN TRANSIT'].includes(j.status)
  );
 
- if (!delivery) {
+ if(!delivery){
   toast('This delivery is no longer active.');
   return;
  }
 
- selectedNavigationDeliveryId = String(delivery.id);
+ selectedNavigationDeliveryId=String(delivery.id);
 
- $('routeInfo').textContent =
-  'Selected delivery #' + delivery.id +
-  '. Choose pickup or drop-off.';
+ $('routeInfo').textContent='Selected delivery #'+delivery.id+'. Choose pickup or drop-off.';
 
  initializeRiderMap();
 
- if (latestPosition) {
+ if(latestPosition){
   updateRiderMapPosition();
  }
 
- $('riderNavigationPanel').scrollIntoView({
-  behavior: 'smooth',
-  block: 'start'
- });
-
+ $('riderNavigationPanel').scrollIntoView({behavior:'smooth',block:'start'});
  toast('Delivery selected for navigation.');
 }
 
-async function navigateRiderTo(destination) {
- if (!selectedNavigationDeliveryId) {
+async function navigateRiderTo(destination){
+ if(!selectedNavigationDeliveryId){
   toast('First select a delivery using Use for navigation.');
   return;
  }
 
- if (!latestPosition) {
+ if(!latestPosition){
   toast('Waiting for your GPS location. Please enable location.');
   return;
  }
 
  initializeRiderMap();
 
- if (!riderMap) return;
+ if(!riderMap)return;
 
- const button = destination === 'pickup'
-  ? $('navigatePickupBtn')
-  : $('navigateDropoffBtn');
+ const button=destination==='pickup'?$ ('navigatePickupBtn'):$('navigateDropoffBtn');
+ button.disabled=true;
+ $('routeInfo').textContent='Calculating driving route...';
 
- button.disabled = true;
+ try{
+  const latitude=latestPosition.coords.latitude;
+  const longitude=latestPosition.coords.longitude;
 
- $('routeInfo').textContent = 'Calculating driving route...';
-
- try {
-  const latitude = latestPosition.coords.latitude;
-  const longitude = latestPosition.coords.longitude;
-
-  const data = await apiRequest('rider_route', {
-   method: 'POST',
-   body: JSON.stringify({
-    delivery_id: Number(selectedNavigationDeliveryId),
-    destination: destination,
-    latitude: latitude,
-    longitude: longitude
+  const data=await apiRequest('rider_route',{
+   method:'POST',
+   body:JSON.stringify({
+    delivery_id:Number(selectedNavigationDeliveryId),
+    destination,
+    latitude,
+    longitude
    })
   });
 
-  if (!data.encoded_polyline) {
+  if(!data.encoded_polyline){
    throw new Error('The server did not return a route.');
   }
 
-  const coordinates = decodeGooglePolyline(data.encoded_polyline);
+  const coordinates=decodeGooglePolyline(data.encoded_polyline);
 
-  if (!coordinates.length) {
+  if(!coordinates.length){
    throw new Error('The route contains no map coordinates.');
   }
 
-const steps = Array.isArray(data.steps) ? data.steps : [];
+  const steps=Array.isArray(data.steps)?data.steps:[];
 
-if (steps.length) {
- const firstStep = steps[0];
+  if(steps.length){
+   const firstStep=steps[0];
 
- $('nextInstruction').textContent =
-  firstStep.instruction || 'Continue along the route.';
+   $('nextInstruction').textContent=firstStep.instruction||'Continue along the route.';
 
- $('remainingInstructions').innerHTML = steps.slice(1).map((step, index) =>
-  '<div style="padding:8px 0;border-top:1px solid #dce4ed;">' +
-  '<strong>' + (index + 2) + '.</strong> ' +
-  safeText(step.instruction || 'Continue') +
-  (Number(step.distance_meters) > 0
-   ? ' <span style="color:#718096;">(' +
-     (Number(step.distance_meters) >= 1000
-      ? (Number(step.distance_meters) / 1000).toFixed(1) + ' km'
-      : Math.round(Number(step.distance_meters)) + ' m') +
-     ')</span>'
-   : '') +
-  '</div>'
- ).join('');
-} else {
- $('nextInstruction').textContent =
-  'No turn-by-turn instructions were returned.';
- $('remainingInstructions').textContent = '';
-}
-   
-  if (routeLine) {
-   riderMap.removeLayer(routeLine);
+   $('remainingInstructions').innerHTML=steps.slice(1).map((step,index)=>
+    '<div style="padding:8px 0;border-top:1px solid #dce4ed;">'+
+    '<strong>'+(index+2)+'.</strong> '+
+    safeText(step.instruction||'Continue')+
+    (Number(step.distance_meters)>0
+     ?' <span style="color:#718096;">('+
+      (Number(step.distance_meters)>=1000
+       ?(Number(step.distance_meters)/1000).toFixed(1)+' km'
+       :Math.round(Number(step.distance_meters))+' m')+
+      ')</span>'
+     :'')+
+    '</div>'
+   ).join('');
+
+  }else{
+   $('nextInstruction').textContent='No turn-by-turn instructions were returned.';
+   $('remainingInstructions').textContent='';
   }
 
-  if (destinationMarker) {
-   riderMap.removeLayer(destinationMarker);
-  }
+  if(routeLine)riderMap.removeLayer(routeLine);
+  if(destinationMarker)riderMap.removeLayer(destinationMarker);
 
   updateRiderMapPosition();
 
-  routeLine = L.polyline(coordinates, {
-   color: '#ff8500',
-   weight: 6,
-   opacity: 0.9
+  routeLine=L.polyline(coordinates,{
+   color:'#ff8500',
+   weight:6,
+   opacity:0.9
   }).addTo(riderMap);
 
-  const destinationPoint = coordinates[coordinates.length - 1];
+  const destinationPoint=coordinates[coordinates.length-1];
 
-  destinationMarker = L.marker(destinationPoint, {
- icon: L.divIcon({
-  html: '<div style="font-size:30px;text-align:center;">📍</div>',
-  className: 'destination-map-icon',
-  iconSize: [36, 36],
-  iconAnchor: [18, 30]
- })
-})
- .addTo(riderMap)
- .bindPopup(destination === 'pickup' ? '📍 Pickup location' : '📍 Delivery destination');
+  destinationMarker=L.marker(destinationPoint,{
+   icon:L.divIcon({
+    html:'<div style="font-size:30px;text-align:center;">📍</div>',
+    className:'destination-map-icon',
+    iconSize:[36,36],
+    iconAnchor:[18,30]
+   })
+  }).addTo(riderMap)
+   .bindPopup(destination==='pickup'?'📍 Pickup location':'📍 Delivery destination');
 
-  const bounds = routeLine.getBounds();
+  const bounds=routeLine.getBounds();
 
-  if (riderMarker) {
-   bounds.extend(riderMarker.getLatLng());
-  }
+  if(riderMarker)bounds.extend(riderMarker.getLatLng());
 
-  riderMap.fitBounds(bounds, {
-   padding: [30, 30]
-  });
+  riderMap.fitBounds(bounds,{padding:[30,30]});
 
-  const seconds = parseInt(data.duration || '0', 10);
-  const minutes = Math.ceil(seconds / 60);
+  const seconds=parseInt(data.duration||'0',10);
+  const minutes=Math.ceil(seconds/60);
+  const distanceKm=(Number(data.distance_meters||0)/1000).toFixed(1);
 
- const distanceKm = (Number(data.distance_meters || 0) / 1000).toFixed(1);
+  $('routeInfo').textContent=
+   (destination==='pickup'?'Route to pickup':'Route to drop-off')+
+   ' · '+distanceKm+' km'+
+   (minutes>0?' · About '+minutes+' minutes':'');
 
-$('routeInfo').textContent =
-   (destination === 'pickup' ? 'Route to pickup' : 'Route to drop-off') +
-   ' · ' + distanceKm + ' km' +
-   (minutes > 0 ? ' · About ' + minutes + ' minutes' : '');
-
- } catch (error) {
-  console.error('Rider navigation error:', error);
-  $('routeInfo').textContent = 'Could not calculate route.';
+ }catch(error){
+  console.error('Rider navigation error:',error);
+  $('routeInfo').textContent='Could not calculate route.';
   toast(error.message);
- } finally {
-  button.disabled = false;
+
+ }finally{
+  button.disabled=false;
  }
 }
 
-$('navigatePickupBtn').addEventListener('click', () => {
- navigateRiderTo('pickup');
-});
+$('navigatePickupBtn').addEventListener('click',()=>navigateRiderTo('pickup'));
+$('navigateDropoffBtn').addEventListener('click',()=>navigateRiderTo('dropoff'));
 
-$('navigateDropoffBtn').addEventListener('click', () => {
- navigateRiderTo('dropoff');
-});
-
-// Connect desktop and mobile navigation buttons
-document.querySelectorAll('[data-page]').forEach(button => {
- button.addEventListener('click', () => {
-  showPage(button.dataset.page);
- });
+document.querySelectorAll('[data-page]').forEach(button=>{
+ button.addEventListener('click',()=>showPage(button.dataset.page));
 });
 
 fillProfileForm();
 render();
-// Open rider application screen
-document.getElementById('applyRiderBtn').addEventListener('click', function () {
-  document.getElementById('loginScreen').style.display = 'none';
-  document.getElementById('riderApplicationScreen').style.display = 'block';
+
+/* Rider application screen */
+document.getElementById('applyRiderBtn').addEventListener('click',function(){
+ document.getElementById('loginScreen').style.display='none';
+ document.getElementById('riderApplicationScreen').style.display='block';
 });
 
-// Return to rider login
-document.getElementById('applicationBackBtn').addEventListener('click', function () {
-  document.getElementById('riderApplicationScreen').style.display = 'none';
-  document.getElementById('loginScreen').style.display = 'grid';
+document.getElementById('applicationBackBtn').addEventListener('click',function(){
+ document.getElementById('riderApplicationScreen').style.display='none';
+ document.getElementById('loginScreen').style.display='grid';
 });
 
-// Submit rider application to the database
-document.getElementById('riderApplicationForm').addEventListener('submit', async function (event) {
-    event.preventDefault();
+/* Submit rider application */
+document.getElementById('riderApplicationForm').addEventListener('submit',async function(event){
+ event.preventDefault();
 
-    const form = this;
-    const message = document.getElementById('applicationMessage');
-    const submitButton = form.querySelector('button[type="submit"]');
+ const form=this;
+ const message=document.getElementById('applicationMessage');
+ const submitButton=form.querySelector('button[type="submit"]');
 
-    message.textContent = '';
-    submitButton.disabled = true;
-    submitButton.textContent = 'SUBMITTING...';
+ message.textContent='';
+ submitButton.disabled=true;
+ submitButton.textContent='SUBMITTING...';
 
-    try {
-        // Get security token
-        const csrfResponse = await fetch(
-            'https://sifikilefleet.co.za/fleet/api/index.php?action=csrf',
-            {
-                method: 'GET',
-                credentials: 'include',
-                cache: 'no-store',
-                headers: {
-                    'Accept': 'application/json'
-                }
-            }
-        );
+ try{
+  const csrfResponse=await fetch(
+   'https://sifikilefleet.co.za/fleet/api/index.php?action=csrf',
+   {
+    method:'GET',
+    credentials:'include',
+    cache:'no-store',
+    headers:{'Accept':'application/json'}
+   }
+  );
 
-        const csrfData = await csrfResponse.json();
+  const csrfData=await csrfResponse.json();
 
-        if (!csrfResponse.ok || !csrfData.csrf) {
-            throw new Error('Could not verify your session. Please try again.');
-        }
+  if(!csrfResponse.ok||!csrfData.csrf){
+   throw new Error('Could not verify your session. Please try again.');
+  }
 
-        // Collect application details and uploaded documents
-        const formData = new FormData(form);
+  const formData=new FormData(form);
 
-        // Submit application
-        const response = await fetch(
-            'https://sifikilefleet.co.za/fleet/api/index.php?action=submit_rider_application',
-            {
-                method: 'POST',
-                credentials: 'include',
-                headers: {
-                    'X-CSRF-Token': csrfData.csrf,
-                    'Accept': 'application/json'
-                },
-                body: formData
-            }
-        );
+  const response=await fetch(
+   'https://sifikilefleet.co.za/fleet/api/index.php?action=submit_rider_application',
+   {
+    method:'POST',
+    credentials:'include',
+    headers:{
+     'X-CSRF-Token':csrfData.csrf,
+     'Accept':'application/json'
+    },
+    body:formData
+   }
+  );
 
-        const result = await response.json();
+  const result=await response.json();
 
-        if (!response.ok) {
-            throw new Error(result.error || 'Application submission failed.');
-        }
+  if(!response.ok){
+   throw new Error(result.error||'Application submission failed.');
+  }
 
-        message.textContent = result.message || 'Your application has been submitted and is pending admin review.';
-        message.style.color = 'green';
+  message.textContent=result.message||'Your application has been submitted and is pending admin review.';
+  message.style.color='green';
 
-        form.reset();
+  form.reset();
 
-    } catch (error) {
-        message.textContent = error.message || 'Something went wrong. Please try again.';
-        message.style.color = 'red';
+ }catch(error){
+  message.textContent=error.message||'Something went wrong. Please try again.';
+  message.style.color='red';
 
-    } finally {
-        submitButton.disabled = false;
-        submitButton.textContent = 'SUBMIT APPLICATION';
-    }
+ }finally{
+  submitButton.disabled=false;
+  submitButton.textContent='SUBMIT RIDER APPLICATION';
+ }
 });
-  
+
 </script>
 </body>
 </html>
