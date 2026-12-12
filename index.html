@@ -126,32 +126,32 @@ button,input,select{font:inherit}button{cursor:pointer;border:0}.app{max-width:1
       <h3>1. Personal Information</h3>
 
       <label>Full names and surname</label>
-      <input id="appFullName" type="text" required style="width:100%;padding:12px;margin:8px 0 15px">
+      <input id="appFullName" name="full_name" type="text" required style="width:100%;padding:12px;margin:8px 0 15px">
 
       <label>South African ID number</label>
-      <input id="appIdNumber" type="text" maxlength="13" required style="width:100%;padding:12px;margin:8px 0 15px">
+      <input id="appIdNumber" name="id_number" type="text" maxlength="13" required style="width:100%;padding:12px;margin:8px 0 15px">
 
       <label>Date of birth</label>
-      <input id="appDob" type="date" required style="width:100%;padding:12px;margin:8px 0 15px">
+      <input id="appDob" name="date_of_birth" type="date" required style="width:100%;padding:12px;margin:8px 0 15px">
 
       <label>Phone number</label>
-      <input id="appPhone" type="tel" required style="width:100%;padding:12px;margin:8px 0 15px">
+      <input id="appPhone" name="phone" type="tel" required style="width:100%;padding:12px;margin:8px 0 15px">
 
       <label>Email address</label>
-      <input id="appEmail" type="email" required style="width:100%;padding:12px;margin:8px 0 15px">
+      <input id="appEmail" name="email" type="email" required style="width:100%;padding:12px;margin:8px 0 15px">
 
       <label>Residential address</label>
-      <textarea id="appAddress" required style="width:100%;padding:12px;margin:8px 0 15px"></textarea>
+      <textarea id="appAddress" name="residential_address" required style="width:100%;padding:12px;margin:8px 0 15px"></textarea>
 
       <h3>2. Identity Documents</h3>
 
       <label>Upload ID or passport copy</label>
-      <input id="appIdentityDocument" type="file" accept=".jpg,.jpeg,.png,.pdf" required style="width:100%;padding:12px;margin:8px 0 15px">
+      <input id="appIdentityDocument" name="identity_document" type="file" accept=".jpg,.jpeg,.png,.pdf" required style="width:100%;padding:12px;margin:8px 0 15px">
 
       <h3>3. Driving Information</h3>
 
       <label>Driver's licence code</label>
-      <select id="appLicenceCode" required style="width:100%;padding:12px;margin:8px 0 15px">
+      <select id="appLicenceCode" name="licence_code" required style="width:100%;padding:12px;margin:8px 0 15px">
         <option value="">Select licence code</option>
         <option value="A">Code A</option>
         <option value="A1">Code A1</option>
@@ -160,21 +160,21 @@ button,input,select{font:inherit}button{cursor:pointer;border:0}.app{max-width:1
       </select>
 
       <label>Upload driver's licence</label>
-      <input id="appLicenceDocument" type="file" accept=".jpg,.jpeg,.png,.pdf" required style="width:100%;padding:12px;margin:8px 0 15px">
+      <input id="appLicenceDocument" name="licence_document" type="file" accept=".jpg,.jpeg,.png,.pdf" required style="width:100%;padding:12px;margin:8px 0 15px">
 
       <h3>4. Banking Information</h3>
 
       <label>Bank name</label>
-      <input id="appBankName" type="text" required style="width:100%;padding:12px;margin:8px 0 15px">
+      <input id="appBankName" name="bank_name" type="text" required style="width:100%;padding:12px;margin:8px 0 15px">
 
       <label>Account holder name</label>
-      <input id="appAccountHolder" type="text" required style="width:100%;padding:12px;margin:8px 0 15px">
+      <input id="appAccountHolder" name="account_holder" type="text" required style="width:100%;padding:12px;margin:8px 0 15px">
 
       <label>Account number</label>
-      <input id="appAccountNumber" type="text" inputmode="numeric" required style="width:100%;padding:12px;margin:8px 0 15px">
+      <input id="appAccountNumber" name="account_number" type="text" inputmode="numeric" required style="width:100%;padding:12px;margin:8px 0 15px">
 
       <label>Account type</label>
-      <select id="appAccountType" required style="width:100%;padding:12px;margin:8px 0 15px">
+      <select id="appAccountType" name="account_type" required style="width:100%;padding:12px;margin:8px 0 15px">
         <option value="">Select account type</option>
         <option value="Savings">Savings</option>
         <option value="Cheque">Cheque / Current</option>
@@ -182,29 +182,29 @@ button,input,select{font:inherit}button{cursor:pointer;border:0}.app{max-width:1
       </select>
 
       <label>Branch code</label>
-      <input id="appBranchCode" type="text" required style="width:100%;padding:12px;margin:8px 0 15px">
+      <input id="appBranchCode" name="branch_code" type="text" required style="width:100%;padding:12px;margin:8px 0 15px">
 
       <label>Upload proof of bank account</label>
-      <input id="appBankProof" type="file" accept=".jpg,.jpeg,.png,.pdf" required style="width:100%;padding:12px;margin:8px 0 15px">
+      <input id="appBankProof" name="bank_proof" type="file" accept=".jpg,.jpeg,.png,.pdf" required style="width:100%;padding:12px;margin:8px 0 15px">
 
       <h3>5. Motorcycle Information</h3>
 
       <label>Motorcycle make and model</label>
-      <input id="appBikeModel" type="text" required style="width:100%;padding:12px;margin:8px 0 15px">
+      <input id="appBikeModel" name="motorcycle_model" type="text" required style="width:100%;padding:12px;margin:8px 0 15px">
 
       <label>Motorcycle registration number</label>
-      <input id="appBikeReg" type="text" required style="width:100%;padding:12px;margin:8px 0 15px">
+      <input id="appBikeReg" name="motorcycle_registration" type="text" required style="width:100%;padding:12px;margin:8px 0 15px">
 
       <h3>6. Emergency Contact</h3>
 
       <label>Emergency contact full name</label>
-      <input id="appEmergencyName" type="text" required style="width:100%;padding:12px;margin:8px 0 15px">
+      <input id="appEmergencyName" name="emergency_contact_name" type="text" required style="width:100%;padding:12px;margin:8px 0 15px">
 
       <label>Emergency contact phone number</label>
-      <input id="appEmergencyPhone" type="tel" required style="width:100%;padding:12px;margin:8px 0 15px">
+      <input id="appEmergencyPhone" name="emergency_contact_phone" type="tel" required style="width:100%;padding:12px;margin:8px 0 15px">
 
       <label style="display:block;margin:18px 0">
-        <input id="appConsent" type="checkbox" required>
+        <input id="appConsent" name="consent" type="checkbox" value="1" required>
         I confirm that the information provided is accurate and consent to Sifikile Fleet verifying my application details.
       </label>
 
