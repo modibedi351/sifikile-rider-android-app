@@ -273,12 +273,19 @@ function fillProfileForm(){$('nameInput').value=profile.name||'';$('phoneInput')
 function showPage(page){if(!pageTitles[page])return;document.querySelectorAll('.page').forEach(el=>el.classList.toggle('active',el.id===page));document.querySelectorAll('[data-page]').forEach(el=>el.classList.toggle('active',el.dataset.page===page));$('pageTitle').textContent=pageTitles[page];render();window.scrollTo({top:0,behavior:'smooth'});}
 document.querySelectorAll('[data-page]').forEach(button=>button.addEventListener('click',()=>showPage(button.dataset.page)));
 
-
+function riderHasActiveDelivery(){
+ return jobs.some(j =>
+  ['ACCEPTED','PICKED UP','IN TRANSIT'].includes(j.status)
+ );
+}
+  
 function jobCard(j,mode){
  const status=j.status==='UNKNOWN'?'STATUS UNAVAILABLE':j.status;
 
  const actions=mode==='open'
- ? `<button class="btn small" onclick="acceptJob('${safeText(j.id)}')">Accept job</button>`
+ ? (riderHasActiveDelivery()
+    ? `<button class="btn small" disabled style="opacity:.5;cursor:not-allowed">Complete current delivery first</button>`
+    : `<button class="btn small" onclick="acceptJob('${safeText(j.id)}')">Accept job</button>`)
  : mode==='active'
  ? `
  <button class="btn small" onclick="selectNavigationDelivery('${safeText(j.id)}')">Use for navigation</button>
@@ -345,8 +352,29 @@ function jobCard(j,mode){
  `;
 }
 async function acceptJob(id){
- if(!available){toast('Switch your availability on first.');return;}try{await apiRequest('accept_job',{method:'POST',body:JSON.stringify({delivery_id:Number(id)})});await loadJobs({showErrors:true});toast('Delivery accepted successfully!');}
- catch(error){toast('Could not accept delivery: '+error.message);}
+
+ if(!available){
+  toast('Switch your availability on first.');
+  return;
+ }
+
+ if(riderHasActiveDelivery()){
+  toast('You already have an active delivery. Complete it before accepting another job.');
+  return;
+ }
+
+ try{
+  await apiRequest('accept_job',{
+   method:'POST',
+   body:JSON.stringify({delivery_id:Number(id)})
+  });
+
+  await loadJobs({showErrors:true});
+  toast('Delivery accepted successfully!');
+
+ }catch(error){
+  toast('Could not accept delivery: '+error.message);
+ }
 }
 async function updateJob(id,status){
  const statusMap={'PICKED UP':'picked_up','IN TRANSIT':'in_transit','COMPLETED':'delivered'},serverStatus=statusMap[status];if(!serverStatus){toast('Invalid delivery status.');return;}
