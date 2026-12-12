@@ -819,6 +819,12 @@ async function viewDeliveryProof(id) {
 let selectedNavigationDeliveryId = null;
 let riderMap = null;
 let riderMarker = null;
+const riderIcon = L.divIcon({
+ html: '<div style="font-size:30px;text-align:center;">🏍️</div>',
+ className: 'rider-map-icon',
+ iconSize: [36, 36],
+ iconAnchor: [18, 18]
+});
 let destinationMarker = null;
 let routeLine = null;
 
@@ -854,9 +860,11 @@ function updateRiderMapPosition() {
  const lng = latestPosition.coords.longitude;
 
  if (!riderMarker) {
-  riderMarker = L.marker([lat, lng])
+  riderMarker = L.marker([lat, lng], {
+   icon: riderIcon
+  })
    .addTo(riderMap)
-   .bindPopup('Your current location');
+   .bindPopup('🏍️ Rider — Your current location');
  } else {
   riderMarker.setLatLng([lat, lng]);
  }
@@ -1000,9 +1008,16 @@ async function navigateRiderTo(destination) {
 
   const destinationPoint = coordinates[coordinates.length - 1];
 
-  destinationMarker = L.marker(destinationPoint)
-   .addTo(riderMap)
-   .bindPopup(destination === 'pickup' ? 'Pickup location' : 'Drop-off location');
+  destinationMarker = L.marker(destinationPoint, {
+ icon: L.divIcon({
+  html: '<div style="font-size:30px;text-align:center;">📍</div>',
+  className: 'destination-map-icon',
+  iconSize: [36, 36],
+  iconAnchor: [18, 30]
+ })
+})
+ .addTo(riderMap)
+ .bindPopup(destination === 'pickup' ? '📍 Pickup location' : '📍 Delivery destination');
 
   const bounds = routeLine.getBounds();
 
