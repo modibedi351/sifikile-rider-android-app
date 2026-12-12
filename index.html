@@ -143,8 +143,7 @@ button,input,select{font:inherit}button{cursor:pointer;border:0}.app{max-width:1
 <script>
 'use strict';
 const API_URL='https://sifikilefleet.co.za/fleet/api/index.php';
-let csrfToken='',jobs=[],jobsRefreshTimer=null,gpsWatchId=null,gpsSendTimer=null,latestPosition=null,lastGpsSend=0,gpsSending=false,jobsLoading=false,toastTimer=null,proofWindow=null;
-const pageTitles={home:'Rider dashboard',jobs:'Available jobs',active:'My deliveries',earnings:'Earnings',profile:'Rider profile'};
+let csrfToken='',jobs=[],jobsRefreshTimer=null,gpsWatchId=null,gpsSendTimer=null,latestPosition=null,lastGpsSend=0,gpsSending=false,jobsLoading=false,toastTimer=null;const pageTitles={home:'Rider dashboard',jobs:'Available jobs',active:'My deliveries',earnings:'Earnings',profile:'Rider profile'};
 const $=id=>document.getElementById(id);
 function safeText(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function money(value){const n=Number(value);return 'R'+(Number.isFinite(n)?n:0).toFixed(2);}
@@ -377,16 +376,204 @@ $('profileForm').addEventListener('submit',async e=>{
 });
 $('availabilityToggle').addEventListener('change',e=>{available=e.target.checked;localStorage.setItem('sfRiderOnline',String(available));render();toast(available?'You are now marked online on this device.':'You are now marked offline on this device.');});
 /* Open the viewer synchronously from the tap, before awaiting the image request, to reduce popup blocking. */
-async function viewDeliveryProof(id){
- const viewer=window.open('about:blank','_blank');if(!viewer){alert('Please allow pop-ups to view the order screenshot.');return;}
- try{
-  viewer.document.write('<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Order proof</title><style>body{margin:0;background:#f3f6fa;font-family:Arial,sans-serif;color:#10243a}.bar{padding:12px;background:#061f38}.bar button{padding:10px 16px;border:0;border-radius:8px;background:#ff8500;color:#061f38;font-weight:bold}.area{min-height:calc(100vh - 52px);display:flex;justify-content:center;align-items:center;padding:10px}.area img{max-width:100%;max-height:calc(100vh - 75px);object-fit:contain}.msg{text-align:center;padding:24px}</style></head><body><div class="bar"><button onclick="window.close()">← Back</button></div><div class="area"><div class="msg">Loading order screenshot...</div></div></body></html>');viewer.document.close();
-  const response=await fetch(API_URL+'?action=view_delivery_proof&delivery_id='+encodeURIComponent(id),{credentials:'include',headers:csrfToken?{'X-CSRF-Token':csrfToken}:{}});
-  if(!response.ok){const data=parseResponseText(await response.text());throw new Error(data.error||'Could not load order screenshot.');}
-  const blob=await response.blob();if(!blob.type.startsWith('image/'))throw new Error('The server did not return a valid image.');
-  const imageUrl=URL.createObjectURL(blob);viewer.document.querySelector('.area').innerHTML='<img alt="Customer order proof">';viewer.document.querySelector('img').src=imageUrl;
-  viewer.addEventListener('pagehide',()=>URL.revokeObjectURL(imageUrl),{once:true});
- }catch(error){if(viewer&&!viewer.closed){viewer.document.querySelector('.area').innerHTML='<div class="msg">'+safeText(error.message)+'</div>';}}
+
+let proofViewerOverlay = null;
+let proofImageUrl = null;
+let proofHistoryOpen = false;
+
+function closeDeliveryProof(fromHistory = false) {
+
+    if (!proofViewerOverlay) return;
+
+    proofViewerOverlay.remove();
+    proofViewerOverlay = null;
+
+    if (proofImageUrl) {
+        URL.revokeObjectURL(proofImageUrl);
+        proofImageUrl = null;
+    }
+
+    if (proofHistoryOpen && !fromHistory) {
+        proofHistoryOpen = false;
+        history.back();
+    } else {
+        proofHistoryOpen = false;
+    }
+}
+
+window.addEventListener('popstate', function () {
+    if (proofViewerOverlay) {
+        closeDeliveryProof(true);
+    }
+});
+
+async function viewDeliveryProof(id) {
+
+    // Close any previously opened screenshot.
+    if (proofViewerOverlay) {
+        closeDeliveryProof();
+    }
+
+    // Create full-screen screenshot viewer.
+    const viewer = document.createElement('div');
+
+    viewer.style.cssText = `
+        position:fixed;
+        inset:0;
+        width:100%;
+        height:100%;
+        background:#f3f6fa;
+        z-index:999999;
+        display:flex;
+        flex-direction:column;
+        font-family:Arial,sans-serif;
+    `;
+
+    viewer.innerHTML = `
+        <div style="
+            background:#061f38;
+            padding:12px 15px;
+            display:flex;
+            align-items:center;
+            gap:15px;
+            min-height:58px;
+            padding-top:calc(12px + env(safe-area-inset-top));
+        ">
+            <button id="proofBackButton" type="button" style="
+                background:#ff8500;
+                color:#061f38;
+                border:0;
+                border-radius:9px;
+                padding:11px 17px;
+                font-weight:bold;
+                font-size:14px;
+            ">← Back</button>
+
+            <strong style="color:white;font-size:14px;">
+                ORDER SCREENSHOT
+            </strong>
+        </div>
+
+        <div id="proofImageArea" style="
+            flex:1;
+            min-height:0;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            padding:12px;
+            overflow:auto;
+        ">
+            <div style="text-align:center;color:#718096;">
+                Loading order screenshot...
+            </div>
+        </div>
+    `;
+
+    document.body.appendChild(viewer);
+
+    proofViewerOverlay = viewer;
+
+    // Prevent background scrolling.
+    document.body.style.overflow = 'hidden';
+
+    // Restore scrolling when viewer closes.
+    const originalClose = closeDeliveryProof;
+
+    // Add browser history entry for Android Back button.
+    history.pushState({ proofViewer: true }, '');
+
+    proofHistoryOpen = true;
+
+    function closeViewer() {
+        if (!proofViewerOverlay) return;
+
+        document.body.style.overflow = '';
+
+        closeDeliveryProof();
+    }
+
+    viewer.querySelector('#proofBackButton')
+        .addEventListener('click', closeViewer);
+
+    // Also allow keyboard Escape.
+    function escapeHandler(e) {
+        if (e.key === 'Escape' && proofViewerOverlay) {
+            closeViewer();
+        }
+    }
+
+    document.addEventListener('keydown', escapeHandler);
+
+    const cleanup = () => {
+        document.removeEventListener('keydown', escapeHandler);
+    };
+
+    const backButton = viewer.querySelector('#proofBackButton');
+
+    backButton.addEventListener('click', cleanup, { once: true });
+
+    try {
+
+        const response = await fetch(
+            API_URL + '?action=view_delivery_proof&delivery_id=' +
+            encodeURIComponent(id),
+            {
+                credentials: 'include',
+                headers: csrfToken
+                    ? { 'X-CSRF-Token': csrfToken }
+                    : {}
+            }
+        );
+
+        if (!response.ok) {
+            const data = parseResponseText(await response.text());
+            throw new Error(
+                data.error || 'Could not load order screenshot.'
+            );
+        }
+
+        const blob = await response.blob();
+
+        if (!blob.type.startsWith('image/')) {
+            throw new Error('The server did not return a valid image.');
+        }
+
+        if (!proofViewerOverlay) return;
+
+        proofImageUrl = URL.createObjectURL(blob);
+
+        const area = viewer.querySelector('#proofImageArea');
+
+        area.innerHTML = '';
+
+        const image = document.createElement('img');
+
+        image.src = proofImageUrl;
+        image.alt = 'Customer order proof';
+
+        image.style.cssText = `
+            max-width:100%;
+            max-height:100%;
+            width:auto;
+            height:auto;
+            object-fit:contain;
+        `;
+
+        area.appendChild(image);
+
+    } catch (error) {
+
+        if (proofViewerOverlay === viewer) {
+
+            const area = viewer.querySelector('#proofImageArea');
+
+            area.textContent = error.message;
+
+            area.style.color = '#bd3d36';
+            area.style.textAlign = 'center';
+        }
+
+    }
 }
 
 // =====================================
