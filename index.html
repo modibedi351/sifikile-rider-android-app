@@ -168,6 +168,15 @@ button,input,select{font:inherit}button{cursor:pointer;border:0}.app{max-width:1
     </div>
 
     <div id="riderMap" style="width:100%;height:350px;border-radius:13px;background:#e8edf3;z-index:1"></div>
+    
+<div id="navigationInstructions" style="margin-top:12px;padding:14px;background:#f1f5f9;border-radius:12px;color:#061f38;">
+ <div style="font-weight:700;margin-bottom:8px;">DRIVING DIRECTIONS</div>
+ <div id="nextInstruction" style="font-size:17px;font-weight:700;">
+  Select a destination to see directions.
+ </div>
+ <div id="remainingInstructions" style="margin-top:10px;font-size:13px;line-height:1.8;"></div>
+</div>
+
   </div>
 
 </section>
@@ -990,6 +999,33 @@ async function navigateRiderTo(destination) {
    throw new Error('The route contains no map coordinates.');
   }
 
+const steps = Array.isArray(data.steps) ? data.steps : [];
+
+if (steps.length) {
+ const firstStep = steps[0];
+
+ $('nextInstruction').textContent =
+  firstStep.instruction || 'Continue along the route.';
+
+ $('remainingInstructions').innerHTML = steps.slice(1).map((step, index) =>
+  '<div style="padding:8px 0;border-top:1px solid #dce4ed;">' +
+  '<strong>' + (index + 2) + '.</strong> ' +
+  safeText(step.instruction || 'Continue') +
+  (Number(step.distance_meters) > 0
+   ? ' <span style="color:#718096;">(' +
+     (Number(step.distance_meters) >= 1000
+      ? (Number(step.distance_meters) / 1000).toFixed(1) + ' km'
+      : Math.round(Number(step.distance_meters)) + ' m') +
+     ')</span>'
+   : '') +
+  '</div>'
+ ).join('');
+} else {
+ $('nextInstruction').textContent =
+  'No turn-by-turn instructions were returned.';
+ $('remainingInstructions').textContent = '';
+}
+   
   if (routeLine) {
    riderMap.removeLayer(routeLine);
   }
@@ -1032,9 +1068,11 @@ async function navigateRiderTo(destination) {
   const seconds = parseInt(data.duration || '0', 10);
   const minutes = Math.ceil(seconds / 60);
 
-  $('routeInfo').textContent =
+ const distanceKm = (Number(data.distance_meters || 0) / 1000).toFixed(1);
+
+$('routeInfo').textContent =
    (destination === 'pickup' ? 'Route to pickup' : 'Route to drop-off') +
-   ' · ' + data.distance_km + ' km' +
+   ' · ' + distanceKm + ' km' +
    (minutes > 0 ? ' · About ' + minutes + ' minutes' : '');
 
  } catch (error) {
