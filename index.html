@@ -319,6 +319,62 @@ async function loadJobs(options={}){
   if(/session may have expired|unauthori[sz]ed|log in again/i.test(error.message))stopRefreshAndGps();
  }finally{jobsLoading=false;}
 }
+
+  let riderEarningsData = {
+ completed_deliveries: 0,
+ gross_earnings: 0,
+ commission: 0,
+ total_earnings: 0
+};
+
+let riderEarningsHistory = [];
+
+async function loadRiderEarnings(){
+ if(!csrfToken) return;
+
+ try{
+  const data = await apiRequest('rider_earnings');
+
+  if(!data.ok || !data.earnings){
+   throw new Error('Invalid earnings response.');
+  }
+
+  riderEarningsData = data.earnings;
+  riderEarningsHistory = Array.isArray(data.history)
+   ? data.history
+   : [];
+
+  const total = Number(riderEarningsData.total_earnings) || 0;
+  const completed = Number(riderEarningsData.completed_deliveries) || 0;
+
+  $('earningsTotal').textContent = money(total);
+  $('earningsCompleted').textContent = completed;
+  $('averagePay').textContent = money(completed ? total / completed : 0);
+
+  $('todayTotal').textContent = money(total);
+  $('allTimeTotal').textContent = money(total);
+  $('completedCount').textContent = completed;
+
+  $('transactions').innerHTML = riderEarningsHistory.length
+   ? riderEarningsHistory.map(item => `
+     <div class="transaction">
+      <div>
+       <b>Delivery #${safeText(item.delivery_id)}</b>
+       <small>Completed: ${safeText(formatDeliveryTime(item.completed_at))}</small>
+       <small>Gross: ${money(item.gross_amount)}</small>
+       <small>Commission (${safeText(item.commission_percent)}%): ${money(item.commission_amount)}</small>
+      </div>
+      <span class="positive">+${money(item.rider_amount)}</span>
+     </div>
+    `).join('')
+   : '<div class="empty">No completed delivery earnings recorded yet.</div>';
+
+ }catch(error){
+  console.error('Could not load rider earnings:', error);
+  toast('Could not load earnings: ' + error.message);
+ }
+}
+  
 function startJobsRefresh(){
  if(jobsRefreshTimer!==null)clearInterval(jobsRefreshTimer);
  jobsRefreshTimer=setInterval(()=>loadJobs(),10000);
@@ -335,13 +391,35 @@ $('loginForm').addEventListener('submit',async function(e){
   csrfToken=data.csrf||'';if(!csrfToken)console.warn('Login response did not include a CSRF token.');
   profile.name=data.user.name||profile.name;profile.phone=data.user.phone||profile.phone;profile.email=data.user.email||$('loginEmail').value.trim();
   $('loginScreen').style.display='none';$('riderApp').style.display='';fillProfileForm();render();
-  await loadJobs({showErrors:true});startRiderGps();startJobsRefresh();toast('Welcome to Sifikile Fleet!');
+ await loadJobs({showErrors:true});
+await loadRiderEarnings();
+startRiderGps();
+startJobsRefresh();
+toast('Welcome to Sifikile Fleet!');
  }catch(error){message.textContent=error.message;}finally{button.disabled=false;}
 });
 function fillProfileForm(){$('nameInput').value=profile.name||'';$('phoneInput').value=profile.phone||'';$('emailInput').value=profile.email||'';$('vehicleInput').value=profile.vehicle||'Motorbike';$('regInput').value=profile.reg||'';$('areaInput').value=profile.area||'';}
-function showPage(page){if(!pageTitles[page])return;document.querySelectorAll('.page').forEach(el=>el.classList.toggle('active',el.id===page));document.querySelectorAll('[data-page]').forEach(el=>el.classList.toggle('active',el.dataset.page===page));$('pageTitle').textContent=pageTitles[page];render();window.scrollTo({top:0,behavior:'smooth'});}
-document.querySelectorAll('[data-page]').forEach(button=>button.addEventListener('click',()=>showPage(button.dataset.page)));
+function showPage(page){
+ if(!pageTitles[page])return;
 
+ document.querySelectorAll('.page').forEach(el=>
+  el.classList.toggle('active',el.id===page)
+ );
+
+ document.querySelectorAll('[data-page]').forEach(el=>
+  el.classList.toggle('active',el.dataset.page===page)
+ );
+
+ $('pageTitle').textContent=pageTitles[page];
+
+ render();
+
+ if(page==='earnings'){
+  loadRiderEarnings();
+ }
+
+ window.scrollTo({top:0,behavior:'smooth'});
+}
 function riderHasActiveDelivery(){
  return jobs.some(j =>
   ['ACCEPTED','PICKED UP','IN TRANSIT'].includes(j.status)
@@ -474,53 +552,50 @@ async function acceptJob(id){
  }
 }
 async function updateJob(id,status){
- const statusMap={'PICKED UP':'picked_up','IN TRANSIT':'in_transit','COMPLETED':'delivered'},serverStatus=statusMap[status];if(!serverStatus){toast('Invalid delivery status.');return;}
- try{await apiRequest('delivery_status',{method:'POST',body:JSON.stringify({delivery_id:Number(id),status:serverStatus})});await loadJobs({showErrors:true});toast('Delivery status updated successfully.');}
- catch(error){toast('Status update failed: '+error.message);}
-}
-/* Counter-offers are intentionally not submitted here: the current API integration has no confirmed counter-offer action. */
+ const statusMap={'PICKED UP':'picked_up','IN TRANSIT':'in_transit','COMPLETED':'delivered'},serverStatus=statusMap[status];
+
+ if(!serverStatus){
+  toast('Invalid delivery status.');
+  return;
+ }
+
+ try{
+  await apiRequest('delivery_status',{
+   method:'POST',
+   body:JSON.stringify({
+    delivery_id:Number(id),
+    status:serverStatus
+   })
+  });
+
+  await loadJobs({showErrors:true});
+  await loadRiderEarnings();
+
+  toast('Delivery status updated successfully.');
+ }
+ catch(error){
+  toast('Status update failed: '+error.message);
+ }
+}/* Counter-offers are intentionally not submitted here: the current API integration has no confirmed counter-offer action. */
 function counterJob(){toast('Counter-offers are not enabled yet.');}
 function render(){
  const open=jobs.filter(j=>j.status==='OPEN'),active=jobs.filter(j=>['ACCEPTED','PICKED UP','IN TRANSIT'].includes(j.status)),done=jobs.filter(j=>j.status==='COMPLETED');
- const total=done.reduce((sum,j)=>sum+(Number.isFinite(j.fee)?j.fee:0),0);
- $('todayTotal').textContent=money(total);$('activeCount').textContent=active.length;$('availableCount').textContent=open.length;$('completedCount').textContent=done.length;$('allTimeTotal').textContent=money(total);$('earningsTotal').textContent=money(total);$('earningsCompleted').textContent=done.length;$('averagePay').textContent=money(done.length?total/done.length:0);
+ const total=Number(riderEarningsData.total_earnings)||0;
+const completed=Number(riderEarningsData.completed_deliveries)||0;
+ $('todayTotal').textContent=money(total);
+$('activeCount').textContent=active.length;
+$('availableCount').textContent=open.length;
+$('completedCount').textContent=completed;
+$('allTimeTotal').textContent=money(total);
+$('earningsTotal').textContent=money(total);
+$('earningsCompleted').textContent=completed;
+$('averagePay').textContent=money(completed?total/completed:0);
  $('jobsList').innerHTML=open.length?open.map(j=>jobCard(j,'open')).join(''):'<div class="empty">No jobs available right now. Check again shortly.</div>';
  $('homeJobs').innerHTML=open.length?open.slice(0,2).map(j=>jobCard(j,'open')).join(''):'<div class="empty">No new jobs at the moment.</div>';
  $('activeList').innerHTML=active.length?active.map(j=>jobCard(j,'active')).join(''):'<div class="empty">You have no active deliveries. Accept a job to get started.</div>';
-$('transactions').innerHTML=done.length?done.slice().reverse().map(j=>`
- <div class="transaction">
-  <div style="width:100%">
-   <b>${safeText(j.kind)} · ${safeText(j.id)}</b>
-   <small>${safeText(j.pickup)} → ${safeText(j.drop)}</small>
-
-   <div class="delivery-timeline" style="margin-top:10px">
-    <strong>DELIVERY TIMELINE</strong>
-
-    <div class="timeline-item">
-     <span>1. Order requested</span>
-     <b>${safeText(formatDeliveryTime(j.requestedAt))}</b>
-    </div>
-
-    <div class="timeline-item">
-     <span>2. Job accepted</span>
-     <b>${safeText(formatDeliveryTime(j.acceptedAt))}</b>
-    </div>
-
-    <div class="timeline-item">
-     <span>3. Order collected</span>
-     <b>${safeText(formatDeliveryTime(j.pickedUpAt))}</b>
-    </div>
-
-    <div class="timeline-item">
-     <span>4. Delivery completed</span>
-     <b>${safeText(formatDeliveryTime(j.completedAt))}</b>
-    </div>
-   </div>
-  </div>
-
-  <span class="positive">+${money(j.fee)}</span>
- </div>
-`).join(''):'<div class="empty">Completed delivery earnings will appear here.</div>'; $('riderName').textContent=profile.name||'Rider';$('avatar').textContent=(profile.name||'R').split(/\s+/).filter(Boolean).map(x=>x[0]).join('').slice(0,2).toUpperCase();$('onlineDot').style.background=available?'#19a66b':'#bd3d36';$('onlineText').textContent=available?'ONLINE':'OFFLINE';$('availabilityToggle').checked=available;
+if (!riderEarningsHistory.length) {
+ $('transactions').innerHTML =
+  '<div class="empty">No completed delivery earnings recorded yet.</div>';
 }
 $('profileForm').addEventListener('submit',async e=>{
  e.preventDefault();const button=e.currentTarget.querySelector('button[type="submit"]');button.disabled=true;button.textContent='Saving...';
