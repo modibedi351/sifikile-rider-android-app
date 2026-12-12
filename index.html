@@ -53,6 +53,45 @@ button,input,select{font:inherit}button{cursor:pointer;border:0}.app{max-width:1
 #gpsStatus{font-size:11px;padding:9px 12px;margin-bottom:14px;border-radius:9px;background:#eaf0f6;color:#718096}
 @media(max-width:800px){.app{display:block}.sidebar{display:none}.main{padding:40px 16px 150px}.topbar h1{font-size:21px}.hero{grid-template-columns:1fr;min-height:0;padding:21px}.hero h2{font-size:26px}.hero-art{position:absolute;right:14px;bottom:0;font-size:62px;opacity:.45}.grid{grid-template-columns:1fr}.stats{gap:7px}.stat{padding:11px}.stat b{font-size:18px}.mobilebar{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--navy);padding:8px 4px calc(8px + env(safe-area-inset-bottom));justify-content:space-around;z-index:5}.mobilebar button{background:transparent;color:#e1eaf3;font-size:9px;display:grid;gap:3px;justify-items:center}.mobilebar button span{font-size:19px}.mobilebar button.active{color:var(--orange)}}
 @media(max-width:430px){.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.stats{grid-template-columns:repeat(3,1fr)}.stat small{font-size:8px}.stat b{font-size:16px}.two{gap:8px}.mini-stat{padding:12px}}
+
+.delivery-timeline{
+ background:#f7f9fc;
+ border:1px solid var(--line);
+ border-radius:11px;
+ padding:12px;
+ display:grid;
+ gap:9px;
+}
+.delivery-timeline>strong{
+ font-size:10px;
+ letter-spacing:1px;
+ color:var(--navy);
+}
+.timeline-item{
+ display:flex;
+ justify-content:space-between;
+ align-items:flex-start;
+ gap:10px;
+ font-size:11px;
+}
+.timeline-item span{
+ color:var(--muted);
+}
+.timeline-item b{
+ text-align:right;
+ color:var(--ink);
+ font-size:11px;
+}
+@media(max-width:430px){
+ .timeline-item{
+  flex-direction:column;
+  gap:2px;
+ }
+ .timeline-item b{
+  text-align:left;
+ }
+}
+
 </style>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -148,6 +187,33 @@ const $=id=>document.getElementById(id);
 function safeText(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function money(value){const n=Number(value);return 'R'+(Number.isFinite(n)?n:0).toFixed(2);}
 
+function formatDeliveryTime(value, emptyText='Not recorded'){
+ if(!value)return emptyText;
+
+ let date;
+
+ // MySQL DATETIME/TIMESTAMP values are interpreted as South African time.
+ const raw=String(value).trim();
+
+ if(/^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}:\d{2}$/.test(raw)){
+  date=new Date(raw.replace(' ','T')+'+02:00');
+ }else{
+  date=new Date(raw);
+ }
+
+ if(Number.isNaN(date.getTime()))return emptyText;
+
+ return new Intl.DateTimeFormat('en-ZA',{
+  timeZone:'Africa/Johannesburg',
+  day:'2-digit',
+  month:'short',
+  year:'numeric',
+  hour:'2-digit',
+  minute:'2-digit',
+  hour12:false
+ }).format(date);
+}
+
 function whatsappNumber(phone){
  let digits=String(phone||'').replace(/\D/g,'');
 
@@ -231,9 +297,12 @@ function normalizeDelivery(d){
   fee:Number(d.accepted_fare??d.customer_fare??0),
   customer:d.customer_name||'Customer',
   customerPhone:String(d.customer_phone||'').trim(),
-  note:d.delivery_notes||'',
-  status:statusMap[rawStatus]||'UNKNOWN'
- };
+note:d.delivery_notes||'',
+requestedAt:d.created_at||null,
+acceptedAt:d.accepted_at||null,
+pickedUpAt:d.picked_up_at||null,
+completedAt:d.completed_at||null,
+status:statusMap[rawStatus]||'UNKNOWN' };
 }
 
 async function loadJobs(options={}){
@@ -281,6 +350,33 @@ function riderHasActiveDelivery(){
   
 function jobCard(j,mode){
  const status=j.status==='UNKNOWN'?'STATUS UNAVAILABLE':j.status;
+ 
+const timeline=`
+ <div class="delivery-timeline">
+  <strong>DELIVERY TIMELINE</strong>
+
+  <div class="timeline-item">
+   <span>1. Order requested</span>
+   <b>${safeText(formatDeliveryTime(j.requestedAt))}</b>
+  </div>
+
+  <div class="timeline-item">
+   <span>2. Job accepted</span>
+   <b>${safeText(formatDeliveryTime(j.acceptedAt,j.status==='OPEN'?'Pending':'Not recorded'))}</b>
+  </div>
+
+  <div class="timeline-item">
+   <span>3. Order collected</span>
+   <b>${safeText(formatDeliveryTime(j.pickedUpAt,['OPEN','ACCEPTED'].includes(j.status)?'Pending':'Not recorded'))}</b>
+  </div>
+
+  <div class="timeline-item">
+   <span>4. Delivery completed</span>
+   <b>${safeText(formatDeliveryTime(j.completedAt,j.status==='COMPLETED'?'Not recorded':'Pending'))}</b>
+  </div>
+ </div>
+`;
+
 
  const actions=mode==='open'
  ? (riderHasActiveDelivery()
@@ -339,6 +435,7 @@ function jobCard(j,mode){
    </div>
   </div>
 
+${timeline}
   ${contact}
 
   <div class="job-bottom">
@@ -390,8 +487,40 @@ function render(){
  $('jobsList').innerHTML=open.length?open.map(j=>jobCard(j,'open')).join(''):'<div class="empty">No jobs available right now. Check again shortly.</div>';
  $('homeJobs').innerHTML=open.length?open.slice(0,2).map(j=>jobCard(j,'open')).join(''):'<div class="empty">No new jobs at the moment.</div>';
  $('activeList').innerHTML=active.length?active.map(j=>jobCard(j,'active')).join(''):'<div class="empty">You have no active deliveries. Accept a job to get started.</div>';
- $('transactions').innerHTML=done.length?done.slice().reverse().map(j=>`<div class="transaction"><div><b>${safeText(j.kind)} · ${safeText(j.id)}</b><small>${safeText(j.pickup)} → ${safeText(j.drop)}</small></div><span class="positive">+${money(j.fee)}</span></div>`).join(''):'<div class="empty">Completed delivery earnings will appear here.</div>';
- $('riderName').textContent=profile.name||'Rider';$('avatar').textContent=(profile.name||'R').split(/\s+/).filter(Boolean).map(x=>x[0]).join('').slice(0,2).toUpperCase();$('onlineDot').style.background=available?'#19a66b':'#bd3d36';$('onlineText').textContent=available?'ONLINE':'OFFLINE';$('availabilityToggle').checked=available;
+$('transactions').innerHTML=done.length?done.slice().reverse().map(j=>`
+ <div class="transaction">
+  <div style="width:100%">
+   <b>${safeText(j.kind)} · ${safeText(j.id)}</b>
+   <small>${safeText(j.pickup)} → ${safeText(j.drop)}</small>
+
+   <div class="delivery-timeline" style="margin-top:10px">
+    <strong>DELIVERY TIMELINE</strong>
+
+    <div class="timeline-item">
+     <span>1. Order requested</span>
+     <b>${safeText(formatDeliveryTime(j.requestedAt))}</b>
+    </div>
+
+    <div class="timeline-item">
+     <span>2. Job accepted</span>
+     <b>${safeText(formatDeliveryTime(j.acceptedAt))}</b>
+    </div>
+
+    <div class="timeline-item">
+     <span>3. Order collected</span>
+     <b>${safeText(formatDeliveryTime(j.pickedUpAt))}</b>
+    </div>
+
+    <div class="timeline-item">
+     <span>4. Delivery completed</span>
+     <b>${safeText(formatDeliveryTime(j.completedAt))}</b>
+    </div>
+   </div>
+  </div>
+
+  <span class="positive">+${money(j.fee)}</span>
+ </div>
+`).join(''):'<div class="empty">Completed delivery earnings will appear here.</div>'; $('riderName').textContent=profile.name||'Rider';$('avatar').textContent=(profile.name||'R').split(/\s+/).filter(Boolean).map(x=>x[0]).join('').slice(0,2).toUpperCase();$('onlineDot').style.background=available?'#19a66b':'#bd3d36';$('onlineText').textContent=available?'ONLINE':'OFFLINE';$('availabilityToggle').checked=available;
 }
 $('profileForm').addEventListener('submit',async e=>{
  e.preventDefault();const button=e.currentTarget.querySelector('button[type="submit"]');button.disabled=true;button.textContent='Saving...';
