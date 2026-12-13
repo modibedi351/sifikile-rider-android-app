@@ -422,6 +422,7 @@ const pageTitles={
  jobs:'Available jobs',
  active:'My deliveries',
  earnings:'Earnings',
+ payments:'My Weekly Payments',
  profile:'Rider profile'
 };
 
@@ -964,6 +965,55 @@ async function loadRiderEarnings(){
  }
 }
 
+async function loadRiderWeeklyPayments(){
+
+ if(!csrfToken||sessionExpired)return;
+
+ const container=$('riderWeeklyPaymentsList');
+
+ container.innerHTML='Loading your payment history...';
+
+ try{
+
+  const data=await apiRequest('rider_weekly_payments');
+
+  if(!data.ok||!Array.isArray(data.payments)){
+   throw new Error('Invalid payment history response.');
+  }
+
+  if(!data.payments.length){
+   container.innerHTML='<div class="empty">No weekly payments recorded yet.</div>';
+   return;
+  }
+
+  container.innerHTML=data.payments.map(item=>`
+   <div class="transaction">
+    <div>
+     <b>${money(item.payment_amount)}</b>
+     <small>Week: ${safeText(item.week_start)} to ${safeText(item.week_end)}</small>
+     <small>Payment date: ${safeText(item.payment_date||'Not available')}</small>
+     <small>Reference: ${safeText(item.payment_reference||'Not available')}</small>
+    </div>
+    <span class="${item.payment_status==='paid'?'positive':'orange'}">
+     ${safeText(item.payment_status.toUpperCase())}
+    </span>
+   </div>
+  `).join('');
+
+ }catch(error){
+
+  console.error('Could not load weekly payments:',error);
+
+  if(/session may have expired|unauthori[sz]ed|log in again/i.test(error.message)){
+   handleSessionExpired(error.message);
+  }else{
+   container.innerHTML='<div class="empty">Could not load payment history.</div>';
+   toast('Could not load payments: '+error.message);
+  }
+
+ }
+}
+ 
 function startJobsRefresh(){
  if(jobsRefreshTimer!==null)clearInterval(jobsRefreshTimer);
 
