@@ -293,6 +293,7 @@ I confirm that the information provided is accurate and consent to Sifikile Flee
 <button data-page="jobs"><span>⌁</span>Available jobs</button>
 <button data-page="active"><span>🏍</span>My deliveries</button>
 <button data-page="earnings"><span>R</span>Earnings</button>
+<button data-page="payments"><span>💳</span>My Weekly Payments</button>
 <button data-page="profile"><span>◎</span>Rider profile</button>
 </nav>
 <div class="side-bottom">Ride smart. Earn more.<br><b class="orange">Sifikile Fleet &amp; Management</b><br><small>Rider app</small></div>
@@ -315,6 +316,18 @@ I confirm that the information provided is accurate and consent to Sifikile Flee
 <div class="panel"><div class="panel-head"><div><h3>Jobs near you</h3><div class="sub">Review fare and delivery details</div></div><button class="btn ghost small" onclick="showPage('jobs')">See all</button></div><div class="list" id="homeJobs"></div></div>
 <div class="panel"><div class="panel-head"><div><h3>Quick overview</h3><div class="sub">Your rider activity</div></div><span class="pill green">CONNECTED</span></div><div class="two"><div class="mini-stat"><small>COMPLETED</small><b id="completedCount">0</b></div><div class="mini-stat"><small>ALL-TIME EARNINGS</small><b id="allTimeTotal">R0.00</b></div></div><div class="notice">Earnings shown here are calculated from completed deliveries returned by the server.</div></div>
 </div>
+</section>
+
+<section class="page" id="payments">
+    <div class="panel">
+        <div class="panel-head">
+            <h3>My Weekly Payments</h3>
+            <span class="sub">Bank transfers from Sifikile Fleet</span>
+        </div>
+        <div id="riderWeeklyPaymentsList">
+            Loading your payment history...
+        </div>
+    </div>
 </section>
 
 <section class="page" id="jobs">
