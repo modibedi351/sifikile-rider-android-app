@@ -293,6 +293,7 @@ I confirm that the information provided is accurate and consent to Sifikile Flee
 <button data-page="jobs"><span>⌁</span>Available jobs</button>
 <button data-page="active"><span>🏍</span>My deliveries</button>
 <button data-page="earnings"><span>R</span>Earnings</button>
+<button data-page="payments"><span>💳</span>Payments</button>
 <button data-page="payments"><span>💳</span>My Weekly Payments</button>
 <button data-page="profile"><span>◎</span>Rider profile</button>
 </nav>
@@ -1138,6 +1139,10 @@ function showPage(page){
   loadRiderEarnings();
  }
 
+if(page==='payments'){
+ loadRiderWeeklyPayments();
+}
+ 
  if(page==='active'){
   initializeRiderMap();
  }
