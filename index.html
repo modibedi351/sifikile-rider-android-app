@@ -1203,13 +1203,17 @@ function stopRefreshAndGps(){
 document.addEventListener('visibilitychange',()=>{
  if(document.visibilityState==='visible'&&csrfToken&&!sessionExpired){
   loadJobs({showErrors:false});
+  loadUpcomingOffers();
  }
 });
-
+ 
 window.addEventListener('online',()=>{
- if(csrfToken&&!sessionExpired)loadJobs({showErrors:true});
+ if(csrfToken&&!sessionExpired){
+  loadJobs({showErrors:true});
+  loadUpcomingOffers({showErrors:true});
+ }
 });
-
+ 
 /* Login */
 $('loginForm').addEventListener('submit',async function(e){
  e.preventDefault();
@@ -1275,6 +1279,8 @@ $('loginForm').addEventListener('submit',async function(e){
   await loadJobs({showErrors:true});
   await loadRiderEarnings();
   await loadUpcomingOffers({showErrors:true});
+
+  toast('Delivery status updated successfully.');
 
   if(!sessionExpired){
    startRiderGps();
