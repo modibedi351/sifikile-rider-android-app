@@ -581,9 +581,13 @@ async function apiRequest(action,options={}){
  const raw=await response.text();
  const data=parseResponseText(raw);
 
- if(response.status===401||response.status===403){
-  throw new Error(data.error||'Your session may have expired. Please log in again.');
- }
+ if(response.status===401){
+  throw new Error(data.error||'Your session has expired. Please log in again.');
+}
+
+if(response.status===403){
+  throw new Error(data.error||'Access denied. You do not have permission to perform this action.');
+}
 
  if(!response.ok||data.error){
   throw new Error(data.error||('Server request failed ('+response.status+').'));
