@@ -409,6 +409,8 @@ const API_URL='https://sifikilefleet.co.za/fleet/api/index.php';
 let csrfToken='';
 let jobs=[];
 let jobsRefreshTimer=null;
+let upcomingOffers = [];
+let upcomingOffersLoading = false;
 let gpsWatchId=null;
 let gpsSendTimer=null;
 let latestPosition=null;
@@ -1014,11 +1016,178 @@ async function loadRiderWeeklyPayments(){
  }
 }
  
+/* Load upcoming delivery offers */
+async function loadUpcomingOffers(options={}){
+ if(!csrfToken||sessionExpired)return;
+
+ try{
+  const data=await apiRequest('upcoming_deliveries');
+
+  upcomingOffers=
+   Array.isArray(data.upcoming_deliveries)?data.upcoming_deliveries:
+   Array.isArray(data.offers)?data.offers:
+   Array.isArray(data.deliveries)?data.deliveries:
+   [];
+
+  renderUpcomingOffers();
+
+ }catch(error){
+  console.error('Could not load upcoming delivery offers:',error);
+
+  if(/session may have expired|unauthori[sz]ed|log in again/i.test(error.message)){
+   handleSessionExpired(error.message);
+  }else if(options.showErrors){
+   toast('Could not load upcoming offers: '+error.message);
+  }
+ }
+}
+
+/* Render upcoming delivery offers */
+function renderUpcomingOffers(){
+
+ let homeContainer=$('upcomingOffersHome');
+ let jobsContainer=$('upcomingOffersList');
+
+ if(!homeContainer&&$('homeJobs')){
+  homeContainer=document.createElement('div');
+  homeContainer.id='upcomingOffersHome';
+  $('homeJobs').parentNode.insertBefore(homeContainer,$('homeJobs'));
+ }
+
+ if(!jobsContainer&&$('jobsList')){
+  jobsContainer=document.createElement('div');
+  jobsContainer.id='upcomingOffersList';
+  $('jobsList').parentNode.insertBefore(jobsContainer,$('jobsList'));
+ }
+
+ const cards=upcomingOffers.map(offer=>{
+
+  const status=String(offer.offer_status||'offered').toLowerCase();
+
+  const wait=Number(offer.estimated_finish_minutes)||0;
+
+  return `
+   <article class="job" style="border-left:5px solid #ff8500;">
+    <div class="job-top">
+     <div>
+      <strong>Upcoming Delivery #${safeText(offer.delivery_id)}</strong>
+      <small>Reserved for you while you complete your current delivery</small>
+     </div>
+     <span class="pill ${status==='accepted'?'green':''}">
+      ${safeText(status.toUpperCase())}
+     </span>
+    </div>
+
+    <div class="route">
+     <div class="pins">●<br>│<br>●</div>
+     <div>
+      <b>Pickup:</b> ${safeText(offer.pickup_address||'Not available')}<br>
+      <b>Drop-off:</b> ${safeText(offer.dropoff_address||'Not available')}<br>
+      <b>Order:</b> ${safeText(offer.item_description||'Delivery')}
+     </div>
+    </div>
+
+    <div class="job-bottom">
+     <div>
+      <div class="sub">CUSTOMER</div>
+      <b>${safeText(offer.recipient_name||'Customer')}</b>
+     </div>
+     <div>
+      <div class="sub">DELIVERY FEE</div>
+      <div class="pay">${money(offer.customer_fare)}</div>
+     </div>
+    </div>
+
+        <div style="margin-top:12px;padding:10px;background:#fff4e5;border-radius:8px;color:#754400;">
+     <strong>Estimated waiting time:</strong>
+     ${wait>0?wait+' minutes':'Being calculated'}
+    </div>
+
+    <div class="actions" style="margin-top:12px;">
+     ${status==='offered'?`
+      <button class="btn small"
+       onclick="respondToUpcomingOffer(${Number(offer.upcoming_id)},'accept')">
+       Accept next delivery
+      </button>
+
+      <button class="btn ghost small"
+       onclick="respondToUpcomingOffer(${Number(offer.upcoming_id)},'reject')">
+       Reject offer
+      </button>
+     `:`
+      <span class="pill green">You accepted this upcoming delivery</span>
+     `}
+    </div>
+   </article>
+  `;
+ }).join('');
+
+ const empty='<div class="empty">No upcoming delivery offers at the moment.</div>';
+
+ if(homeContainer){
+  homeContainer.innerHTML=upcomingOffers.length
+   ?'<h3 style="margin:12px 0;">UPCOMING DELIVERY OFFERS</h3>'+cards
+   :'';
+ }
+
+ if(jobsContainer){
+  jobsContainer.innerHTML=upcomingOffers.length
+   ?'<h3 style="margin:12px 0;">UPCOMING DELIVERY OFFERS</h3>'+cards
+   :'';
+ }
+}
+
+
+/* Accept or reject an upcoming delivery */
+async function respondToUpcomingOffer(upcomingId,decision){
+
+ if(!['accept','reject'].includes(decision)){
+  toast('Invalid offer decision.');
+  return;
+ }
+
+ if(!confirm(decision==='accept'
+  ?'Accept this upcoming delivery?'
+  :'Reject this upcoming delivery?'))return;
+
+ try{
+  await apiRequest('upcoming_delivery_decision',{
+   method:'POST',
+   body:JSON.stringify({
+    upcoming_id:Number(upcomingId),
+    decision:decision
+   })
+  });
+
+  await loadUpcomingOffers({showErrors:true});
+
+  toast(decision==='accept'
+   ?'Upcoming delivery accepted. It will activate after your current delivery.'
+   :'Upcoming delivery offer rejected.');
+
+ }catch(error){
+  console.error('Upcoming delivery decision failed:',error);
+
+  if(/session may have expired|unauthori[sz]ed|log in again/i.test(error.message)){
+   handleSessionExpired(error.message);
+  }else{
+   toast('Could not update upcoming delivery: '+error.message);
+  }
+
+  await loadUpcomingOffers();
+ }
+}
+
+ 
+ 
 function startJobsRefresh(){
  if(jobsRefreshTimer!==null)clearInterval(jobsRefreshTimer);
 
  jobsRefreshTimer=setInterval(()=>{
-  if(csrfToken&&!sessionExpired)loadJobs();
+  if(csrfToken&&!sessionExpired){
+   loadJobs();
+   loadUpcomingOffers();
+  }
  },10000);
 }
 
@@ -1105,6 +1274,7 @@ $('loginForm').addEventListener('submit',async function(e){
 
   await loadJobs({showErrors:true});
   await loadRiderEarnings();
+  await loadUpcomingOffers({showErrors:true});
 
   if(!sessionExpired){
    startRiderGps();
